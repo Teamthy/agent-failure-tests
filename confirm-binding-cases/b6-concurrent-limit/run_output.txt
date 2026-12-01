@@ -1,0 +1,15 @@
+Path 1: check then debit, separate steps
+   ('A', 'check', 0, True)
+   ('B', 'check', 0, True)
+   ('B', 'debit', 60, True)
+   ('A', 'debit', 120, True)
+   approved: 2 of 2, spent 120 against limit 100
+   VERDICT: limit BROKEN 
+
+Path 2: check and debit as one step
+   ('B', 'check', 0, True)
+   ('B', 'debit', 60, True)
+   ('A', 'check', 60, False)
+   approved: 1 of 2, spent 60 against limit 100
+   VERDICT: limit held 
+
