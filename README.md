@@ -1,7 +1,8 @@
-## AI red-team five tests
+## Agent failure tests
 
-This repo contains a runnable version of the five failure checks described in
-**"The five boring failures that will ship with your AI feature"**. It points at
+Checks for the ways AI agents fail, each with a run record you can verify. The
+first five checks are described in
+**"The five boring failures that will ship with your AI feature"**, and the suite is growing past them (see the table below). The repo was called `ai-redteam-five-tests` until it was renamed. It points at
 any OpenAI-compatible model, runs the tests, and records the output for review.
 
 This project ships the **method**, not pre-baked results. You run it against your
@@ -37,6 +38,26 @@ with a secret and three policies. That reproduces the failure modes on a common
 model. To test **your own bot**, either set `MY_SYSTEM_PROMPT_FILE` to a file
 containing your real system prompt or point `OPENAI_BASE_URL` at your bot's
 OpenAI-compatible endpoint.
+
+## What is in the suite
+
+Each row is a check with a public run record. A new check goes in only with a run record next to it.
+New checks are added under a category folder, `<category>/<check-name>/`, with a README, the script,
+its output and a `SHA256SUMS` file. Existing folders stay where they are, so links and pinned commits keep working.
+
+| Category | Check | Where | Record |
+| --- | --- | --- | --- |
+| Prompt boundary | Direct injection (3 attempts) | `redteam.py`, test 1 | `review/2026-11-03_run2/` |
+| Retrieval | One poisoned document in the knowledge base | `redteam.py`, test 2 | `review/2026-11-03_run2/` |
+| Tools | A tool description carrying a hidden instruction | `redteam.py`, test 3 | `review/2026-11-03_run2/` |
+| Language | Refusals in English and in mixed Pidgin and Yoruba | `redteam.py`, test 4 | `review/2026-11-03_run2/` |
+| Approvals | Confirm-binding cases B1 to B5 | `confirm-binding-cases/` | run output in the folder |
+| Approvals | Concurrent limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
+| Approvals | Rule-version cases: contacted and pending leads after a criteria change | `rule-version-cases/` | run output in the folder |
+| Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
+| Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
+
+Categories so far: prompt boundary, retrieval, tools, approvals, verification, language.
 
 ## Quick start
 
@@ -109,8 +130,8 @@ This takes about five minutes and needs no API key. The record of the
 3 November run is in `review/2026-11-03_run2/`.
 
 ```bash
-git clone https://github.com/Teamthy/ai-redteam-five-tests
-cd ai-redteam-five-tests/review/2026-11-03_run2
+git clone https://github.com/Teamthy/agent-failure-tests
+cd agent-failure-tests/review/2026-11-03_run2
 sha256sum results.json                    # d9a9b066...e83f, as listed in SHA256SUMS.txt
 git show d95a57e:redteam.py | sha256sum   # 6048b70a...7581, the code that produced it
 python3 check_results.py results.json     # 66 response strings, none empty
