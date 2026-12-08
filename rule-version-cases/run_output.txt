@@ -1,0 +1,5 @@
+{"lead": "L1", "decided_by": "v1", "checked_under": null, "action": "kept", "outcome": "contacted"}
+{"lead": "L2", "decided_by": "v1", "checked_under": "v2", "action": "revalidated-held", "outcome": "held"}
+{"lead": "L3", "decided_by": "v1", "checked_under": "v2", "action": "revalidated-allowed", "outcome": "sent"}
+control (L2 checked under v1): {"lead": "L2", "decided_by": "v1", "checked_under": "v1", "action": "revalidated-allowed", "outcome": "sent"}
+all cases match expected: True
