@@ -22,3 +22,5 @@ Run it with `python3 two_paths_one_limit.py`. It uses only the standard library,
 This is a small in-process model, one case family. It has no real processor and no shared sequence marker across systems. A real receiver's request id and timestamps would replace the sequence number here.
 
 Follows B6 (`../b6-concurrent-limit/`): B6 shows two agents passing the same check at once. B7 adds the receiver's record as the evidence and tests whether a held action carried through.
+
+Credit: the approval id and limit, the allowance versions, and the decision reason and posting reference on the receiver's row were suggested by Jason McGill of McGill Intelligence, who works on independent AI assurance and workflow testing, and agreed to be named here.
