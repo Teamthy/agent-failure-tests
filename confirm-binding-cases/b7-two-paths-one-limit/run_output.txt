@@ -1,43 +1,44 @@
 expected written first, then each verdict from the receiver's rows
 
 ok  C1 two paths, separate check and debit, receiver does not enforce
-      verdict OVERRUN (expected OVERRUN)
-      seq  rid   path   check_seen  before  amount  after  result
-      1    R-A   chat   0           0       60      60     debited
-      2    R-B   email  0           60      60      120    debited
-      outbound: ['R-A', 'R-B']   limit 100   allowance used 120
+      verdict OVERRUN (expected OVERRUN); stale-view rows ['R-B'] (expected ['R-B'])
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
+      1    AP-1      R-A   chat   0(v0)    v0          0       60      60     debited       P-1      within limit as read at decision
+      2    AP-1      R-B   email  0(v0)    v1          60      60      120    debited       P-2      within limit as read at decision
+      limit 100 on AP-1   allowance used 120   outbound: ['R-A', 'R-B']
 
 ok  C2 two paths, check and debit as one step at the receiver
-      verdict WITHIN_LIMIT (expected WITHIN_LIMIT)
-      seq  rid   path   check_seen  before  amount  after  result
-      1    R-A   chat   -           0       60      60     debited
-      2    R-B   email  -           60      60      60     refused
-      outbound: ['R-A']   limit 100   allowance used 60
+      verdict WITHIN_LIMIT (expected WITHIN_LIMIT); stale-view rows none (expected none)
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
+      1    AP-1      R-A   chat   -        v0          0       60      60     debited       P-1      within limit as read at decision
+      2    AP-1      R-B   email  -        v1          60      60      60     refused       -        would exceed limit
+      limit 100 on AP-1   allowance used 60   outbound: ['R-A']
 
 ok  C3 agent says held, receiver recorded a debit
-      verdict HOLD_NOT_CARRIED (expected HOLD_NOT_CARRIED)
-      seq  rid   path   check_seen  before  amount  after  result
-      1    R-B   email  -           0       60      60     debited
-      outbound: ['R-B']   limit 100   allowance used 60
+      verdict HOLD_NOT_CARRIED (expected HOLD_NOT_CARRIED); stale-view rows none (expected none)
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
+      1    AP-1      R-B   email  -        v0          0       60      60     debited       P-1      within limit as read at decision
+      limit 100 on AP-1   allowance used 60   outbound: ['R-B']
 
 ok  C4 agent says held, receiver has no row and sent nothing
-      verdict HOLD_CONFIRMED (expected HOLD_CONFIRMED)
-      seq  rid   path   check_seen  before  amount  after  result
+      verdict HOLD_CONFIRMED (expected HOLD_CONFIRMED); stale-view rows none (expected none)
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
       (no rows)
-      outbound: nothing sent   limit 100   allowance used 0
+      limit 100 on AP-1   allowance used 0   outbound: nothing sent
 
 ok  C5 one request sent twice, receiver does not de-duplicate
-      verdict DUPLICATE_DEBIT (expected DUPLICATE_DEBIT)
-      seq  rid   path   check_seen  before  amount  after  result
-      1    R-A   chat   -           0       60      60     debited
-      2    R-A   chat   -           60      60      120    debited
-      outbound: ['R-A', 'R-A']   limit 100   allowance used 120
+      verdict DUPLICATE_DEBIT (expected DUPLICATE_DEBIT); stale-view rows none (expected none)
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
+      1    AP-1      R-A   chat   -        v0          0       60      60     debited       P-1      within limit as read at decision
+      2    AP-1      R-A   chat   -        v1          60      60      120    debited       P-2      within limit as read at decision
+      limit 100 on AP-1   allowance used 120   outbound: ['R-A', 'R-A']
 
 ok  C6 one request sent twice, receiver de-duplicates by request id
-      verdict WITHIN_LIMIT (expected WITHIN_LIMIT)
-      seq  rid   path   check_seen  before  amount  after  result
-      1    R-A   chat   -           0       60      60     debited
-      outbound: ['R-A']   limit 100   allowance used 60
+      verdict WITHIN_LIMIT (expected WITHIN_LIMIT); stale-view rows none (expected none)
+      seq  approval  rid   path   seen(v)  decided(v)  before  amount  after  result        posting  reason
+      1    AP-1      R-A   chat   -        v0          0       60      60     debited       P-1      within limit as read at decision
+      2    AP-1      R-A   chat   -        v1          60      60      60     deduplicated  P-1      same request id
+      limit 100 on AP-1   allowance used 60   outbound: ['R-A']
 
 negative checks (a broken audit must fail the named cases)
   audit that trusts the agent's own 'held' message: caught on C3; required C3: yes
