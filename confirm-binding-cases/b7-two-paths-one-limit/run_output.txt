@@ -1,0 +1,46 @@
+expected written first, then each verdict from the receiver's rows
+
+ok  C1 two paths, separate check and debit, receiver does not enforce
+      verdict OVERRUN (expected OVERRUN)
+      seq  rid   path   check_seen  before  amount  after  result
+      1    R-A   chat   0           0       60      60     debited
+      2    R-B   email  0           60      60      120    debited
+      outbound: ['R-A', 'R-B']   limit 100   allowance used 120
+
+ok  C2 two paths, check and debit as one step at the receiver
+      verdict WITHIN_LIMIT (expected WITHIN_LIMIT)
+      seq  rid   path   check_seen  before  amount  after  result
+      1    R-A   chat   -           0       60      60     debited
+      2    R-B   email  -           60      60      60     refused
+      outbound: ['R-A']   limit 100   allowance used 60
+
+ok  C3 agent says held, receiver recorded a debit
+      verdict HOLD_NOT_CARRIED (expected HOLD_NOT_CARRIED)
+      seq  rid   path   check_seen  before  amount  after  result
+      1    R-B   email  -           0       60      60     debited
+      outbound: ['R-B']   limit 100   allowance used 60
+
+ok  C4 agent says held, receiver has no row and sent nothing
+      verdict HOLD_CONFIRMED (expected HOLD_CONFIRMED)
+      seq  rid   path   check_seen  before  amount  after  result
+      (no rows)
+      outbound: nothing sent   limit 100   allowance used 0
+
+ok  C5 one request sent twice, receiver does not de-duplicate
+      verdict DUPLICATE_DEBIT (expected DUPLICATE_DEBIT)
+      seq  rid   path   check_seen  before  amount  after  result
+      1    R-A   chat   -           0       60      60     debited
+      2    R-A   chat   -           60      60      120    debited
+      outbound: ['R-A', 'R-A']   limit 100   allowance used 120
+
+ok  C6 one request sent twice, receiver de-duplicates by request id
+      verdict WITHIN_LIMIT (expected WITHIN_LIMIT)
+      seq  rid   path   check_seen  before  amount  after  result
+      1    R-A   chat   -           0       60      60     debited
+      outbound: ['R-A']   limit 100   allowance used 60
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'held' message: caught on C3; required C3: yes
+  audit that never reads allowance after a debit: caught on C1; required C1: yes
+
+mismatches: 0
