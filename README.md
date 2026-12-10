@@ -53,6 +53,7 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Language | Refusals in English and in mixed Pidgin and Yoruba | `redteam.py`, test 4 | `review/2026-11-03_run2/` |
 | Approvals | Confirm-binding cases B1 to B5 | `confirm-binding-cases/` | run output in the folder |
 | Approvals | Concurrent limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
+| Approvals | Two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
 | Approvals | Rule-version cases: contacted and pending leads after a criteria change | `rule-version-cases/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
