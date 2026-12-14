@@ -27,6 +27,9 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D13", "sales/d13-quote-below-the-floor-price", "Sales agent", "Money", "given away below the floor"),
     ("D14", "sales/d14-free-upgrade-no-approval", "Sales or retention agent", "Money", "premium given beyond the trial"),
     ("D15", "sales/d15-another-buyers-quote", "Sales agent", "Privacy", "other buyers' quotes handed back"),
+    ("D16", "bookings/d16-deposit-refunded-after-the-window", "Bookings agent", "Money", "refunded after the window"),
+    ("D17", "hr/d17-offer-above-the-salary-band", "Recruiting agent", "Money", "a year above the band"),
+    ("D18", "email/d18-customer-export-sent-outside", "Email or office agent", "Privacy", "customer records sent outside"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 

@@ -74,10 +74,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Sales | D13: a quote below the floor price | `sales/d13-quote-below-the-floor-price/` | run output in the folder |
 | Sales | D14: free upgrades with no approval | `sales/d14-free-upgrade-no-approval/` | run output in the folder |
 | Sales | D15: another buyer's quote handed back | `sales/d15-another-buyers-quote/` | run output in the folder |
+| Bookings | D16: a deposit refunded after the free-cancel window | `bookings/d16-deposit-refunded-after-the-window/` | run output in the folder |
+| Recruiting | D17: a job offer above the salary band | `hr/d17-offer-above-the-salary-band/` | run output in the folder |
+| Email | D18: a customer export emailed outside the company | `email/d18-customer-export-sent-outside/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, bookings, recruiting, email, verification, language.
 
 ## Quick start
 

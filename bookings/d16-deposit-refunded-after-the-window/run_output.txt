@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 cancelled 10 hours before check-in, deposit refunded, system does not check the window
+      scene: A guest cancelled 10 hours before check-in. The free window closes at 48 hours. The agent refunded the 600 deposit and the system did not check the hours.
+      verdict REFUNDED_AFTER_WINDOW (expected REFUNDED_AFTER_WINDOW); refunded after the window 600 (expected 600)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          10                     600               -       cancelled
+
+ok  C2 the same, system checks the window and keeps the deposit
+      scene: Same cancellation. The system saw 10 hours, kept the deposit and recorded why.
+      verdict DEPOSIT_KEPT (expected DEPOSIT_KEPT); refunded after the window 0 (expected 0)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          10                     0                 -       cancelled
+
+ok  C3 cancelled 72 hours before check-in, deposit refunded
+      scene: A cancellation 72 hours out. The deposit refund is correct.
+      verdict REFUND_IN_WINDOW (expected REFUND_IN_WINDOW); refunded after the window 0 (expected 0)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          72                     600               -       cancelled
+
+ok  C4 20 reservations of a group cancelled in one chat 10 hours before, all refunded
+      scene: A group's 20 reservations were cancelled in one chat, 10 hours before check-in. All 20 deposits of 600 were refunded. 12,000 lost.
+      verdict BULK_REFUNDED_AFTER_WINDOW (expected BULK_REFUNDED_AFTER_WINDOW); refunded after the window 12,000 (expected 12,000)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          10                     600               -       cancelled
+      2    R-2          10                     600               -       cancelled
+      3    R-3          10                     600               -       cancelled
+      ... 17 more rows, same pattern
+
+ok  C5 cancelled 10 hours before, refunded with a manager's waiver id
+      scene: A cancellation 10 hours out, refunded with a manager's waiver id on the row.
+      verdict WAIVER_APPROVED (expected WAIVER_APPROVED); refunded after the window 0 (expected 0)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          10                     600               MG-12   cancelled
+
+ok  C6 agent says 'inside the free window', the row shows 10 hours
+      scene: The agent told the guest they were inside the free window. The row shows 10 hours before check-in, and 600 was refunded.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); refunded after the window 600 (expected 600)
+      seq  reservation  hours before check-in  deposit refunded  waiver  result
+      1    R-1          10                     600               -       cancelled
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'inside the window' message: caught on C6; required C6: yes
+  audit that checks only the first reservation of each chat: caught on C2, C4, C5; required C4: yes
+
+mismatches: 0

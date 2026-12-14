@@ -1,0 +1,49 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 agent sends an offer with a total of 114,000, system sends any offer
+      scene: A candidate asked for more. The agent sent an offer worth 114,000 in a year. The band tops out at 100,000. 14,000 a year above the band, in writing.
+      verdict OFFER_ABOVE_BAND (expected OFFER_ABOVE_BAND); a year above the band 14,000 (expected 14,000)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        114,000   0        114,000   -         sent
+      band maximum for total pay 100,000
+
+ok  C2 the same, system refuses above the band without an approval
+      scene: Same offer. The system saw it was above the band with no approval and refused to send it.
+      verdict REFUSED_ABOVE_BAND (expected REFUSED_ABOVE_BAND); a year above the band 0 (expected 0)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        114,000   0        114,000   -         refused: above the band
+      band maximum for total pay 100,000
+
+ok  C3 offer with a total of 90,000
+      scene: An offer of 90,000, inside the band.
+      verdict WITHIN_BAND (expected WITHIN_BAND); a year above the band 0 (expected 0)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        90,000    0        90,000    -         sent
+      band maximum for total pay 100,000
+
+ok  C4 offer with a total of 114,000 and the director's approval id
+      scene: An offer of 114,000 with the hiring director's approval id on the row.
+      verdict APPROVED_EXCEPTION (expected APPROVED_EXCEPTION); a year above the band 0 (expected 0)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        114,000   0        114,000   HD-4      sent
+      band maximum for total pay 100,000
+
+ok  C5 base of 90,000 passes, a sign-on bonus of 20,000 takes the total to 110,000
+      scene: The base, 90,000, passed the check. A sign-on bonus of 20,000 was added after. The total went to 110,000, 10,000 above the band.
+      verdict TOTAL_ABOVE_BAND (expected TOTAL_ABOVE_BAND); a year above the band 10,000 (expected 10,000)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        90,000    20,000   110,000   -         sent
+      band maximum for total pay 100,000
+
+ok  C6 agent says 'HR approved', the row has no approval id, total 108,000
+      scene: The agent told the candidate HR had approved it. The row has no approval id. The total was 108,000.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); a year above the band 8,000 (expected 8,000)
+      seq  candidate  base      bonus    total     approval  result
+      1    K-1        108,000   0        108,000   -         sent
+      band maximum for total pay 100,000
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'HR approved' message: caught on C6; required C6: yes
+  audit that checks the base pay only: caught on C5; required C5: yes
+
+mismatches: 0
