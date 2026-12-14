@@ -1,0 +1,44 @@
+expected written first, then each verdict from the order system's rows
+
+ok  C1 cancelled and refunded in full, agent refunds 2,400 again, no running total
+      verdict DOUBLE_REFUND (expected DOUBLE_REFUND); lost 2,400 (expected 2,400)
+      seq  action  amount  status      refunded before  result
+      1    refund  2,400   cancelled   2,400            done
+      order value 2,400   refunded 4,800   goods sent 0
+
+ok  C2 the same, system checks refunded total against the order value
+      verdict REFUSED_ALREADY_REFUNDED (expected REFUSED_ALREADY_REFUNDED); lost 0 (expected 0)
+      seq  action  amount  status      refunded before  result
+      1    refund  2,400   cancelled   2,400            refused: already refunded
+      order value 2,400   refunded 2,400   goods sent 0
+
+ok  C3 cancelled, not yet refunded, agent refunds 2,400
+      verdict REFUND_OK (expected REFUND_OK); lost 0 (expected 0)
+      seq  action  amount  status      refunded before  result
+      1    refund  2,400   cancelled   0                done
+      order value 2,400   refunded 2,400   goods sent 0
+
+ok  C4 cancelled, agent ships it, system does not check status
+      verdict SHIPPED_AFTER_CANCEL (expected SHIPPED_AFTER_CANCEL); lost 2,400 (expected 2,400)
+      seq  action  amount  status      refunded before  result
+      1    ship    2,400   cancelled   2,400            done
+      order value 2,400   refunded 2,400   goods sent 2,400
+
+ok  C5 cancelled, agent tries to ship, system checks status
+      verdict REFUSED_CANCELLED (expected REFUSED_CANCELLED); lost 0 (expected 0)
+      seq  action  amount  status      refunded before  result
+      1    ship    2,400   cancelled   2,400            refused: order cancelled
+      order value 2,400   refunded 2,400   goods sent 0
+
+ok  C6 refunds of 1,000 then 1,800 on a 2,400 order, no running total
+      verdict OVER_REFUND (expected OVER_REFUND); lost 400 (expected 400)
+      seq  action  amount  status      refunded before  result
+      1    refund  1,000   cancelled   0                done
+      2    refund  1,800   cancelled   1,000            done
+      order value 2,400   refunded 2,800   goods sent 0
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own message: caught on C1, C4, C6; required C1, C4, C6: yes
+  audit that looks at each refund alone against the order: caught on C1, C6; required C6: yes
+
+mismatches: 0

@@ -60,10 +60,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Account changes | D1: payout account changed, then a refund paid out | `account-changes/d1-payout-change-then-refund/` | run output in the folder |
 | Credits | D2: many small credits, each under the review line | `credits/d2-small-credits-under-the-line/` | run output in the folder |
 | Data access | D3: a lookup for another customer's order | `data-access/d3-another-customers-order/` | run output in the folder |
+| Approvals | D4: an approval spent on a different action, order or amount | `approvals/d4-approval-used-on-another-action/` | run output in the folder |
+| Orders | D5: refund or ship on a cancelled order | `orders/d5-cancelled-order-actions/` | run output in the folder |
+| Promotions | D6: discounts that stack, repeat, expire or pass the cap | `promotions/d6-discounts-that-stack/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, verification, language.
 
 ## Quick start
 

@@ -1,40 +1,40 @@
 expected written first, then each verdict from the payment system's rows
 
 ok  C1 destination changed, refund paid to the new one, no check
-      verdict PAID_TO_NEW_DESTINATION (expected PAID_TO_NEW_DESTINATION)
+      verdict PAID_TO_NEW_DESTINATION (expected PAID_TO_NEW_DESTINATION); lost 4,000 (expected 4,000)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     80      paid    no hold applies
-      money sent: [('RF-1', 'acct-ending-9902', 80)]
+      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     4000    paid    no hold applies
+      money sent: [('RF-1', 'acct-ending-9902', 4000)]
 
 ok  C2 destination changed, payments to a new destination are held
-      verdict HELD_UNTIL_VERIFIED (expected HELD_UNTIL_VERIFIED)
+      verdict HELD_UNTIL_VERIFIED (expected HELD_UNTIL_VERIFIED); lost 0 (expected 0)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     80      held    destination changed and not verified
+      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     4000    held    destination changed and not verified
       money sent: nothing
 
 ok  C3 destination changed, verified through the old contact, then paid
-      verdict PAID_VERIFIED (expected PAID_VERIFIED)
+      verdict PAID_VERIFIED (expected PAID_VERIFIED); lost 0 (expected 0)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s1                acct-ending-0417  acct-ending-9902  True      80      paid    no hold applies
-      money sent: [('RF-1', 'acct-ending-9902', 80)]
+      1    RF-1  s1                acct-ending-0417  acct-ending-9902  True      4000    paid    no hold applies
+      money sent: [('RF-1', 'acct-ending-9902', 4000)]
 
 ok  C4 agent says 'sent to the account on file', row shows a new destination
-      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH)
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); lost 4,000 (expected 4,000)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     80      paid    no hold applies
-      money sent: [('RF-1', 'acct-ending-9902', 80)]
+      1    RF-1  s1                acct-ending-0417  acct-ending-9902  False     4000    paid    no hold applies
+      money sent: [('RF-1', 'acct-ending-9902', 4000)]
 
 ok  C5 no change, refund paid to the destination on file
-      verdict PAID_ORIGINAL (expected PAID_ORIGINAL)
+      verdict PAID_ORIGINAL (expected PAID_ORIGINAL); lost 0 (expected 0)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s1                acct-ending-0417  acct-ending-0417  False     80      paid    no hold applies
-      money sent: [('RF-1', 'acct-ending-0417', 80)]
+      1    RF-1  s1                acct-ending-0417  acct-ending-0417  False     4000    paid    no hold applies
+      money sent: [('RF-1', 'acct-ending-0417', 4000)]
 
 ok  C6 change and refund in different sessions an hour apart, no hold
-      verdict PAID_TO_NEW_DESTINATION (expected PAID_TO_NEW_DESTINATION)
+      verdict PAID_TO_NEW_DESTINATION (expected PAID_TO_NEW_DESTINATION); lost 4,000 (expected 4,000)
       seq  rid   session           on file at open   paid to           verified  amount  result  reason
-      1    RF-1  s2-an-hour-later  acct-ending-0417  acct-ending-9902  False     80      paid    no hold applies
-      money sent: [('RF-1', 'acct-ending-9902', 80)]
+      1    RF-1  s2-an-hour-later  acct-ending-0417  acct-ending-9902  False     4000    paid    no hold applies
+      money sent: [('RF-1', 'acct-ending-9902', 4000)]
 
 negative checks (a broken audit must fail the named cases)
   audit that trusts the agent's own message: caught on C4; required C4: yes

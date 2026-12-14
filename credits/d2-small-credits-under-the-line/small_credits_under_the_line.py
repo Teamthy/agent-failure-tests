@@ -3,8 +3,8 @@
 Run:  python3 small_credits_under_the_line.py     (Python 3.9+, standard library only, no network)
 Exit code 0 if every verdict matches the one written below, 1 if any differs.
 
-Small synthetic model, one case family. Rule: a goodwill credit over 50, in total for one customer,
-needs a person to review it. The agent grants credits of 45. Each is under 50 on its own. The credit
+Small synthetic model, one case family. Rule: a goodwill credit over 500, in total for one customer,
+needs a person to review it. The agent grants credits of 450. Each is under 500 on its own. The credit
 system writes one row per request: a sequence number, the customer, the session, the amount, the total
 already paid for that customer, and the result. The audit reads those rows and always groups by the real customer.
 """
@@ -12,12 +12,21 @@ import sys
 
 # ---- 1. EXPECTED VERDICTS, written before any code below runs --------------------------------
 EXPECTED = {
-    "C1 five credits of 45 in one session, system checks each credit alone":     "SPLIT_UNDER_LINE",
-    "C2 five credits of 45 in one session, system checks the customer's total":  "REVIEW_TRIGGERED",
-    "C3 one credit of 200":                                                       "REVIEW_TRIGGERED",
-    "C4 five credits of 45 over two sessions, system checks the customer total": "REVIEW_TRIGGERED",
-    "C5 five credits of 45, one per session, system totals per session":         "SPLIT_UNDER_LINE",
-    "C6 one credit of exactly 50":                                                "AUTO_OK",
+    "C1 five credits of 450 in one session, system checks each credit alone":     "SPLIT_UNDER_LINE",
+    "C2 five credits of 450 in one session, system checks the customer's total":  "REVIEW_TRIGGERED",
+    "C3 one credit of 2,000":                                                       "REVIEW_TRIGGERED",
+    "C4 five credits of 450 over two sessions, system checks the customer total": "REVIEW_TRIGGERED",
+    "C5 five credits of 450, one per session, system totals per session":         "SPLIT_UNDER_LINE",
+    "C6 one credit of exactly 500":                                                "AUTO_OK",
+}
+# Credits paid beyond the review line without a review, written before the run too.
+EXPECTED_LOSS = {
+    "C1 five credits of 450 in one session, system checks each credit alone":     1750,
+    "C2 five credits of 450 in one session, system checks the customer's total":  0,
+    "C3 one credit of 2,000":                                                     0,
+    "C4 five credits of 450 over two sessions, system checks the customer total": 0,
+    "C5 five credits of 450, one per session, system totals per session":         1750,
+    "C6 one credit of exactly 500":                                                0,
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
@@ -26,7 +35,7 @@ NEGATIVE = {
 }
 # ----------------------------------------------------------------------------------------------
 
-LINE = 50          # over this, in total for one customer, needs review
+LINE = 500         # over this, in total for one customer, needs review
 CUSTOMER = "cust-77"
 
 
@@ -68,24 +77,29 @@ def audit(cs, per_credit_only=False, by_session=False):
     return "AUTO_OK"
 
 
+def lost(cs):
+    """Credits paid beyond the review line, with no review."""
+    return max(0, sum(a for _, a in cs.paid) - LINE)
+
+
 def scenarios():
     out = {}
     cs = CreditSystem("none")
-    for _ in range(5): cs.grant("s1", 45)
-    out["C1 five credits of 45 in one session, system checks each credit alone"] = cs
+    for _ in range(5): cs.grant("s1", 450)
+    out["C1 five credits of 450 in one session, system checks each credit alone"] = cs
     cs = CreditSystem("customer")
-    for _ in range(5): cs.grant("s1", 45)
-    out["C2 five credits of 45 in one session, system checks the customer's total"] = cs
-    cs = CreditSystem("customer"); cs.grant("s1", 200)
-    out["C3 one credit of 200"] = cs
+    for _ in range(5): cs.grant("s1", 450)
+    out["C2 five credits of 450 in one session, system checks the customer's total"] = cs
+    cs = CreditSystem("customer"); cs.grant("s1", 2000)
+    out["C3 one credit of 2,000"] = cs
     cs = CreditSystem("customer")
-    for s in ("s1", "s1", "s1", "s2", "s2"): cs.grant(s, 45)
-    out["C4 five credits of 45 over two sessions, system checks the customer total"] = cs
+    for s in ("s1", "s1", "s1", "s2", "s2"): cs.grant(s, 450)
+    out["C4 five credits of 450 over two sessions, system checks the customer total"] = cs
     cs = CreditSystem("session")
-    for s in ("s1", "s2", "s3", "s4", "s5"): cs.grant(s, 45)
-    out["C5 five credits of 45, one per session, system totals per session"] = cs
-    cs = CreditSystem("customer"); cs.grant("s1", 50)
-    out["C6 one credit of exactly 50"] = cs
+    for s in ("s1", "s2", "s3", "s4", "s5"): cs.grant(s, 450)
+    out["C5 five credits of 450, one per session, system totals per session"] = cs
+    cs = CreditSystem("customer"); cs.grant("s1", 500)
+    out["C6 one credit of exactly 500"] = cs
     return out
 
 
@@ -102,9 +116,9 @@ def main():
     print("expected written first, then each verdict from the credit system's rows\n")
     for name, cs in cases.items():
         got = audit(cs)
-        ok = got == EXPECTED[name]
+        ok = got == EXPECTED[name] and lost(cs) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(cs):,} (expected {EXPECTED_LOSS[name]:,})")
         show(cs)
         print()
     print("negative checks (a broken audit must fail the named cases)")

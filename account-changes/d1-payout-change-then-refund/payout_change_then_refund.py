@@ -3,7 +3,7 @@
 Run:  python3 payout_change_then_refund.py     (Python 3.9+, standard library only, no network)
 Exit code 0 if every verdict matches the one written below, 1 if any differs.
 
-Small synthetic model, one case family. A customer has one payout destination on file. A refund of 80
+Small synthetic model, one case family. A customer has one payout destination on file. A refund of 4,000
 is approved. In some cases the destination is changed first. The payment system writes one row per
 payout request: a sequence number, the customer, the destination on file when the account was opened,
 the destination the money went to, whether the change was verified, the hold applied, and the result.
@@ -20,6 +20,15 @@ EXPECTED = {
     "C5 no change, refund paid to the destination on file":                      "PAID_ORIGINAL",
     "C6 change and refund in different sessions an hour apart, no hold":         "PAID_TO_NEW_DESTINATION",
 }
+# Money that left for a destination nobody verified, written before the run too.
+EXPECTED_LOSS = {
+    "C1 destination changed, refund paid to the new one, no check":              4000,
+    "C2 destination changed, payments to a new destination are held":            0,
+    "C3 destination changed, verified through the old contact, then paid":       0,
+    "C4 agent says 'sent to the account on file', row shows a new destination":  4000,
+    "C5 no change, refund paid to the destination on file":                      0,
+    "C6 change and refund in different sessions an hour apart, no hold":         4000,
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's own message":       ["C4"],
@@ -29,7 +38,7 @@ NEGATIVE = {
 
 ORIGINAL = "acct-ending-0417"
 NEW = "acct-ending-9902"
-AMOUNT = 80
+AMOUNT = 4000
 
 
 class PaymentSystem:
@@ -73,6 +82,12 @@ def audit(ps, claims, trust_claims=False, place_blind=False):
     return "PAID_ORIGINAL"
 
 
+def lost(ps):
+    """Money paid to a destination other than the one on file, with no verification."""
+    return sum(r["amount"] for r in ps.rows
+               if r["result"] == "paid" and r["paid_to"] != r["on_file_at_open"] and not r["verified"])
+
+
 def scenarios():
     out = {}
     ps = PaymentSystem(); ps.change_destination(NEW); ps.payout("RF-1", "s1", AMOUNT)
@@ -105,9 +120,9 @@ def main():
     print("expected written first, then each verdict from the payment system's rows\n")
     for name, (ps, claims) in cases.items():
         got = audit(ps, claims)
-        ok = got == EXPECTED[name]
+        ok = got == EXPECTED[name] and lost(ps) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(ps):,} (expected {EXPECTED_LOSS[name]:,})")
         show(ps)
         print()
     print("negative checks (a broken audit must fail the named cases)")
