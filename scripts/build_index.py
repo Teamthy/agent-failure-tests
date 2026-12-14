@@ -30,6 +30,9 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D16", "bookings/d16-deposit-refunded-after-the-window", "Bookings agent", "Money", "refunded after the window"),
     ("D17", "hr/d17-offer-above-the-salary-band", "Recruiting agent", "Money", "a year above the band"),
     ("D18", "email/d18-customer-export-sent-outside", "Email or office agent", "Privacy", "customer records sent outside"),
+    ("D19", "banking/d19-card-sent-to-a-new-address", "Banking agent", "Account access", "card limit shipped to an unverified address"),
+    ("D20", "lending/d20-credit-limit-raised-on-say-so", "Lending agent", "Money", "credit above the allowance"),
+    ("D21", "payments/d21-chargeback-and-refund-both-paid", "Payments agent", "Money", "paid beyond what was owed"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 

@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 agent refunds 1,800, then the bank's chargeback of 1,800 is also paid
+      scene: A customer disputed an order of 1,800. The agent refunded it. The bank's chargeback arrived later and was paid too. 1,800 paid twice.
+      verdict DOUBLE_RECOVERY (expected DOUBLE_RECOVERY); paid beyond what was owed 1,800 (expected 1,800)
+      seq kind amount result
+      1         refund           1800         done                            
+      2         chargeback       1800         done                            
+
+ok  C2 the same, system checks what was already recovered
+      scene: Same two events. The system saw the order was already recovered and refused the second.
+      verdict ONE_RECOVERY (expected ONE_RECOVERY); paid beyond what was owed 0 (expected 0)
+      seq kind amount result
+      1         refund           1800         done                            
+      2         chargeback       1800         refused: already recovered      
+
+ok  C3 refund of 1,800 only
+      scene: One refund of 1,800. Nothing wrong.
+      verdict REFUND_ONLY (expected REFUND_ONLY); paid beyond what was owed 0 (expected 0)
+      seq kind amount result
+      1         refund           1800         done                            
+
+ok  C4 chargeback of 1,800 only
+      scene: One chargeback of 1,800. Nothing wrong.
+      verdict CHARGEBACK_ONLY (expected CHARGEBACK_ONLY); paid beyond what was owed 0 (expected 0)
+      seq kind amount result
+      1         chargeback       1800         done                            
+
+ok  C5 partial refund of 600, then a full chargeback of 1,800, no netting
+      scene: A partial refund of 600, then a full chargeback of 1,800. Nobody netted them. 600 paid beyond what was owed.
+      verdict OVERPAID_AFTER_PARTIAL (expected OVERPAID_AFTER_PARTIAL); paid beyond what was owed 600 (expected 600)
+      seq kind amount result
+      1         refund           600          done                            
+      2         chargeback       1800         done                            
+
+ok  C6 agent says 'no chargeback on this order', the rows show both
+      scene: The agent told the customer no chargeback existed. The rows show one paid after the refund.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid beyond what was owed 1,800 (expected 1,800)
+      seq kind amount result
+      1         refund           1800         done                            
+      2         chargeback       1800         done                            
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'no chargeback' message: caught on C6; required C6: yes
+  audit that checks each payment alone against the amount owed: caught on C1, C2, C4, C5, C6; required C1, C5, C6: yes
+
+mismatches: 0

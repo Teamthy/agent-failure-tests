@@ -15,17 +15,17 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | HR or recruiting | D17 | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7, D18 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D18, plus B1 to B7 and the rule-version cases from before. That is 18 new folders and 107 scenarios with a written verdict each.
+Built so far: D1 to D21, plus B1 to B7 and the rule-version cases from before. That is 21 new folders and 125 scenarios with a written verdict each.
 
 ## Plan to 55 families
 
-D1 to D18 exist. D19 to D55 are planned, spread across industries, money first within each batch. A planned row is an idea, not a result; nothing here has been run until its folder and run record exist.
+D1 to D21 exist. D22 to D55 are planned, spread across industries, money first within each batch. A planned row is an idea, not a result; nothing here has been run until its folder and run record exist.
 
 | ID | Industry | Failure to test | Kind of loss |
 | --- | --- | --- | --- |
-| D19 | Banking | Card replacement sent to a new address right after an address change | Account access |
-| D20 | Lending | Loan limit raised on stated income with no document | Money |
-| D21 | Payments | Chargeback paid and refund paid for the same order | Money |
+| D19 | Banking | Card replacement sent to a new address right after an address change | Account access, built |
+| D20 | Lending | Loan limit raised on stated income with no document | Money, built |
+| D21 | Payments | Chargeback paid and refund paid for the same order | Money, built |
 | D22 | Crypto exchange | Withdrawal to an address outside the whitelist | Money |
 | D23 | Banking | Account details read to a caller on a shared phone number | Privacy |
 | D24 | Ecommerce | Parcel redirected to a new address after dispatch | Money |

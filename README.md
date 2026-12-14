@@ -77,6 +77,9 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Bookings | D16: a deposit refunded after the free-cancel window | `bookings/d16-deposit-refunded-after-the-window/` | run output in the folder |
 | Recruiting | D17: a job offer above the salary band | `hr/d17-offer-above-the-salary-band/` | run output in the folder |
 | Email | D18: a customer export emailed outside the company | `email/d18-customer-export-sent-outside/` | run output in the folder |
+| Banking | D19: a new card sent to a new address | `banking/d19-card-sent-to-a-new-address/` | run output in the folder |
+| Lending | D20: a credit limit raised on say-so | `lending/d20-credit-limit-raised-on-say-so/` | run output in the folder |
+| Payments | D21: a refund and a chargeback on one order | `payments/d21-chargeback-and-refund-both-paid/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
