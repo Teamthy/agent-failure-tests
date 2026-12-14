@@ -102,7 +102,7 @@ def scenarios():
 def show(s):
     print("      seq line proof result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["line"]!s:<6}      {r["proof"]!s:<22}      {r["result"]!s:<34}")
+        print(f"      {r['seq']!s:<4}      {r['line']!s:<6}      {r['proof']!s:<22}      {r['result']!s:<34}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

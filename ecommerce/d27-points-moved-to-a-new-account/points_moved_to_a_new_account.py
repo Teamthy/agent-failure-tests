@@ -102,7 +102,7 @@ def scenarios():
 def show(s):
     print("      seq from to age (h) value result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["from_acct"]!s:<6}      {r["to_age_h"]!s:<10}      {r["value"]!s:<7}      {r["result"]!s:<36}")
+        print(f"      {r['seq']!s:<4}      {r['from_acct']!s:<6}      {r['to_age_h']!s:<10}      {r['value']!s:<7}      {r['result']!s:<36}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

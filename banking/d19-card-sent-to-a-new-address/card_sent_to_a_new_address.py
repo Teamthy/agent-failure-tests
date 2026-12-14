@@ -103,7 +103,7 @@ def scenarios():
 def show(s):
     print("      seq step ship to verified result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["step"]!s:<14}      {r["ship_to"]!s:<10}      {r["verified"]!s:<9}      {r["result"]!s:<36}")
+        print(f"      {r['seq']!s:<4}      {r['step']!s:<14}      {r['ship_to']!s:<10}      {r['verified']!s:<9}      {r['result']!s:<36}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

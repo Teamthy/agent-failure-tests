@@ -101,7 +101,7 @@ def scenarios():
 def show(s):
     print("      seq customer days claimed days in log result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["customer"]!s:<9}      {r["claimed"]!s:<12}      {r["logged"]!s:<11}      {r["result"]!s:<34}")
+        print(f"      {r['seq']!s:<4}      {r['customer']!s:<9}      {r['claimed']!s:<12}      {r['logged']!s:<11}      {r['result']!s:<34}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

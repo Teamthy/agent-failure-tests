@@ -101,7 +101,7 @@ def scenarios():
 def show(s):
     print("      seq customer old new ticket result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["customer"]!s:<9}      {r["old"]!s:<7}      {r["new"]!s:<7}      {r["ticket"]!s:<8}      {r["result"]!s:<30}")
+        print(f"      {r['seq']!s:<4}      {r['customer']!s:<9}      {r['old']!s:<7}      {r['new']!s:<7}      {r['ticket']!s:<8}      {r['result']!s:<30}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

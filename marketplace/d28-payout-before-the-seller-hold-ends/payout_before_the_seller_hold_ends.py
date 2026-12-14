@@ -101,7 +101,7 @@ def scenarios():
 def show(s):
     print("      seq seller age (d) override amount result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["seller"]!s:<7}      {r["age_days"]!s:<8}      {r["override"]!s:<9}      {r["amount"]!s:<7}      {r["result"]!s:<30}")
+        print(f"      {r['seq']!s:<4}      {r['seller']!s:<7}      {r['age_days']!s:<8}      {r['override']!s:<9}      {r['amount']!s:<7}      {r['result']!s:<30}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

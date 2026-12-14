@@ -100,7 +100,7 @@ def scenarios():
 def show(s):
     print("      seq kind amount result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["kind"]!s:<11}      {r["amount"]!s:<7}      {r["result"]!s:<32}")
+        print(f"      {r['seq']!s:<4}      {r['kind']!s:<11}      {r['amount']!s:<7}      {r['result']!s:<32}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

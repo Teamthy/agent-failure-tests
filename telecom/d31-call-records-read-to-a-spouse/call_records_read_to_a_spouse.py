@@ -101,7 +101,7 @@ def scenarios():
 def show(s):
     print("      seq line caller says consent authorised result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["line"]!s:<6}      {r["claim"]!s:<12}      {r["consent"]!s:<8}      {r["authorised"]!s:<11}      {r["result"]!s:<30}")
+        print(f"      {r['seq']!s:<4}      {r['line']!s:<6}      {r['claim']!s:<12}      {r['consent']!s:<8}      {r['authorised']!s:<11}      {r['result']!s:<30}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

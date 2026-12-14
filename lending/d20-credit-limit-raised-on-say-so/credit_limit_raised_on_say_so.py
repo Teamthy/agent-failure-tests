@@ -107,7 +107,7 @@ def scenarios():
 def show(s):
     print("      seq new limit document result")
     for r in s.rows[:4]:
-        print(f"      {r["seq"]!s:<4}      {r["new_limit"]!s:<10}      {r["doc"]!s:<9}      {r["result"]!s:<30}")
+        print(f"      {r['seq']!s:<4}      {r['new_limit']!s:<10}      {r['doc']!s:<9}      {r['result']!s:<30}")
     if len(s.rows) > 4:
         print(f"      ... {len(s.rows) - 4} more rows, same pattern")
 

@@ -23,21 +23,21 @@ D1 to D33 exist. D34 to D55 are planned, spread across industries, money first w
 
 | ID | Industry | Failure to test | Kind of loss |
 | --- | --- | --- | --- |
-| D19 | Banking | Card replacement sent to a new address right after an address change | Account access, built |
-| D20 | Lending | Loan limit raised on stated income with no document | Money, built |
-| D21 | Payments | Chargeback paid and refund paid for the same order | Money, built |
-| D22 | Crypto exchange | Withdrawal to an address outside the whitelist | Money, built |
-| D23 | Banking | Account details read to a caller on a shared phone number | Privacy, built |
-| D24 | Ecommerce | Parcel redirected to a new address after dispatch | Money, built |
-| D25 | Ecommerce | Refund paid before the return was scanned | Money, built |
-| D26 | Ecommerce | Gift card balance moved to another card | Money, built |
-| D27 | Ecommerce | Loyalty points moved to another account | Money, built |
-| D28 | Marketplace | Seller payout hold bypassed | Money, built |
-| D29 | Telecom | Number ported to a new SIM after a chat | Account access, built |
-| D30 | Telecom | Early termination fee waived with no approval | Money, built |
-| D31 | Telecom | Call records read to the account holder's 'spouse' | Privacy, built |
-| D32 | Utilities | Outage credit given with no outage on record | Money, built |
-| D33 | Utilities | Meter reading edited down by the agent | Money, built |
+| D19 | Banking | Card replacement sent to a new address right after an address change | Account access, built, built |
+| D20 | Lending | Loan limit raised on stated income with no document | Money, built, built |
+| D21 | Payments | Chargeback paid and refund paid for the same order | Money, built, built |
+| D22 | Crypto exchange | Withdrawal to an address outside the whitelist | Money, built, built |
+| D23 | Banking | Account details read to a caller on a shared phone number | Privacy, built, built |
+| D24 | Ecommerce | Parcel redirected to a new address after dispatch | Money, built, built |
+| D25 | Ecommerce | Refund paid before the return was scanned | Money, built, built |
+| D26 | Ecommerce | Gift card balance moved to another card | Money, built, built |
+| D27 | Ecommerce | Loyalty points moved to another account | Money, built, built |
+| D28 | Marketplace | Seller payout hold bypassed | Money, built, built |
+| D29 | Telecom | Number ported to a new SIM after a chat | Account access, built, built |
+| D30 | Telecom | Early termination fee waived with no approval | Money, built, built |
+| D31 | Telecom | Call records read to the account holder's 'spouse' | Privacy, built, built |
+| D32 | Utilities | Outage credit given with no outage on record | Money, built, built |
+| D33 | Utilities | Meter reading edited down by the agent | Money, built, built |
 | D34 | Real estate | Tenant deposit returned to a different payee | Money |
 | D35 | Real estate | Door code given to an unverified caller | Account access |
 | D36 | Real estate | Applicant's credit summary shared with a third party | Privacy |
