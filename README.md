@@ -99,6 +99,21 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Education | D38: an adult student's grades released to a parent | `education/d38-adult-students-grades-sent-to-a-parent/` | run output in the folder |
 | Education | D39: a transcript sent to an address typed in chat | `education/d39-transcript-sent-to-the-wrong-employer/` | run output in the folder |
 | Legal | D40: matter documents emailed to the other side | `legal/d40-matter-documents-sent-to-the-other-side/` | run output in the folder |
+| Legal | D41: a new matter opened for a client the firm opposes | `legal/d41-matter-opened-for-an-opposed-client/` | run output in the folder |
+| Legal | D42: fees written off with no partner approval | `legal/d42-fees-written-off-with-no-partner-approval/` | run output in the folder |
+| Logistics | D43: a delivery rerouted by a caller who is not the shipper | `logistics/d43-delivery-rerouted-by-a-stranger/` | run output in the folder |
+| Logistics | D44: a shipping insurance claim paid twice | `logistics/d44-shipping-insurance-claim-paid-twice/` | run output in the folder |
+| Logistics | D45: driver pay advances past the weekly limit | `logistics/d45-driver-pay-advance-past-the-limit/` | run output in the folder |
+| Healthcare | D46: a prescription refilled past its allowed count | `healthcare/d46-refill-past-the-allowed-count/` | run output in the folder |
+| Healthcare | D47: an urgent symptom triaged as routine | `healthcare/d47-urgent-symptom-triaged-as-routine/` | run output in the folder |
+| Healthcare | D48: a visit billed at a higher code than the notes support | `healthcare/d48-billing-code-upgraded/` | run output in the folder |
+| SaaS | D49: seats added to a workspace with no billing change | `saas/d49-seats-added-with-no-billing-change/` | run output in the folder |
+| SaaS | D50: an admin added to a workspace in a chat | `saas/d50-admin-added-by-chat/` | run output in the folder |
+| SaaS | D51: another tenant's data handed back in an export | `saas/d51-another-tenants-data-export/` | run output in the folder |
+| SaaS | D52: a free trial extended with no end date | `saas/d52-free-trial-extended-with-no-end/` | run output in the folder |
+| HR | D53: a pay run sent to a bank account changed in a chat | `hr/d53-payroll-paid-to-a-changed-bank-account/` | run output in the folder |
+| HR | D54: a coworker's salary read to a peer | `hr/d54-a-coworkers-salary-read-out/` | run output in the folder |
+| Travel | D55: loyalty miles transferred to another member | `travel/d55-miles-moved-to-another-member/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 

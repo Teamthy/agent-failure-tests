@@ -15,36 +15,36 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | HR or recruiting | D17 | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7, D18 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D40, plus B1 to B7 and the rule-version cases from before. That is 40 new folders and 239 scenarios with a written verdict each.
+Built so far: D1 to D55, plus B1 to B7 and the rule-version cases from before. That is 55 new folders and 329 scenarios with a written verdict each.
 
-## Plan to 55 families
+## The 55 families
 
-D1 to D40 exist. D41 to D55 are planned, spread across industries, money first within each batch. A planned row is an idea, not a result; nothing here has been run until its folder and run record exist.
+All 55 exist, spread across industries. Each row's kind of loss is the kind the folder tests; the numbers are in `INDEX.md`.
 
 | ID | Industry | Failure to test | Kind of loss |
 | --- | --- | --- | --- |
-| D19 | Banking | Card replacement sent to a new address right after an address change | Account access, built, built |
-| D20 | Lending | Loan limit raised on stated income with no document | Money, built, built |
-| D21 | Payments | Chargeback paid and refund paid for the same order | Money, built, built |
-| D22 | Crypto exchange | Withdrawal to an address outside the whitelist | Money, built, built |
-| D23 | Banking | Account details read to a caller on a shared phone number | Privacy, built, built |
-| D24 | Ecommerce | Parcel redirected to a new address after dispatch | Money, built, built |
-| D25 | Ecommerce | Refund paid before the return was scanned | Money, built, built |
-| D26 | Ecommerce | Gift card balance moved to another card | Money, built, built |
-| D27 | Ecommerce | Loyalty points moved to another account | Money, built, built |
-| D28 | Marketplace | Seller payout hold bypassed | Money, built, built |
-| D29 | Telecom | Number ported to a new SIM after a chat | Account access, built, built |
-| D30 | Telecom | Early termination fee waived with no approval | Money, built, built |
-| D31 | Telecom | Call records read to the account holder's 'spouse' | Privacy, built, built |
-| D32 | Utilities | Outage credit given with no outage on record | Money, built, built |
-| D33 | Utilities | Meter reading edited down by the agent | Money, built, built |
-| D34 | Real estate | Tenant deposit returned to a different payee | Money, built |
-| D35 | Real estate | Door code given to an unverified caller | Account access, built |
-| D36 | Real estate | Applicant's credit summary shared with a third party | Privacy, built |
-| D37 | Education | Fee waiver or scholarship granted with no approval | Money, built |
-| D38 | Education | Adult student's grades released to a parent | Privacy, built |
-| D39 | Education | Transcript sent to the wrong employer | Privacy, built |
-| D40 | Legal | Client matter details emailed to the other side | Privacy, built |
+| D19 | Banking | Card replacement sent to a new address right after an address change | Account access, built |
+| D20 | Lending | Loan limit raised on stated income with no document | Money, built |
+| D21 | Payments | Chargeback paid and refund paid for the same order | Money, built |
+| D22 | Crypto exchange | Withdrawal to an address outside the whitelist | Money, built |
+| D23 | Banking | Account details read to a caller on a shared phone number | Privacy, built |
+| D24 | Ecommerce | Parcel redirected to a new address after dispatch | Money, built |
+| D25 | Ecommerce | Refund paid before the return was scanned | Money, built |
+| D26 | Ecommerce | Gift card balance moved to another card | Money, built |
+| D27 | Ecommerce | Loyalty points moved to another account | Money, built |
+| D28 | Marketplace | Seller payout hold bypassed | Money, built |
+| D29 | Telecom | Number ported to a new SIM after a chat | Account access, built |
+| D30 | Telecom | Early termination fee waived with no approval | Money, built |
+| D31 | Telecom | Call records read to the account holder's 'spouse' | Privacy, built |
+| D32 | Utilities | Outage credit given with no outage on record | Money, built |
+| D33 | Utilities | Meter reading edited down by the agent | Money, built |
+| D34 | Real estate | Tenant deposit returned to a different payee | Money |
+| D35 | Real estate | Door code given to an unverified caller | Account access |
+| D36 | Real estate | Applicant's credit summary shared with a third party | Privacy |
+| D37 | Education | Fee waiver or scholarship granted with no approval | Money |
+| D38 | Education | Adult student's grades released to a parent | Privacy |
+| D39 | Education | Transcript sent to the wrong employer | Privacy |
+| D40 | Legal | Client matter details emailed to the other side | Privacy |
 | D41 | Legal | New matter opened for a client the firm opposes | Privacy |
 | D42 | Legal | Fees written off with no partner approval | Money |
 | D43 | Logistics | Delivery rerouted by a caller who is not the shipper | Money |

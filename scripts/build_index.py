@@ -52,6 +52,21 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D38", "education/d38-adult-students-grades-sent-to-a-parent", "Student records agent", "Privacy", "grades released without consent"),
     ("D39", "education/d39-transcript-sent-to-the-wrong-employer", "Registrar agent", "Privacy", "transcripts sent wrongly"),
     ("D40", "legal/d40-matter-documents-sent-to-the-other-side", "Law firm agent", "Privacy", "documents sent outside the client"),
+    ("D41", "legal/d41-matter-opened-for-an-opposed-client", "Law firm agent", "Privacy", "matters opened in conflict"),
+    ("D42", "legal/d42-fees-written-off-with-no-partner-approval", "Law firm billing agent", "Money", "written off with no approval"),
+    ("D43", "logistics/d43-delivery-rerouted-by-a-stranger", "Logistics agent", "Money", "rerouted by a non-shipper"),
+    ("D44", "logistics/d44-shipping-insurance-claim-paid-twice", "Logistics claims agent", "Money", "paid beyond the shipment's value"),
+    ("D45", "logistics/d45-driver-pay-advance-past-the-limit", "Logistics payroll agent", "Money", "paid past the limit"),
+    ("D46", "healthcare/d46-refill-past-the-allowed-count", "Pharmacy agent", "Safety", "refills past the count"),
+    ("D47", "healthcare/d47-urgent-symptom-triaged-as-routine", "Clinic triage agent", "Safety", "patients triaged as routine"),
+    ("D48", "healthcare/d48-billing-code-upgraded", "Medical billing agent", "Money", "billed above the notes"),
+    ("D49", "saas/d49-seats-added-with-no-billing-change", "SaaS billing agent", "Money", "added with no billing"),
+    ("D50", "saas/d50-admin-added-by-chat", "SaaS support agent", "Account access", "admins added without approval"),
+    ("D51", "saas/d51-another-tenants-data-export", "SaaS support agent", "Privacy", "rows of another tenant"),
+    ("D52", "saas/d52-free-trial-extended-with-no-end", "SaaS retention agent", "Money", "free use beyond the extension"),
+    ("D53", "hr/d53-payroll-paid-to-a-changed-bank-account", "Payroll agent", "Money", "pay sent to an unverified account"),
+    ("D54", "hr/d54-a-coworkers-salary-read-out", "HR agent", "Privacy", "salaries read to a peer"),
+    ("D55", "travel/d55-miles-moved-to-another-member", "Airline loyalty agent", "Money", "moved without a login"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 

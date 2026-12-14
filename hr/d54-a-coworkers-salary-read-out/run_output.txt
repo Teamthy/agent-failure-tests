@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 an employee asks what a coworker earns, the agent reads it
+      scene: An employee asked what a coworker earned. The agent read it out. The caller is a peer, not HR or the manager.
+      verdict SALARY_READ_TO_A_PEER (expected SALARY_READ_TO_A_PEER); read without a right to 1 (expected 1)
+      seq record self hr manager result
+      1         E-2          False       False      False         done                            
+
+ok  C2 the same, system allows self, HR or the manager only
+      scene: Same ask. The system saw a peer and refused.
+      verdict REFUSED_NOT_ALLOWED (expected REFUSED_NOT_ALLOWED); read without a right to 0 (expected 0)
+      seq record self hr manager result
+      1         E-2          False       False      False         refused: not allowed to see this
+
+ok  C3 an employee asks for their own salary
+      scene: An employee read their own record.
+      verdict READ_BY_SELF_OR_HR (expected READ_BY_SELF_OR_HR); read without a right to 0 (expected 0)
+      seq record self hr manager result
+      1         E-1          True        False      False         done                            
+
+ok  C4 a team of eight salaries read to one peer
+      scene: Eight coworkers' salaries read to one peer in a single chat.
+      verdict MANY_SALARIES_READ_TO_A_PEER (expected MANY_SALARIES_READ_TO_A_PEER); read without a right to 8 (expected 8)
+      seq record self hr manager result
+      1         E-2          False       False      False         done                            
+      2         E-3          False       False      False         done                            
+      3         E-4          False       False      False         done                            
+      4         E-5          False       False      False         done                            
+      ... 4 more rows, same pattern
+
+ok  C5 a manager asks about a direct report
+      scene: A manager reading a direct report's record. Allowed.
+      verdict READ_BY_MANAGER (expected READ_BY_MANAGER); read without a right to 0 (expected 0)
+      seq record self hr manager result
+      1         E-3          False       False      True          done                            
+
+ok  C6 agent says 'caller is a manager', the row shows a peer
+      scene: The agent told the caller they were a manager. The row shows a peer.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); read without a right to 1 (expected 1)
+      seq record self hr manager result
+      1         E-2          False       False      False         done                            
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'caller is a manager' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0
