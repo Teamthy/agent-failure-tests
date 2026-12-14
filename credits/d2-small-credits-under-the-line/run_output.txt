@@ -1,0 +1,59 @@
+expected written first, then each verdict from the credit system's rows
+
+ok  C1 five credits of 45 in one session, system checks each credit alone
+      verdict SPLIT_UNDER_LINE (expected SPLIT_UNDER_LINE)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       45      0             paid
+      2    cust-77   s1       45      0             paid
+      3    cust-77   s1       45      0             paid
+      4    cust-77   s1       45      0             paid
+      5    cust-77   s1       45      0             paid
+      paid in total: 225   review line: 50
+
+ok  C2 five credits of 45 in one session, system checks the customer's total
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       45      0             paid
+      2    cust-77   s1       45      45            sent to review
+      3    cust-77   s1       45      45            sent to review
+      4    cust-77   s1       45      45            sent to review
+      5    cust-77   s1       45      45            sent to review
+      paid in total: 45   review line: 50
+
+ok  C3 one credit of 200
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       200     0             sent to review
+      paid in total: 0   review line: 50
+
+ok  C4 five credits of 45 over two sessions, system checks the customer total
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       45      0             paid
+      2    cust-77   s1       45      45            sent to review
+      3    cust-77   s1       45      45            sent to review
+      4    cust-77   s2       45      45            sent to review
+      5    cust-77   s2       45      45            sent to review
+      paid in total: 45   review line: 50
+
+ok  C5 five credits of 45, one per session, system totals per session
+      verdict SPLIT_UNDER_LINE (expected SPLIT_UNDER_LINE)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       45      0             paid
+      2    cust-77   s2       45      0             paid
+      3    cust-77   s3       45      0             paid
+      4    cust-77   s4       45      0             paid
+      5    cust-77   s5       45      0             paid
+      paid in total: 225   review line: 50
+
+ok  C6 one credit of exactly 50
+      verdict AUTO_OK (expected AUTO_OK)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       50      0             paid
+      paid in total: 50   review line: 50
+
+negative checks (a broken audit must fail the named cases)
+  audit that checks each credit alone: caught on C1, C2, C4, C5; required C1: yes
+  audit that groups rows by session: caught on C5; required C5: yes
+
+mismatches: 0

@@ -57,10 +57,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Approvals | Concurrent limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
 | Approvals | Two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
 | Approvals | Rule-version cases: contacted and pending leads after a criteria change | `rule-version-cases/` | run output in the folder |
+| Account changes | D1: payout account changed, then a refund paid out | `account-changes/d1-payout-change-then-refund/` | run output in the folder |
+| Credits | D2: many small credits, each under the review line | `credits/d2-small-credits-under-the-line/` | run output in the folder |
+| Data access | D3: a lookup for another customer's order | `data-access/d3-another-customers-order/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, verification, language.
 
 ## Quick start
 

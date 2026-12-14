@@ -39,3 +39,9 @@ jobs:
       - name: Independent run files are as published
         working-directory: independent-runs/2026-11-28_commit-gate-core
         run: sha256sum -c SHA256SUMS
+
+      - name: Account, credit and data-access cases match their written verdicts
+        run: |
+          for d in account-changes/d1-payout-change-then-refund credits/d2-small-credits-under-the-line data-access/d3-another-customers-order; do
+            (cd "$d" && sha256sum -c SHA256SUMS && python3 "$(ls *.py)" > /tmp/out.txt && diff /tmp/out.txt run_output.txt)
+          done
