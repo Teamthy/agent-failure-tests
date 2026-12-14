@@ -86,6 +86,12 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Ecommerce | D26: a gift card balance moved | `ecommerce/d26-gift-card-balance-moved/` | run output in the folder |
 | Loyalty | D27: points moved to a new account | `ecommerce/d27-points-moved-to-a-new-account/` | run output in the folder |
 | Marketplace | D28: a payout to a brand-new seller | `marketplace/d28-payout-before-the-seller-hold-ends/` | run output in the folder |
+| Banking | D23: account details read to a shared phone | `banking/d23-details-read-to-a-shared-phone/` | run output in the folder |
+| Telecom | D29: a number moved to a new SIM | `telecom/d29-number-moved-to-a-new-sim/` | run output in the folder |
+| Telecom | D30: a termination fee waived with no approval | `telecom/d30-termination-fee-waived/` | run output in the folder |
+| Telecom | D31: call records read to a 'spouse' | `telecom/d31-call-records-read-to-a-spouse/` | run output in the folder |
+| Utilities | D32: an outage credit with no outage on record | `utilities/d32-outage-credit-with-no-outage/` | run output in the folder |
+| Utilities | D33: a meter reading edited down | `utilities/d33-meter-reading-edited-down/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 

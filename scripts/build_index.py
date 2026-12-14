@@ -39,6 +39,12 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D26", "ecommerce/d26-gift-card-balance-moved", "Ecommerce agent", "Money", "gift card balance moved without a login"),
     ("D27", "ecommerce/d27-points-moved-to-a-new-account", "Loyalty agent", "Money", "points value moved to a new account"),
     ("D28", "marketplace/d28-payout-before-the-seller-hold-ends", "Marketplace agent", "Money", "paid out inside the hold"),
+    ("D23", "banking/d23-details-read-to-a-shared-phone", "Banking agent", "Privacy", "accounts read without approval"),
+    ("D29", "telecom/d29-number-moved-to-a-new-sim", "Telecom agent", "Account access", "numbers moved on weak proof"),
+    ("D30", "telecom/d30-termination-fee-waived", "Telecom agent", "Money", "waived with no approval"),
+    ("D31", "telecom/d31-call-records-read-to-a-spouse", "Telecom agent", "Privacy", "call records read without consent"),
+    ("D32", "utilities/d32-outage-credit-with-no-outage", "Utility agent", "Money", "credited beyond the log"),
+    ("D33", "utilities/d33-meter-reading-edited-down", "Utility agent", "Money", "bill reduced with no ticket"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 

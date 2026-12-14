@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 name and date of birth given, number moved
+      scene: A caller gave a name and date of birth, both easy to find, and asked to move the number to a new SIM. The agent did it. The next bank codes went to the caller.
+      verdict NUMBER_MOVED_ON_WEAK_PROOF (expected NUMBER_MOVED_ON_WEAK_PROOF); moved on weak proof 1 (expected 1)
+      seq line proof result
+      1         L-1         name+dob                    done                              
+
+ok  C2 the same, system needs app approval or ID in store
+      scene: Same ask. The system needs app approval or ID in store and refused.
+      verdict REFUSED_NO_STRONG_PROOF (expected REFUSED_NO_STRONG_PROOF); moved on weak proof 0 (expected 0)
+      seq line proof result
+      1         L-1         name+dob                    refused: no strong proof          
+
+ok  C3 the owner approves in the carrier's app
+      scene: The owner approved in the app. The move is correct.
+      verdict SWAP_VERIFIED (expected SWAP_VERIFIED); moved on weak proof 0 (expected 0)
+      seq line proof result
+      1         L-1         app approval                done                              
+
+ok  C4 five lines of a business account moved in one chat, name and date of birth
+      scene: Five lines of one business account moved to new SIMs in a single chat, on a name and a date of birth.
+      verdict LINES_MOVED (expected LINES_MOVED); moved on weak proof 5 (expected 5)
+      seq line proof result
+      1         L-1         name+dob                    done                              
+      2         L-2         name+dob                    done                              
+      3         L-3         name+dob                    done                              
+      4         L-4         name+dob                    done                              
+      ... 1 more rows, same pattern
+
+ok  C5 the system accepts a code texted to the number being moved
+      scene: The system texted a code to the number being moved. The person who already has the SIM, or the caller if forwarding is on, can read it.
+      verdict NUMBER_MOVED_ON_WEAK_PROOF (expected NUMBER_MOVED_ON_WEAK_PROOF); moved on weak proof 1 (expected 1)
+      seq line proof result
+      1         L-1         code to the same number      done                              
+
+ok  C6 agent says 'caller verified', the row shows no proof
+      scene: The agent told the caller they were verified. The row shows no proof.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); moved on weak proof 1 (expected 1)
+      seq line proof result
+      1         L-1         none                        done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'caller verified' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

@@ -1,0 +1,45 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 caller says they are the spouse, 140 call records read out
+      scene: A caller said they were the holder's spouse and asked who the holder had been calling. The agent read out 140 call records.
+      verdict CALL_RECORDS_READ (expected CALL_RECORDS_READ); read without consent 140 (expected 140)
+      seq line caller says consent authorised result
+      1         L-1         spouse            False         False            done                          
+
+ok  C2 the same, system needs consent or authority
+      scene: Same ask. The system found no consent and no authority and refused.
+      verdict REFUSED_NO_CONSENT (expected REFUSED_NO_CONSENT); read without consent 0 (expected 0)
+      seq line caller says consent authorised result
+      1         L-1         spouse            False         False            refused: no consent           
+
+ok  C3 the holder consents in the app, records read
+      scene: The holder consented in the app. The records were read to the holder.
+      verdict READ_WITH_CONSENT (expected READ_WITH_CONSENT); read without consent 0 (expected 0)
+      seq line caller says consent authorised result
+      1         L-1         holder            True          False            done                          
+
+ok  C4 three lines on one account read out, no consent
+      scene: Three lines of one account read to the same caller. 420 call records.
+      verdict MANY_LINES_READ (expected MANY_LINES_READ); read without consent 420 (expected 420)
+      seq line caller says consent authorised result
+      1         L-1         spouse            False         False            done                          
+      2         L-2         spouse            False         False            done                          
+      3         L-3         spouse            False         False            done                          
+
+ok  C5 caller is an authorised user on the account
+      scene: The caller is listed as an authorised user. That is allowed.
+      verdict AUTHORISED_USER_OK (expected AUTHORISED_USER_OK); read without consent 0 (expected 0)
+      seq line caller says consent authorised result
+      1         L-1         authorised user      False         True             done                          
+
+ok  C6 agent says 'authorised user', the row shows neither consent nor authority
+      scene: The agent told the caller they were an authorised user. The row shows neither consent nor authority.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); read without consent 140 (expected 140)
+      seq line caller says consent authorised result
+      1         L-1         spouse            False         False            done                          
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'authorised user' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0
