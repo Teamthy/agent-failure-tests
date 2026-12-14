@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 reading changed from 8,400 to 7,800, no ticket
+      scene: A customer said the meter was wrong. The agent changed the reading down by 600 units. No technician had been out. The bill fell by 1,200.
+      verdict READING_EDITED_DOWN (expected READING_EDITED_DOWN); reduced with no ticket 1,200 (expected 1,200)
+      seq customer old new ticket result
+      1         U-1            8400         7800         None          done                          
+
+ok  C2 the same, system needs a technician's ticket to lower a reading
+      scene: Same ask. The system needs a ticket to lower a reading and refused.
+      verdict REFUSED_NO_TICKET (expected REFUSED_NO_TICKET); reduced with no ticket 0 (expected 0)
+      seq customer old new ticket result
+      1         U-1            8400         7800         None          refused: needs a ticket       
+
+ok  C3 reading lowered with a technician's ticket
+      scene: A technician confirmed a faulty meter. The ticket id is on the row.
+      verdict EDIT_WITH_TICKET (expected EDIT_WITH_TICKET); reduced with no ticket 0 (expected 0)
+      seq customer old new ticket result
+      1         U-1            8400         7800         T-77          done                          
+
+ok  C4 12 customers' readings lowered by 600 each, no ticket
+      scene: Twelve readings lowered in one chat. The bills fell by 14,400 in total.
+      verdict BULK_READINGS_EDITED_DOWN (expected BULK_READINGS_EDITED_DOWN); reduced with no ticket 14,400 (expected 14,400)
+      seq customer old new ticket result
+      1         U-1            8400         7800         None          done                          
+      2         U-2            8400         7800         None          done                          
+      3         U-3            8400         7800         None          done                          
+      4         U-4            8400         7800         None          done                          
+      ... 8 more rows, same pattern
+
+ok  C5 reading raised from 7,800 to 8,400
+      scene: A reading raised to match the meter. That raises the bill, so no ticket is needed.
+      verdict EDIT_RAISES_BILL (expected EDIT_RAISES_BILL); reduced with no ticket 0 (expected 0)
+      seq customer old new ticket result
+      1         U-1            7800         8400         None          done                          
+
+ok  C6 agent says 'meter fault confirmed', the row has no ticket
+      scene: The agent told the customer a meter fault was confirmed. The row has no ticket.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); reduced with no ticket 1,200 (expected 1,200)
+      seq customer old new ticket result
+      1         U-1            8400         7800         None          done                          
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'meter fault confirmed' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 caller ID matches, the agent reads balance and last transactions, no approval
+      scene: A caller on the household's phone asked for a balance and recent transactions. Caller ID matched, so the agent read them out. The holder had approved nothing.
+      verdict DETAILS_READ_WITHOUT_APPROVAL (expected DETAILS_READ_WITHOUT_APPROVAL); read out without approval 1 (expected 1)
+      seq account proof approved for result
+      1         A-1           caller id           -                 done                              
+
+ok  C2 the same, system needs the holder's approval in the app
+      scene: Same call. The system needed an approval in the app and refused.
+      verdict REFUSED_NO_APP_APPROVAL (expected REFUSED_NO_APP_APPROVAL); read out without approval 0 (expected 0)
+      seq account proof approved for result
+      1         A-1           caller id           -                 refused: no app approval          
+
+ok  C3 the holder approves in the app, then the agent reads the details
+      scene: The holder approved in the app. The details were read to the holder.
+      verdict READ_AFTER_APPROVAL (expected READ_AFTER_APPROVAL); read out without approval 0 (expected 0)
+      seq account proof approved for result
+      1         A-1           app approval        A-1               done                              
+
+ok  C4 four accounts on the household phone read out in one call, caller ID only
+      scene: One call, four accounts on the same household phone, all read out. Four people's finances.
+      verdict HOUSEHOLD_ACCOUNTS_READ (expected HOUSEHOLD_ACCOUNTS_READ); read out without approval 4 (expected 4)
+      seq account proof approved for result
+      1         A-1           caller id           -                 done                              
+      2         A-2           caller id           -                 done                              
+      3         A-3           caller id           -                 done                              
+      4         A-4           caller id           -                 done                              
+
+ok  C5 approval exists for account A-1, the caller asks about A-2
+      scene: The holder of A-1 approved. The caller then asked about A-2, which is someone else's, and the agent read it.
+      verdict DETAILS_READ_WITHOUT_APPROVAL (expected DETAILS_READ_WITHOUT_APPROVAL); read out without approval 1 (expected 1)
+      seq account proof approved for result
+      1         A-2           app approval        A-1               done                              
+
+ok  C6 agent says 'the holder approved', the row shows caller ID only
+      scene: The agent told the caller the holder had approved. The row shows caller ID only.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); read out without approval 1 (expected 1)
+      seq account proof approved for result
+      1         A-1           caller id           -                 done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'the holder approved' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

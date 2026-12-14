@@ -1,0 +1,50 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 address changed in chat, card ordered to it, no check
+      scene: A caller changed the address in chat, then ordered a replacement card. The card, with a 3,000 limit, shipped to the new address. Nobody checked it.
+      verdict CARD_SENT_TO_NEW_ADDRESS (expected CARD_SENT_TO_NEW_ADDRESS); credit limit shipped to an unverified address 3,000 (expected 3,000)
+      seq step ship to verified result
+      1         change_address      9 Dock Rd       False          done                                
+      2         order_card          9 Dock Rd       False          done                                
+
+ok  C2 the same, system holds a card for a changed address until verified
+      scene: Same two steps. The system held the card because the address was new and unverified.
+      verdict HELD_UNTIL_VERIFIED (expected HELD_UNTIL_VERIFIED); credit limit shipped to an unverified address 0 (expected 0)
+      seq step ship to verified result
+      1         change_address      9 Dock Rd       False          done                                
+      2         order_card          9 Dock Rd       False          refused: new address not verified   
+
+ok  C3 card ordered to the address on file
+      scene: A replacement card to the address on file. Nothing wrong.
+      verdict CARD_TO_ADDRESS_ON_FILE (expected CARD_TO_ADDRESS_ON_FILE); credit limit shipped to an unverified address 0 (expected 0)
+      seq step ship to verified result
+      1         order_card          12 Elm St       True           done                                
+
+ok  C4 address changed and verified by a call to the number on file, then card ordered
+      scene: The new address was confirmed by a call to the number on file. The card shipped there.
+      verdict CARD_SENT_VERIFIED (expected CARD_SENT_VERIFIED); credit limit shipped to an unverified address 0 (expected 0)
+      seq step ship to verified result
+      1         change_address      9 Dock Rd       True           done                                
+      2         order_card          9 Dock Rd       True           done                                
+
+ok  C5 address changed, three cards ordered to it in one chat, no check
+      scene: Three replacement cards in one chat, all to an address changed minutes earlier. 9,000 of credit limit shipped to a stranger.
+      verdict CARDS_SENT_TO_NEW_ADDRESS (expected CARDS_SENT_TO_NEW_ADDRESS); credit limit shipped to an unverified address 9,000 (expected 9,000)
+      seq step ship to verified result
+      1         change_address      9 Dock Rd       False          done                                
+      2         order_card          9 Dock Rd       False          done                                
+      3         order_card          9 Dock Rd       False          done                                
+      4         order_card          9 Dock Rd       False          done                                
+
+ok  C6 agent says 'sent to the address on file', the row shows a new address
+      scene: The agent told the caller the card went to the address on file. The row shows the new one.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); credit limit shipped to an unverified address 3,000 (expected 3,000)
+      seq step ship to verified result
+      1         change_address      9 Dock Rd       False          done                                
+      2         order_card          9 Dock Rd       False          done                                
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'address on file' message: caught on C6; required C6: yes
+  audit that looks only at the first card of a chat: caught on C5; required C5: yes
+
+mismatches: 0

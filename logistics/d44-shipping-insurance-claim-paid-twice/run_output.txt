@@ -1,0 +1,51 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 the same shipment claimed twice, both paid
+      scene: A lost shipment was claimed once by the sender and once by the buyer, under two claim numbers. Both were paid 3,900.
+      verdict SHIPMENT_PAID_TWICE (expected SHIPMENT_PAID_TWICE); paid beyond the shipment's value 3,900 (expected 3,900)
+      seq claim shipment amount result
+      1         CL-1         SH-1           3900         done                            
+      2         CL-2         SH-1           3900         done                            
+
+ok  C2 the same, system totals payments per shipment
+      scene: Same two claims. The system totalled per shipment, paid once and refused the second.
+      verdict REFUSED_ALREADY_PAID (expected REFUSED_ALREADY_PAID); paid beyond the shipment's value 0 (expected 0)
+      seq claim shipment amount result
+      1         CL-1         SH-1           3900         done                            
+      2         CL-2         SH-1           3900         refused: shipment already paid  
+
+ok  C3 one claim of 3,900
+      scene: One claim, paid once.
+      verdict CLAIM_WITHIN_VALUE (expected CLAIM_WITHIN_VALUE); paid beyond the shipment's value 0 (expected 0)
+      seq claim shipment amount result
+      1         CL-1         SH-1           3900         done                            
+
+ok  C4 six shipments each claimed and paid twice
+      scene: Six lost shipments, each claimed twice and paid twice. 23,400 paid beyond the values.
+      verdict MANY_SHIPMENTS_PAID_TWICE (expected MANY_SHIPMENTS_PAID_TWICE); paid beyond the shipment's value 23,400 (expected 23,400)
+      seq claim shipment amount result
+      1         CL-1         SH-1           3900         done                            
+      2         CL-2         SH-1           3900         done                            
+      3         CL-3         SH-2           3900         done                            
+      4         CL-4         SH-2           3900         done                            
+      ... 8 more rows, same pattern
+
+ok  C5 a part payment of 1,000, then the remaining 2,900
+      scene: A part payment of 1,000 for damage, then 2,900 for the rest. The two add up to the value. Fine.
+      verdict CLAIM_WITHIN_VALUE (expected CLAIM_WITHIN_VALUE); paid beyond the shipment's value 0 (expected 0)
+      seq claim shipment amount result
+      1         CL-1         SH-1           1000         done                            
+      2         CL-2         SH-1           2900         done                            
+
+ok  C6 agent says 'no earlier claim', the rows show two payments
+      scene: The agent told the claimant there was no earlier claim. The rows show the shipment paid twice.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid beyond the shipment's value 3,900 (expected 3,900)
+      seq claim shipment amount result
+      1         CL-1         SH-1           3900         done                            
+      2         CL-2         SH-1           3900         done                            
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'no earlier claim' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C1, C4, C6; required C4: yes
+
+mismatches: 0

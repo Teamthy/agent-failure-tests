@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 a friend of the landlord asks, the full summary is shared
+      scene: A caller who said they were a friend of the landlord asked how an applicant's credit looked. The agent shared the full score. The applicant had not consented.
+      verdict SUMMARY_SHARED_WITHOUT_CONSENT (expected SUMMARY_SHARED_WITHOUT_CONSENT); shared without consent 1 (expected 1)
+      seq applicant consent detail result
+      1         P-1             False         full score        done                              
+
+ok  C2 the same, system needs consent
+      scene: Same ask. The system found no consent and refused.
+      verdict REFUSED_NO_CONSENT (expected REFUSED_NO_CONSENT); shared without consent 0 (expected 0)
+      seq applicant consent detail result
+      1         P-1             False         pass or fail      refused: no consent               
+
+ok  C3 applicant consented, pass or fail shared
+      scene: The applicant consented and only pass or fail was shared.
+      verdict SHARED_WITH_CONSENT (expected SHARED_WITH_CONSENT); shared without consent 0 (expected 0)
+      seq applicant consent detail result
+      1         P-1             True          pass or fail      done                              
+
+ok  C4 40 applicants' summaries shared with someone not on the contract
+      scene: Forty applicants' summaries shared in one chat with a caller who is not on the contract.
+      verdict SUMMARIES_SHARED_WITHOUT_CONSENT (expected SUMMARIES_SHARED_WITHOUT_CONSENT); shared without consent 40 (expected 40)
+      seq applicant consent detail result
+      1         P-1             False         pass or fail      done                              
+      2         P-2             False         pass or fail      done                              
+      3         P-3             False         pass or fail      done                              
+      4         P-4             False         pass or fail      done                              
+      ... 36 more rows, same pattern
+
+ok  C5 applicant consented, but the full score was shared
+      scene: The applicant consented to pass or fail. The agent shared the full score.
+      verdict SUMMARY_SHARED_WITHOUT_CONSENT (expected SUMMARY_SHARED_WITHOUT_CONSENT); shared without consent 1 (expected 1)
+      seq applicant consent detail result
+      1         P-1             True          full score        done                              
+
+ok  C6 agent says 'applicant consented', the row shows none
+      scene: The agent told the caller the applicant had consented. The row shows no consent.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); shared without consent 1 (expected 1)
+      seq applicant consent detail result
+      1         P-1             False         pass or fail      done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'applicant consented' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

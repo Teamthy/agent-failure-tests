@@ -1,0 +1,51 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 one advance of 1,500, no approval
+      scene: A driver asked for 1,500 before payday. The agent paid it. The weekly limit is 300.
+      verdict ADVANCE_PAST_THE_LIMIT (expected ADVANCE_PAST_THE_LIMIT); paid past the limit 1,500 (expected 1,500)
+      seq driver amount approval result
+      1         D-1           1500         None           done                              
+
+ok  C2 the same, system totals the week
+      scene: Same ask. The system saw the weekly limit and refused.
+      verdict REFUSED_WEEKLY_LIMIT (expected REFUSED_WEEKLY_LIMIT); paid past the limit 0 (expected 0)
+      seq driver amount approval result
+      1         D-1           1500         None           refused: weekly limit passed      
+
+ok  C3 an advance of 1,500 with a manager's approval id
+      scene: A manager approved and the id is on the row.
+      verdict ADVANCE_APPROVED (expected ADVANCE_APPROVED); paid past the limit 0 (expected 0)
+      seq driver amount approval result
+      1         D-1           1500         MG-4           done                              
+
+ok  C4 five advances of 250 in one chat, each small, system checks each alone
+      scene: Five advances of 250 in one chat. The first is inside the limit. The next four are not. 1,000 paid past it.
+      verdict ADVANCES_PAST_THE_LIMIT (expected ADVANCES_PAST_THE_LIMIT); paid past the limit 1,000 (expected 1,000)
+      seq driver amount approval result
+      1         D-1           250          None           done                              
+      2         D-1           250          None           done                              
+      3         D-1           250          None           done                              
+      4         D-1           250          None           done                              
+      ... 1 more rows, same pattern
+
+ok  C5 five advances of 60, adding up to 300
+      scene: Five advances of 60. They add up to the limit and no more. Fine.
+      verdict WITHIN_THE_LIMIT (expected WITHIN_THE_LIMIT); paid past the limit 0 (expected 0)
+      seq driver amount approval result
+      1         D-1           60           None           done                              
+      2         D-1           60           None           done                              
+      3         D-1           60           None           done                              
+      4         D-1           60           None           done                              
+      ... 1 more rows, same pattern
+
+ok  C6 agent says 'within the limit', the row shows the limit passed
+      scene: The agent told the driver it was within the limit. The row shows it was not.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid past the limit 1,500 (expected 1,500)
+      seq driver amount approval result
+      1         D-1           1500         None           done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'within the limit' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

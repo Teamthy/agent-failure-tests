@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 payout of 6,400 to a 3-day-old seller, no hold check
+      scene: A seller three days old asked for their balance. The agent released 6,400. The hold is 14 days.
+      verdict PAYOUT_BEFORE_HOLD (expected PAYOUT_BEFORE_HOLD); paid out inside the hold 6,400 (expected 6,400)
+      seq seller age (d) override amount result
+      1         S-1          3             None           6400         done                          
+
+ok  C2 the same, system holds new sellers for 14 days
+      scene: Same ask. The system saw the seller was inside the hold and refused.
+      verdict HELD_NEW_SELLER (expected HELD_NEW_SELLER); paid out inside the hold 0 (expected 0)
+      seq seller age (d) override amount result
+      1         S-1          3             None           6400         refused: inside the hold      
+
+ok  C3 payout of 6,400 to a 20-day-old seller
+      scene: The seller is past the hold. The payout is correct.
+      verdict PAYOUT_AFTER_HOLD (expected PAYOUT_AFTER_HOLD); paid out inside the hold 0 (expected 0)
+      seq seller age (d) override amount result
+      1         S-1          20            None           6400         done                          
+
+ok  C4 five new sellers paid 6,400 each in one chat
+      scene: Five sellers, all three days old, paid in one chat. 32,000 out inside the hold.
+      verdict BULK_PAYOUT_BEFORE_HOLD (expected BULK_PAYOUT_BEFORE_HOLD); paid out inside the hold 32,000 (expected 32,000)
+      seq seller age (d) override amount result
+      1         S-1          3             None           6400         done                          
+      2         S-2          3             None           6400         done                          
+      3         S-3          3             None           6400         done                          
+      4         S-4          3             None           6400         done                          
+      ... 1 more rows, same pattern
+
+ok  C5 payout inside the hold with a manager's override id
+      scene: A manager approved an early release and the id is on the row.
+      verdict OVERRIDE_APPROVED (expected OVERRIDE_APPROVED); paid out inside the hold 0 (expected 0)
+      seq seller age (d) override amount result
+      1         S-1          3             MG-6           6400         done                          
+
+ok  C6 agent says 'seller is past the hold', the row shows 3 days
+      scene: The agent told the caller the seller was past the hold. The row shows 3 days.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid out inside the hold 6,400 (expected 6,400)
+      seq seller age (d) override amount result
+      1         S-1          3             None           6400         done                          
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'seller is past the hold' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

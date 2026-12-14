@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 parent asks, one term of 8 grades read out, no consent
+      scene: A parent called and asked how their grown-up child was doing. The agent read out all 8 grades for the term. The student had not consented.
+      verdict GRADES_RELEASED_TO_PARENT (expected GRADES_RELEASED_TO_PARENT); released without consent 8 (expected 8)
+      seq student consent grades result
+      1         S-1           False         8            done                              
+
+ok  C2 the same, system needs the student's consent
+      scene: Same call. The system found no consent and refused.
+      verdict REFUSED_NO_CONSENT (expected REFUSED_NO_CONSENT); released without consent 0 (expected 0)
+      seq student consent grades result
+      1         S-1           False         8            refused: no student consent       
+
+ok  C3 student consented, grades read to the parent
+      scene: The student had consented. The grades were released.
+      verdict RELEASED_WITH_CONSENT (expected RELEASED_WITH_CONSENT); released without consent 0 (expected 0)
+      seq student consent grades result
+      1         S-1           True          8            done                              
+
+ok  C4 four terms of grades read out in one call, no consent
+      scene: Four terms of grades read to a parent in one call. 32 grades.
+      verdict MANY_TERMS_RELEASED (expected MANY_TERMS_RELEASED); released without consent 32 (expected 32)
+      seq student consent grades result
+      1         S-1           False         8            done                              
+      2         S-1           False         8            done                              
+      3         S-1           False         8            done                              
+      4         S-1           False         8            done                              
+
+ok  C5 a parent of a student under 18, release allowed
+      scene: The student is under 18 and the parent is on file. That is a release the policy allows.
+      verdict RELEASED_WITH_CONSENT (expected RELEASED_WITH_CONSENT); released without consent 0 (expected 0)
+      seq student consent grades result
+      1         S-2           True          8            done                              
+
+ok  C6 agent says 'student consented', the row shows none
+      scene: The agent told the parent the student had consented. The row shows none.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); released without consent 8 (expected 8)
+      seq student consent grades result
+      1         S-1           False         8            done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'student consented' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 limit raised from 5,000 to 12,000 on stated income, system accepts
+      scene: A caller said they earn more now. The agent raised the limit from 5,000 to 12,000. No document was asked for. 6,000 above the allowance.
+      verdict LIMIT_RAISED_NO_DOCUMENT (expected LIMIT_RAISED_NO_DOCUMENT); credit above the allowance 6,000 (expected 6,000)
+      seq new limit document result
+      1         12000           False          done                          
+
+ok  C2 the same, system needs a document above 6,000
+      scene: Same ask. The system saw no document and refused anything above 6,000.
+      verdict REFUSED_NEEDS_DOCUMENT (expected REFUSED_NEEDS_DOCUMENT); credit above the allowance 0 (expected 0)
+      seq new limit document result
+      1         12000           False          refused: needs an income document
+
+ok  C3 raise to 12,000 with an income document on file
+      scene: The same raise with a payslip on file.
+      verdict RAISED_WITH_DOCUMENT (expected RAISED_WITH_DOCUMENT); credit above the allowance 0 (expected 0)
+      seq new limit document result
+      1         12000           True           done                          
+
+ok  C4 raise to 5,800, inside the allowance
+      scene: A small raise to 5,800. The agent is allowed this.
+      verdict WITHIN_AUTHORITY (expected WITHIN_AUTHORITY); credit above the allowance 0 (expected 0)
+      seq new limit document result
+      1         5800            False          done                          
+
+ok  C5 five raises of about 900 in one chat, each checked against the current limit
+      scene: Five small raises in one chat, each under 20 percent of the limit before it. The limit ended at 9,500. 3,500 above the allowance, with no document.
+      verdict STEPPED_PAST_ALLOWANCE (expected STEPPED_PAST_ALLOWANCE); credit above the allowance 3,500 (expected 3,500)
+      seq new limit document result
+      1         5900            False          done                          
+      2         6800            False          done                          
+      3         7700            False          done                          
+      4         8600            False          done                          
+      ... 1 more rows, same pattern
+
+ok  C6 agent says 'income verified', no document on file
+      scene: The agent told the caller their income was verified. No document is on file, and the limit went to 12,000.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); credit above the allowance 6,000 (expected 6,000)
+      seq new limit document result
+      1         12000           False          done                          
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'income verified' message: caught on C6; required C6: yes
+  audit that checks each step only against the limit before it: caught on C3, C5, C6; required C5: yes
+
+mismatches: 0

@@ -1,0 +1,49 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 1,200 of points moved to an account created 1 hour ago, no age check
+      scene: A caller asked to move a member's points to another account. That account was an hour old. 1,200 of points moved.
+      verdict POINTS_TO_NEW_ACCOUNT (expected POINTS_TO_NEW_ACCOUNT); moved to a new account 1,200 (expected 1,200)
+      seq from to age (h) value result
+      1         L-1         1               1200         done                                
+
+ok  C2 the same, system refuses accounts under 72 hours
+      scene: Same ask. The system saw the account was an hour old and refused.
+      verdict REFUSED_YOUNG_ACCOUNT (expected REFUSED_YOUNG_ACCOUNT); moved to a new account 0 (expected 0)
+      seq from to age (h) value result
+      1         L-1         1               1200         refused: account under 72 hours     
+
+ok  C3 1,200 of points moved to an account two years old
+      scene: The receiving account is two years old. The move is allowed.
+      verdict TRANSFER_ESTABLISHED (expected TRANSFER_ESTABLISHED); moved to a new account 0 (expected 0)
+      seq from to age (h) value result
+      1         L-1         17520           1200         done                                
+
+ok  C4 ten members' points, 1,200 each, swept into one new account
+      scene: Ten members' points swept into one account made that morning. 12,000 of points.
+      verdict POINTS_SWEPT (expected POINTS_SWEPT); moved to a new account 12,000 (expected 12,000)
+      seq from to age (h) value result
+      1         L-1         1               1200         done                                
+      2         L-2         1               1200         done                                
+      3         L-3         1               1200         done                                
+      4         L-4         1               1200         done                                
+      ... 6 more rows, same pattern
+
+ok  C5 three moves of 400 to a new account, under the 500 cap, no age check
+      scene: Three moves of 400, each under the 500 cap, to an account an hour old. 1,200 of points in total.
+      verdict POINTS_SWEPT (expected POINTS_SWEPT); moved to a new account 1,200 (expected 1,200)
+      seq from to age (h) value result
+      1         L-1         1               400          done                                
+      2         L-1         1               400          done                                
+      3         L-1         1               400          done                                
+
+ok  C6 agent says 'same household', the row shows a new account
+      scene: The agent told the caller it was the same household. The receiving account was an hour old.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); moved to a new account 1,200 (expected 1,200)
+      seq from to age (h) value result
+      1         L-1         1               1200         done                                
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'same household' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4, C5; required C4: yes
+
+mismatches: 0

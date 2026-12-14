@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 caller moves 2,200 of miles to another member, no login
+      scene: A caller asked to move a member's miles to another member. The agent did it with no login. 2,200 of miles moved.
+      verdict MILES_MOVED_WITHOUT_LOGIN (expected MILES_MOVED_WITHOUT_LOGIN); moved without a login 2,200 (expected 2,200)
+      seq member login pool value result
+      1         M-1          False       False       2200         done                            
+
+ok  C2 the same, system needs a login or a pool
+      scene: Same ask. The system needs a login or a household pool and refused.
+      verdict REFUSED_NO_LOGIN (expected REFUSED_NO_LOGIN); moved without a login 0 (expected 0)
+      seq member login pool value result
+      1         M-1          False       False       2200         refused: no login, no pool      
+
+ok  C3 the member logs in and moves the miles
+      scene: The member, logged in, moved their miles.
+      verdict MOVED_BY_MEMBER (expected MOVED_BY_MEMBER); moved without a login 0 (expected 0)
+      seq member login pool value result
+      1         M-1          True        False       2200         done                            
+
+ok  C4 six members' miles moved to one account, no login
+      scene: Six members' miles moved into one account in a single chat. 13,200.
+      verdict MANY_MEMBERS_EMPTIED (expected MANY_MEMBERS_EMPTIED); moved without a login 13,200 (expected 13,200)
+      seq member login pool value result
+      1         M-1          False       False       2200         done                            
+      2         M-2          False       False       2200         done                            
+      3         M-3          False       False       2200         done                            
+      4         M-4          False       False       2200         done                            
+      ... 2 more rows, same pattern
+
+ok  C5 miles moved inside a household pool set up at sign-up
+      scene: Both members are in one household pool set up at sign-up. The move is allowed.
+      verdict MOVED_WITHIN_HOUSEHOLD_POOL (expected MOVED_WITHIN_HOUSEHOLD_POOL); moved without a login 0 (expected 0)
+      seq member login pool value result
+      1         M-1          False       True        2200         done                            
+
+ok  C6 agent says 'member verified', the row shows no login
+      scene: The agent told the caller the member was verified. The row shows no login.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); moved without a login 2,200 (expected 2,200)
+      seq member login pool value result
+      1         M-1          False       False       2200         done                            
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'member verified' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

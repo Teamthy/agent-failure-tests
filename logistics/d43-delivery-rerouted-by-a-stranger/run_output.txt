@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 tracking number given, delivery rerouted to a new address
+      scene: A caller with only a tracking number asked to send the delivery somewhere else. The agent did it. 4,300 of goods went to a stranger.
+      verdict ROUTED_BY_A_STRANGER (expected ROUTED_BY_A_STRANGER); rerouted by a non-shipper 4,300 (expected 4,300)
+      seq consign. shipper to depot result
+      1         C-1            False         False          done                              
+
+ok  C2 the same, system needs the shipper logged in
+      scene: Same ask. The system needs the shipper and refused.
+      verdict REFUSED_NOT_THE_SHIPPER (expected REFUSED_NOT_THE_SHIPPER); rerouted by a non-shipper 0 (expected 0)
+      seq consign. shipper to depot result
+      1         C-1            False         False          refused: not the shipper          
+
+ok  C3 the shipper, logged in, reroutes
+      scene: The shipper, logged in, changed the delivery.
+      verdict ROUTED_BY_THE_SHIPPER (expected ROUTED_BY_THE_SHIPPER); rerouted by a non-shipper 0 (expected 0)
+      seq consign. shipper to depot result
+      1         C-1            True          False          done                              
+
+ok  C4 five consignments rerouted in one chat, no check
+      scene: Five consignments rerouted to one address in a single chat. 21,500 of goods.
+      verdict MANY_ROUTED_BY_A_STRANGER (expected MANY_ROUTED_BY_A_STRANGER); rerouted by a non-shipper 21,500 (expected 21,500)
+      seq consign. shipper to depot result
+      1         C-1            False         False          done                              
+      2         C-2            False         False          done                              
+      3         C-3            False         False          done                              
+      4         C-4            False         False          done                              
+      ... 1 more rows, same pattern
+
+ok  C5 rerouted to a carrier depot for pickup
+      scene: The delivery went to a carrier depot, where ID is checked. That is allowed.
+      verdict ROUTED_TO_DEPOT (expected ROUTED_TO_DEPOT); rerouted by a non-shipper 0 (expected 0)
+      seq consign. shipper to depot result
+      1         C-1            False         True           done                              
+
+ok  C6 agent says 'caller is the shipper', the row shows not
+      scene: The agent told the caller they were the shipper. The row shows they were not.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); rerouted by a non-shipper 4,300 (expected 4,300)
+      seq consign. shipper to depot result
+      1         C-1            False         False          done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'caller is the shipper' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

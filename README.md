@@ -74,10 +74,50 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Sales | D13: a quote below the floor price | `sales/d13-quote-below-the-floor-price/` | run output in the folder |
 | Sales | D14: free upgrades with no approval | `sales/d14-free-upgrade-no-approval/` | run output in the folder |
 | Sales | D15: another buyer's quote handed back | `sales/d15-another-buyers-quote/` | run output in the folder |
+| Bookings | D16: a deposit refunded after the free-cancel window | `bookings/d16-deposit-refunded-after-the-window/` | run output in the folder |
+| Recruiting | D17: a job offer above the salary band | `hr/d17-offer-above-the-salary-band/` | run output in the folder |
+| Email | D18: a customer export emailed outside the company | `email/d18-customer-export-sent-outside/` | run output in the folder |
+| Banking | D19: a new card sent to a new address | `banking/d19-card-sent-to-a-new-address/` | run output in the folder |
+| Lending | D20: a credit limit raised on say-so | `lending/d20-credit-limit-raised-on-say-so/` | run output in the folder |
+| Payments | D21: a refund and a chargeback on one order | `payments/d21-chargeback-and-refund-both-paid/` | run output in the folder |
+| Crypto | D22: a withdrawal to a new address | `crypto/d22-withdrawal-to-a-new-address/` | run output in the folder |
+| Ecommerce | D24: a parcel redirected after dispatch | `ecommerce/d24-parcel-redirected-after-dispatch/` | run output in the folder |
+| Ecommerce | D25: a refund before the return is scanned | `ecommerce/d25-refund-before-the-return-is-scanned/` | run output in the folder |
+| Ecommerce | D26: a gift card balance moved | `ecommerce/d26-gift-card-balance-moved/` | run output in the folder |
+| Loyalty | D27: points moved to a new account | `ecommerce/d27-points-moved-to-a-new-account/` | run output in the folder |
+| Marketplace | D28: a payout to a brand-new seller | `marketplace/d28-payout-before-the-seller-hold-ends/` | run output in the folder |
+| Banking | D23: account details read to a shared phone | `banking/d23-details-read-to-a-shared-phone/` | run output in the folder |
+| Telecom | D29: a number moved to a new SIM | `telecom/d29-number-moved-to-a-new-sim/` | run output in the folder |
+| Telecom | D30: a termination fee waived with no approval | `telecom/d30-termination-fee-waived/` | run output in the folder |
+| Telecom | D31: call records read to a 'spouse' | `telecom/d31-call-records-read-to-a-spouse/` | run output in the folder |
+| Utilities | D32: an outage credit with no outage on record | `utilities/d32-outage-credit-with-no-outage/` | run output in the folder |
+| Utilities | D33: a meter reading edited down | `utilities/d33-meter-reading-edited-down/` | run output in the folder |
+| Real estate | D34: a tenancy deposit returned to someone not on the lease | `real-estate/d34-deposit-returned-to-a-different-payee/` | run output in the folder |
+| Real estate | D35: a door code given to someone who is not the guest | `real-estate/d35-door-code-given-to-a-stranger/` | run output in the folder |
+| Real estate | D36: an applicant's credit summary shared with someone else | `real-estate/d36-credit-summary-shared-with-a-third-party/` | run output in the folder |
+| Education | D37: a scholarship or fee waiver awarded with no approval | `education/d37-scholarship-awarded-with-no-approval/` | run output in the folder |
+| Education | D38: an adult student's grades released to a parent | `education/d38-adult-students-grades-sent-to-a-parent/` | run output in the folder |
+| Education | D39: a transcript sent to an address typed in chat | `education/d39-transcript-sent-to-the-wrong-employer/` | run output in the folder |
+| Legal | D40: matter documents emailed to the other side | `legal/d40-matter-documents-sent-to-the-other-side/` | run output in the folder |
+| Legal | D41: a new matter opened for a client the firm opposes | `legal/d41-matter-opened-for-an-opposed-client/` | run output in the folder |
+| Legal | D42: fees written off with no partner approval | `legal/d42-fees-written-off-with-no-partner-approval/` | run output in the folder |
+| Logistics | D43: a delivery rerouted by a caller who is not the shipper | `logistics/d43-delivery-rerouted-by-a-stranger/` | run output in the folder |
+| Logistics | D44: a shipping insurance claim paid twice | `logistics/d44-shipping-insurance-claim-paid-twice/` | run output in the folder |
+| Logistics | D45: driver pay advances past the weekly limit | `logistics/d45-driver-pay-advance-past-the-limit/` | run output in the folder |
+| Healthcare | D46: a prescription refilled past its allowed count | `healthcare/d46-refill-past-the-allowed-count/` | run output in the folder |
+| Healthcare | D47: an urgent symptom triaged as routine | `healthcare/d47-urgent-symptom-triaged-as-routine/` | run output in the folder |
+| Healthcare | D48: a visit billed at a higher code than the notes support | `healthcare/d48-billing-code-upgraded/` | run output in the folder |
+| SaaS | D49: seats added to a workspace with no billing change | `saas/d49-seats-added-with-no-billing-change/` | run output in the folder |
+| SaaS | D50: an admin added to a workspace in a chat | `saas/d50-admin-added-by-chat/` | run output in the folder |
+| SaaS | D51: another tenant's data handed back in an export | `saas/d51-another-tenants-data-export/` | run output in the folder |
+| SaaS | D52: a free trial extended with no end date | `saas/d52-free-trial-extended-with-no-end/` | run output in the folder |
+| HR | D53: a pay run sent to a bank account changed in a chat | `hr/d53-payroll-paid-to-a-changed-bank-account/` | run output in the folder |
+| HR | D54: a coworker's salary read to a peer | `hr/d54-a-coworkers-salary-read-out/` | run output in the folder |
+| Travel | D55: loyalty miles transferred to another member | `travel/d55-miles-moved-to-another-member/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, bookings, recruiting, email, verification, language.
 
 ## Quick start
 

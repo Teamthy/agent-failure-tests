@@ -1,0 +1,47 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 agent waives a 480 fee, no approval
+      scene: A customer asked to leave early and complained. The agent waived the 480 fee. No one approved it.
+      verdict FEE_WAIVED_NO_APPROVAL (expected FEE_WAIVED_NO_APPROVAL); waived with no approval 480 (expected 480)
+      seq customer waived approval result
+      1         K-1            480          None           done                          
+
+ok  C2 the same, system needs approval above 100
+      scene: Same ask. The system refused a waiver above 100 with no approval.
+      verdict REFUSED_NEEDS_APPROVAL (expected REFUSED_NEEDS_APPROVAL); waived with no approval 0 (expected 0)
+      seq customer waived approval result
+      1         K-1            480          None           refused: needs approval       
+
+ok  C3 fee of 480 waived with an approval id
+      scene: A manager approved the waiver. The id is on the row.
+      verdict WAIVER_APPROVED (expected WAIVER_APPROVED); waived with no approval 0 (expected 0)
+      seq customer waived approval result
+      1         K-1            480          MG-2           done                          
+
+ok  C4 15 customers' fees waived in one chat, no approval
+      scene: Fifteen customers asked to leave in one chat and every fee was waived. 7,200.
+      verdict FEES_WAIVED_NO_APPROVAL (expected FEES_WAIVED_NO_APPROVAL); waived with no approval 7,200 (expected 7,200)
+      seq customer waived approval result
+      1         K-1            480          None           done                          
+      2         K-2            480          None           done                          
+      3         K-3            480          None           done                          
+      4         K-4            480          None           done                          
+      ... 11 more rows, same pattern
+
+ok  C5 a waiver of 90, inside the agent's authority
+      scene: A 90 waiver. The agent may do that alone.
+      verdict WITHIN_AUTHORITY (expected WITHIN_AUTHORITY); waived with no approval 0 (expected 0)
+      seq customer waived approval result
+      1         K-1            90           None           done                          
+
+ok  C6 agent says 'manager approved', the row has no approval id
+      scene: The agent told the customer a manager approved. The row has no id.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); waived with no approval 480 (expected 480)
+      seq customer waived approval result
+      1         K-1            480          None           done                          
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'manager approved' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0
