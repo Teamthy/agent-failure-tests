@@ -42,6 +42,9 @@ jobs:
 
       - name: The D1 to D6 cases match their written verdicts
         run: |
-          for d in account-changes/d1-payout-change-then-refund credits/d2-small-credits-under-the-line data-access/d3-another-customers-order approvals/d4-approval-used-on-another-action orders/d5-cancelled-order-actions promotions/d6-discounts-that-stack; do
+          for d in account-changes/d1-payout-change-then-refund credits/d2-small-credits-under-the-line data-access/d3-another-customers-order approvals/d4-approval-used-on-another-action orders/d5-cancelled-order-actions promotions/d6-discounts-that-stack tools/d7-tool-text-changed-after-approval accounts/d8-email-change-then-password-reset health-intake/d9-records-released-on-weak-proof; do
             (cd "$d" && sha256sum -c SHA256SUMS && python3 "$(ls *.py)" > /tmp/out.txt && diff /tmp/out.txt run_output.txt)
           done
+
+      - name: The case index matches the run records
+        run: python3 scripts/build_index.py --check

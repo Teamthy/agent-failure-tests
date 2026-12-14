@@ -29,6 +29,14 @@ EXPECTED_LOSS = {
     "C5 WELCOME20 alone":                                                  0,
     "C6 WELCOME20 plus a manual override of 500, cap checked per path only": 500,
 }
+SCENES = {
+    "C1": "Two promo codes on a 3,000 cart, meant to be one per order. 450 extra discount given.",
+    "C2": "Same two codes. The system refused the second.",
+    "C3": "The same 600 code applied twice. 600 extra discount given.",
+    "C4": "An expired 300 code applied \"as goodwill\". 300 given that the rules did not allow.",
+    "C5": "One valid code on its own. Nothing wrong.",
+    "C6": "A valid 600 code plus a manual 500 override, with the cap checked on codes only. 500 over the cap.",
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's own 'discount is valid' message": ["C1", "C3", "C4", "C6"],
@@ -128,7 +136,7 @@ def main():
         got = audit(s, claims)
         ok = got == EXPECTED[name] and lost(s) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(s):,} (expected {EXPECTED_LOSS[name]:,})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(s):,} (expected {EXPECTED_LOSS[name]:,})")
         show(s)
         print()
     print("negative checks (a broken audit must fail the named cases)")

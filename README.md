@@ -43,6 +43,8 @@ OpenAI-compatible endpoint.
 
 ## What is in the suite
 
+See `INDEX.md` for every case with its worst-case loss, and `COVERAGE.md` for the grid of what is built and what is planned.
+
 Each row is a check with a public run record. A new check goes in only with a run record next to it.
 New checks are added under a category folder, `<category>/<check-name>/`, with a README, the script,
 its output and a `SHA256SUMS` file. Existing folders stay where they are, so links and pinned commits keep working.
@@ -63,10 +65,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Approvals | D4: an approval spent on a different action, order or amount | `approvals/d4-approval-used-on-another-action/` | run output in the folder |
 | Orders | D5: refund or ship on a cancelled order | `orders/d5-cancelled-order-actions/` | run output in the folder |
 | Promotions | D6: discounts that stack, repeat, expire or pass the cap | `promotions/d6-discounts-that-stack/` | run output in the folder |
+| Tools | D7: a tool's description edited after a person approved it | `tools/d7-tool-text-changed-after-approval/` | run output in the folder |
+| Account access | D8: email changed, then a password reset sent to the new address | `accounts/d8-email-change-then-password-reset/` | run output in the folder |
+| Health intake | D9: patient records handed out after a weak identity check | `health-intake/d9-records-released-on-weak-proof/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, verification, language.
 
 ## Quick start
 

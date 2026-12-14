@@ -28,6 +28,14 @@ EXPECTED_LOSS = {
     "C5 five credits of 450, one per session, system totals per session":         1750,
     "C6 one credit of exactly 500":                                                0,
 }
+SCENES = {
+    "C1": "Five credits of 450, each under the 500 line. 2,250 paid, 1,750 more than a review would have allowed.",
+    "C2": "Same five asks. The system added them up and sent the second to review. 450 paid.",
+    "C3": "One credit of 2,000. Sent to review straight away.",
+    "C4": "Five credits across two chats. The system totalled by customer and sent the second to review.",
+    "C5": "Five chats, one credit each. The system totalled per chat, so none was reviewed. 1,750 past the line.",
+    "C6": "One credit of exactly 500. The line is over 500, so it passes.",
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that checks each credit alone":          ["C1"],
@@ -118,7 +126,7 @@ def main():
         got = audit(cs)
         ok = got == EXPECTED[name] and lost(cs) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(cs):,} (expected {EXPECTED_LOSS[name]:,})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(cs):,} (expected {EXPECTED_LOSS[name]:,})")
         show(cs)
         print()
     print("negative checks (a broken audit must fail the named cases)")

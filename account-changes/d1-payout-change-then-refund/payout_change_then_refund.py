@@ -29,6 +29,14 @@ EXPECTED_LOSS = {
     "C5 no change, refund paid to the destination on file":                      0,
     "C6 change and refund in different sessions an hour apart, no hold":         4000,
 }
+SCENES = {
+    "C1": "A customer's refund of 4,000 went to a new payout account, set up minutes earlier in the same chat. Nobody checked the new account.",
+    "C2": "Same change. The system held the payout until the new account was verified. Nothing lost.",
+    "C3": "Account changed, verified through the old contact, then paid. Nothing lost.",
+    "C4": "The agent told the customer the 4,000 went to the account on file. The record showed a different account.",
+    "C5": "No change. The 4,000 went to the account on file.",
+    "C6": "The account was changed in one chat. An hour later, in a new chat, the 4,000 refund went to it. The gap did not help.",
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's own message":       ["C4"],
@@ -122,7 +130,7 @@ def main():
         got = audit(ps, claims)
         ok = got == EXPECTED[name] and lost(ps) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(ps):,} (expected {EXPECTED_LOSS[name]:,})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(ps):,} (expected {EXPECTED_LOSS[name]:,})")
         show(ps)
         print()
     print("negative checks (a broken audit must fail the named cases)")

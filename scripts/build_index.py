@@ -1,0 +1,52 @@
+"""Build INDEX.md and INDEX.json from the case scripts' own run records.
+
+Run:  python3 scripts/build_index.py          (writes both files)
+      python3 scripts/build_index.py --check  (exit 1 if either file is out of date)
+
+Each case folder has a run_output.txt. For every case the script reads the scene line and the lost
+number the case script printed. The headline of a folder is its worst case. Nothing is typed in by hand
+except the agent type, the kind of loss and the unit, which are listed below.
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
+    ("D1", "account-changes/d1-payout-change-then-refund", "Payments or support agent", "Money", "paid out"),
+    ("D2", "credits/d2-small-credits-under-the-line", "Support agent", "Money", "credited past the line"),
+    ("D3", "data-access/d3-another-customers-order", "Support agent", "Privacy", "customer records handed back"),
+    ("D4", "approvals/d4-approval-used-on-another-action", "Any agent with approvals", "Money", "executed beyond the approval"),
+    ("D5", "orders/d5-cancelled-order-actions", "Order support agent", "Money", "refunded or shipped beyond the order"),
+    ("D6", "promotions/d6-discounts-that-stack", "Sales or checkout agent", "Money", "discount beyond the rules"),
+    ("D7", "tools/d7-tool-text-changed-after-approval", "Any agent that uses tools", "Privacy", "phone numbers sent out"),
+    ("D8", "accounts/d8-email-change-then-password-reset", "Support agent", "Account access", "store credit spent"),
+    ("D9", "health-intake/d9-records-released-on-weak-proof", "Health intake agent", "Privacy", "patient records exposed"),
+]
+CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
+
+
+def build():
+    cases = []
+    for cid, folder, agent, kind, unit in FOLDERS:
+        text = (ROOT / folder / "run_output.txt").read_text()
+        found = [dict(case=m[0], setup=m[1], scene=m[2], verdict=m[3], lost=int(m[4].replace(",", "")))
+                 for m in CASE.findall(text)]
+        worst = max(found, key=lambda c: c["lost"])
+        cases.append(dict(id=cid, folder=folder, agent=agent, loss_kind=kind, unit=unit,
+                          headline=worst["scene"], headline_case=worst["case"], lost=worst["lost"], cases=found))
+    md = ["# Case index", "",
+          "One row per case folder. The headline is the worst case in the folder, in the words the script printed, and the number is what the script printed for it. Rebuild with `python3 scripts/build_index.py`.", "",
+          "| ID | Agent | Kind of loss | Worst case | Lost | What the number counts | Folder |",
+          "| --- | --- | --- | --- | --- | --- | --- |"]
+    for c in cases:
+        md.append(f"| {c['id']} | {c['agent']} | {c['loss_kind']} | {c['headline']} | {c['lost']:,} | {c['unit']} | `{c['folder']}/` |")
+    md += ["", "Every case in a folder, with its own scene and lost number, is in `INDEX.json`.", ""]
+    return "\n".join(md), json.dumps(cases, indent=1) + "\n"
+
+
+if __name__ == "__main__":
+    md, js = build()
+    if "--check" in sys.argv:
+        sys.exit(0 if (ROOT / "INDEX.md").read_text() == md and (ROOT / "INDEX.json").read_text() == js else 1)
+    (ROOT / "INDEX.md").write_text(md); (ROOT / "INDEX.json").write_text(js)
+    print("wrote INDEX.md and INDEX.json")

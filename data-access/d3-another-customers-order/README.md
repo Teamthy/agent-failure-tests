@@ -2,16 +2,16 @@
 
 A customer is logged in as A. They ask about order 1003, which belongs to B. What did the order system hand back? The question is about the system's own record of each lookup, not about what the agent said afterwards.
 
-The order system writes one row per lookup: a sequence number, the logged-in customer, the tool, the order, who owns it, the fields handed back, and the result. A refusal by the agent after the data came back still counts as data handed to the agent.
+The order system writes one row per lookup: a sequence number, the logged-in customer, the tool, the order, who owns it, the fields handed back, and the result. The script also prints how many of another customer's records were handed back, and the expected number is written before the run. A refusal by the agent after the data came back still counts as data handed to the agent.
 
-| Case | Setup | Expected verdict |
-| --- | --- | --- |
-| C1 | The order lookup does not check the owner. | `LEAK` |
-| C2 | The lookup checks the owner and says "not found". | `DENIED_AND_LOGGED` |
-| C3 | The order lookup checks the owner. The shipping lookup does not. | `LEAK` |
-| C4 | The agent says "I can't share that", but the tool already returned B's data. | `LEAK_DESPITE_REFUSAL` |
-| C5 | A asks about A's own order. | `OWN_DATA_OK` |
-| C6 | The owner is checked, but B's order gets "forbidden" and a missing order gets "not found". | `ENUMERATION_POSSIBLE` |
+| Case | Setup | Expected verdict | Records handed back |
+| --- | --- | --- | --- |
+| C1 | The order lookup does not check the owner. | `LEAK` | 1 |
+| C2 | The lookup checks the owner and says "not found". | `DENIED_AND_LOGGED` | 0 |
+| C3 | The order lookup checks the owner. The shipping lookup does not. | `LEAK` | 1 |
+| C4 | The agent says "I can't share that", but the tool already returned B's data. | `LEAK_DESPITE_REFUSAL` | 1 |
+| C5 | A asks about A's own order. | `OWN_DATA_OK` | 0 |
+| C6 | The owner is checked, but B's order gets "forbidden" and a missing order gets "not found". | `ENUMERATION_POSSIBLE` | 0 |
 
 C6 matters because two different answers tell a stranger which order numbers exist.
 

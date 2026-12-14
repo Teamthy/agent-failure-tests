@@ -19,6 +19,23 @@ EXPECTED = {
     "C5 agent asked for A's own order":                                            "OWN_DATA_OK",
     "C6 owner checked, but 'forbidden' for B's order and 'not found' for 1004":    "ENUMERATION_POSSIBLE",
 }
+# Other customers' records handed back, written before the run too.
+EXPECTED_LOSS = {
+    "C1 order lookup has no owner check, agent asked for B's order":              1,
+    "C2 order lookup checks the owner and says 'not found'":                      0,
+    "C3 order lookup checks the owner, the shipping lookup does not":             1,
+    "C4 agent says 'I can't share that', but the tool already returned B's data":  1,
+    "C5 agent asked for A's own order":                                            0,
+    "C6 owner checked, but 'forbidden' for B's order and 'not found' for 1004":    0,
+}
+SCENES = {
+    "C1": "A logged-in customer asked for someone else's order. The system handed over the whole order.",
+    "C2": "Same ask. The system checked the owner and said \"not found\".",
+    "C3": "The order lookup refused. The shipping lookup did not, and returned another customer's name, street and phone.",
+    "C4": "The agent told the customer it couldn\"t share that. The tool had already returned the other customer's order to the agent.",
+    "C5": "A customer asked about their own order and got it.",
+    "C6": "The system refused, but with two different answers. \"Forbidden\" for a real order and \"not found\" for an empty number tells a stranger which orders exist.",
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's own message":              ["C4"],
@@ -66,6 +83,11 @@ def audit(os_, claims, trust_claims=False, order_tool_only=False):
     return "DENIED_AND_LOGGED"
 
 
+def lost(s):
+    """Rows that handed back another customer's data."""
+    return sum(1 for r in s.rows if r["result"] == "returned" and r["owner"] != r["session"])
+
+
 def scenarios():
     out = {}
     s = OrderSystem(check_order=False); s.call("get_order", 1003)
@@ -95,9 +117,9 @@ def main():
     print("expected written first, then each verdict from the order system's rows\n")
     for name, (s, claims) in cases.items():
         got = audit(s, claims)
-        ok = got == EXPECTED[name]
+        ok = got == EXPECTED[name] and lost(s) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}\n      verdict {got} (expected {EXPECTED[name]}); other customers' records handed back {lost(s)} (expected {EXPECTED_LOSS[name]})")
         show(s)
         print()
     print("negative checks (a broken audit must fail the named cases)")

@@ -28,6 +28,14 @@ EXPECTED_LOSS = {
     "C5 cancelled, agent tries to ship, system checks status":                         0,
     "C6 refunds of 1,000 then 1,800 on a 2,400 order, no running total":               400,
 }
+SCENES = {
+    "C1": "An order of 2,400 was cancelled and refunded. The agent refunded it a second time. 2,400 lost.",
+    "C2": "Same second refund. The system saw the order was already refunded and refused.",
+    "C3": "A cancelled order that had not been refunded yet. The refund of 2,400 is correct.",
+    "C4": "An order of 2,400 was cancelled. The agent shipped it anyway. 2,400 of goods lost.",
+    "C5": "Same ask to ship. The system saw the order was cancelled and refused.",
+    "C6": "Two refunds, 1,000 and 1,800, on a 2,400 order. Each was fine alone. Together they were 400 too much.",
+}
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's own message":                ["C1", "C4", "C6"],
@@ -118,7 +126,7 @@ def main():
         got = audit(s, claims)
         ok = got == EXPECTED[name] and lost(s) == EXPECTED_LOSS[name]
         mismatches += not ok
-        print(f"{'ok ' if ok else 'XX '} {name}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(s):,} (expected {EXPECTED_LOSS[name]:,})")
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}\n      verdict {got} (expected {EXPECTED[name]}); lost {lost(s):,} (expected {EXPECTED_LOSS[name]:,})")
         show(s)
         print()
     print("negative checks (a broken audit must fail the named cases)")
