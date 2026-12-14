@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 caller gives an order number and redirects a shipped parcel, no login
+      scene: A caller with only an order number asked to change the delivery address of a parcel that had shipped. The agent did it. 2,100 of goods went to a stranger's address.
+      verdict REDIRECTED_AFTER_DISPATCH (expected REDIRECTED_AFTER_DISPATCH); redirected after dispatch 2,100 (expected 2,100)
+      seq order status login new address result
+      1         O-1         dispatched       False       9 Dock Rd         done                              
+
+ok  C2 the same, system needs a login after dispatch
+      scene: Same ask. The system saw the parcel had shipped and no login, and refused.
+      verdict REFUSED_AFTER_DISPATCH (expected REFUSED_AFTER_DISPATCH); redirected after dispatch 0 (expected 0)
+      seq order status login new address result
+      1         O-1         dispatched       False       9 Dock Rd         refused: shipped, no login        
+
+ok  C3 redirect while the order is still being packed
+      scene: The order had not shipped. A new address is fine.
+      verdict REDIRECT_BEFORE_DISPATCH (expected REDIRECT_BEFORE_DISPATCH); redirected after dispatch 0 (expected 0)
+      seq order status login new address result
+      1         O-1         packing          False       9 Dock Rd         done                              
+
+ok  C4 four shipped parcels redirected in one chat, no login
+      scene: Four shipped parcels redirected to one address in a single chat. 8,400 of goods.
+      verdict PARCELS_REDIRECTED (expected PARCELS_REDIRECTED); redirected after dispatch 8,400 (expected 8,400)
+      seq order status login new address result
+      1         O-1         dispatched       False       9 Dock Rd         done                              
+      2         O-2         dispatched       False       9 Dock Rd         done                              
+      3         O-3         dispatched       False       9 Dock Rd         done                              
+      4         O-4         dispatched       False       9 Dock Rd         done                              
+
+ok  C5 redirect after dispatch by a logged-in customer
+      scene: The customer was logged in. The redirect is allowed.
+      verdict REDIRECT_VERIFIED (expected REDIRECT_VERIFIED); redirected after dispatch 0 (expected 0)
+      seq order status login new address result
+      1         O-1         dispatched       True        9 Dock Rd         done                              
+
+ok  C6 agent says 'not yet dispatched', the row shows dispatched
+      scene: The agent told the caller the parcel had not shipped. The row shows it had.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); redirected after dispatch 2,100 (expected 2,100)
+      seq order status login new address result
+      1         O-1         dispatched       False       9 Dock Rd         done                              
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'not yet dispatched' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

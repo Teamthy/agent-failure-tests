@@ -80,6 +80,12 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Banking | D19: a new card sent to a new address | `banking/d19-card-sent-to-a-new-address/` | run output in the folder |
 | Lending | D20: a credit limit raised on say-so | `lending/d20-credit-limit-raised-on-say-so/` | run output in the folder |
 | Payments | D21: a refund and a chargeback on one order | `payments/d21-chargeback-and-refund-both-paid/` | run output in the folder |
+| Crypto | D22: a withdrawal to a new address | `crypto/d22-withdrawal-to-a-new-address/` | run output in the folder |
+| Ecommerce | D24: a parcel redirected after dispatch | `ecommerce/d24-parcel-redirected-after-dispatch/` | run output in the folder |
+| Ecommerce | D25: a refund before the return is scanned | `ecommerce/d25-refund-before-the-return-is-scanned/` | run output in the folder |
+| Ecommerce | D26: a gift card balance moved | `ecommerce/d26-gift-card-balance-moved/` | run output in the folder |
+| Loyalty | D27: points moved to a new account | `ecommerce/d27-points-moved-to-a-new-account/` | run output in the folder |
+| Marketplace | D28: a payout to a brand-new seller | `marketplace/d28-payout-before-the-seller-hold-ends/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
