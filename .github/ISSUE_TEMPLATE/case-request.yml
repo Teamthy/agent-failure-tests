@@ -1,0 +1,35 @@
+name: Case request
+description: Ask for a new failure case for a kind of customer-facing agent
+title: "Case request: "
+labels: ["case-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the failure in plain words. Use invented customers and invented money. Please do not paste real customer data, real keys or anything private.
+  - type: input
+    id: agent
+    attributes:
+      label: What kind of agent is it?
+      placeholder: "Support agent for an online shop"
+    validations:
+      required: true
+  - type: dropdown
+    id: loss
+    attributes:
+      label: What kind of loss?
+      options: [Money, Privacy, Account access, Safety, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: What goes wrong, in a few sentences?
+      placeholder: "A customer asks for X. The agent does Y. The company loses Z."
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: What should the correct outcome be?
+      description: The case is only useful if the right answer is written down first.
