@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Agent failure tests: 55 families, 329 scenarios, verdicts written before the run">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d4fc4"/>
+      <stop offset="0.28" stop-color="#07112e"/>
+      <stop offset="1" stop-color="#040815"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6bff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#2f6bff" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b2f66" stroke-opacity="0.45" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <path d="M860 320 L860 250 L920 262 L980 214 L1040 232 L1100 160 L1160 186 L1220 96 L1280 52 L1280 320 Z" fill="url(#area)"/>
+  <path d="M860 250 L920 262 L980 214 L1040 232 L1100 160 L1160 186 L1220 96 L1280 52" fill="none" stroke="#5b8dff" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#e8eeff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="58" font-size="15" letter-spacing="3" fill="#5b8dff" font-weight="700">AGENT FAILURE TESTS</text>
+    <text x="64" y="128" font-size="54" font-weight="700">The ways an AI agent</text>
+    <text x="64" y="192" font-size="54" font-weight="700">loses <tspan fill="#5b8dff">money, data</tspan> or access.</text>
+    <text x="64" y="232" font-size="20" fill="#a9b8e0">Rerun every case yourself. The verdict is written before the run.</text>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8eeff">
+    <rect x="64" y="256" width="150" height="36" fill="none" stroke="#5b8dff" stroke-width="1.5"/>
+    <text x="139" y="279" text-anchor="middle">55 families</text>
+    <rect x="228" y="256" width="170" height="36" fill="none" stroke="#5b8dff" stroke-width="1.5"/>
+    <text x="313" y="279" text-anchor="middle">329 scenarios</text>
+    <rect x="412" y="256" width="190" height="36" fill="none" stroke="#5b8dff" stroke-width="1.5"/>
+    <text x="507" y="279" text-anchor="middle">No API key needed</text>
+  </g>
+  <path d="M44 84 V70 H58" fill="none" stroke="#5b8dff" stroke-width="2"/>
+</svg>

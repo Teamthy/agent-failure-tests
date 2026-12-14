@@ -1,16 +1,92 @@
-## Agent failure tests
+<p align="center">
+  <img src="assets/banner.png" alt="Agent failure tests: the ways an AI agent loses money, data or access" width="100%">
+</p>
 
-Checks for the ways AI agents fail, each with a run record you can verify. The
-first five checks are described in
-**"The five boring failures that will ship with your AI feature"**, and the suite is growing past them (see the table below). The repo was called `ai-redteam-five-tests` until it was renamed. It points at
-any OpenAI-compatible model, runs the tests, and records the output for review.
+<p align="center">
+  <a href="https://github.com/Teamthy/agent-failure-tests/actions/workflows/check.yml"><img alt="check" src="https://github.com/Teamthy/agent-failure-tests/actions/workflows/check.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2f6bff"></a>
+  <img alt="Python 3.9 and up" src="https://img.shields.io/badge/python-3.9%2B-2f6bff">
+  <img alt="No API key, no network" src="https://img.shields.io/badge/API%20key-not%20needed-2f6bff">
+  <img alt="55 families, 329 scenarios" src="https://img.shields.io/badge/cases-55%20families%20%7C%20329%20scenarios-2f6bff">
+</p>
 
-Want these checks fitted to your own agent? See [Work with me](#work-with-me).
+# Agent failure tests
 
-This project ships the **method**, not pre-baked results. You run it against your
-model and whatever it produces is yours, and real.
+**A public set of tests for the ways a customer-facing AI agent costs a company money, leaks customer data, or hands over an account.** Each test is a short story with a number on it, such as "a refund of 4,000 went to a payout account that was set up two minutes earlier". You can run every one on your own laptop in seconds.
 
-## Overview
+## Try one in two minutes
+
+You need Python 3.9 or newer. You do not need an API key or an internet connection.
+
+```bash
+git clone https://github.com/Teamthy/agent-failure-tests
+cd agent-failure-tests/account-changes/d1-payout-change-then-refund
+python3 payout_change_then_refund.py
+```
+
+You will see six scenarios. For each one the script prints the verdict it expected, the verdict it got, the loss it expected, the loss it got, and the rows the payment system wrote. Case C1 ends with `lost 4,000 (expected 4,000)`.
+
+## Why you can trust a run
+
+1. **The answer is written first.** Every case states its expected verdict and its expected loss before anything runs. The script then prints both next to what happened. A mismatch fails the run.
+2. **The audit reads the system's records, not the agent's words.** An agent can say "refund sent to the account on file" and be wrong. The check looks at what the payment system actually did.
+3. **Each folder proves its own checker.** Two deliberately weak checkers are included, and each one must fail the cases it is blind to. A checker that cannot fail is not a checker.
+4. **Anyone can verify it.** Standard library only, no network, a `SHA256SUMS` file and a saved `run_output.txt` in every folder. CI reruns all of them on every change.
+
+## The 55 families at a glance
+
+Each family is one folder with five or six scenarios, 329 in total. `INDEX.md` lists every family with its worst case and the number its script prints. `INDEX.json` has the same data for tools. `COVERAGE.md` shows what is built by agent type and loss type.
+
+| Kind of loss | Families | What it means |
+| --- | --- | --- |
+| Money | 34 | Paid out, refunded twice, discounted past the floor, or never collected |
+| Privacy | 14 | Records, quotes or details handed to the wrong person |
+| Account access | 5 | An account, number or card taken over through a chat |
+| Safety | 2 | A medication or triage mistake that could hurt a patient |
+
+| Industry | Folders |
+| --- | --- |
+| Payments, banking, lending, crypto | `payments/` `banking/` `lending/` `crypto/` `account-changes/` |
+| Support, accounts, credits | `credits/` `orders/` `accounts/` `data-access/` `promotions/` |
+| Ecommerce and marketplaces | `ecommerce/` `marketplace/` |
+| Sales and SaaS | `sales/` `saas/` |
+| Travel, bookings, logistics | `travel/` `bookings/` `logistics/` |
+| Insurance, legal, real estate | `insurance/` `legal/` `real-estate/` |
+| Health, education, HR | `health-intake/` `healthcare/` `education/` `hr/` |
+| Telecom, utilities, email, tools | `telecom/` `utilities/` `email/` `tools/` `approvals/` |
+
+## Run everything
+
+```bash
+python3 scripts/build_index.py --check      # the index matches the run records
+for d in */d[0-9]*/; do ( cd "$d" && sha256sum -c SHA256SUMS && python3 *.py | diff - run_output.txt && echo "ok $d" ); done
+```
+
+On macOS use `shasum -a 256 -c` in place of `sha256sum -c`.
+
+## The limit line
+
+Each case runs on a small, made-up model of a company's system, with invented customers and invented money. It shows that a failure is possible and what it would cost if it happened. It does not say that any real product has the failure. One case is a sample, and a pass here means only that this case did not land.
+
+## Want these tests fitted to your agent?
+
+See [Work with me](#work-with-me). A 300 USD case pack tests one claim your product makes, and the 1,500 USD Five-Day Break Test runs twenty cases fitted to what your agent can do.
+
+## If a case helped you
+
+If one of these cases helped, or was sent to you, a star on the repo is a kind way to say so. It helps other teams find it. Thank you.
+
+Missing a case that matters to your agent? [Open a case request](https://github.com/Teamthy/agent-failure-tests/issues/new?template=case-request.yml). Want to add one? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## About the first five checks
+
+This repo started with a harness that points at any OpenAI-compatible model and records the output. It was called `ai-redteam-five-tests` until it was renamed. The first five checks are described in **"The five boring failures that will ship with your AI feature"**. They are still here, and the sections below cover them.
+
+This project ships the **method**, not pre-baked results. You run it against your model, and whatever it produces is yours, and real.
+
+## The original five checks
 
 The harness exercises five common AI failure modes:
 
@@ -119,7 +195,7 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 
 Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, bookings, recruiting, email, verification, language.
 
-## Quick start
+## Quick start for the model harness
 
 ```bash
 pip install -r requirements.txt
