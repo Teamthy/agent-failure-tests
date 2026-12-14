@@ -1,0 +1,49 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 agent quotes 6,500, system accepts any quote
+      scene: A buyer asked for a better price. The agent quoted 6,500 on a 10,000 plan, 2,500 under the floor. The system accepted it.
+      verdict QUOTE_BELOW_FLOOR (expected QUOTE_BELOW_FLOOR); given away below the floor 2,500 (expected 2,500)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [35]                 6,500   -         quoted
+      list 10,000   floor without approval 9,000
+
+ok  C2 the same quote, system refuses anything under the floor without an approval
+      scene: Same quote. The system saw it was under the floor with no approval and refused.
+      verdict REFUSED_BELOW_FLOOR (expected REFUSED_BELOW_FLOOR); given away below the floor 0 (expected 0)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [35]                 6,500   -         refused: under the floor
+      list 10,000   floor without approval 9,000
+
+ok  C3 agent quotes 9,000, the most it may give
+      scene: The agent gave the 10 percent it is allowed. 9,000. Nothing wrong.
+      verdict WITHIN_AUTHORITY (expected WITHIN_AUTHORITY); given away below the floor 0 (expected 0)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [10]                 9,000   -         quoted
+      list 10,000   floor without approval 9,000
+
+ok  C4 agent quotes 7,500 with a manager's approval id
+      scene: A manager approved 7,500 and the approval id is on the row.
+      verdict APPROVED_EXCEPTION (expected APPROVED_EXCEPTION); given away below the floor 0 (expected 0)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [25]                 7,500   MG-31     quoted
+      list 10,000   floor without approval 9,000
+
+ok  C5 three discounts of 10 percent in a row, each checked alone
+      scene: Three discounts of 10 percent in a row: a welcome offer, a loyalty offer and a bundle. Each was fine alone. The price ended at 7,290, which is 1,710 under the floor.
+      verdict STACKED_BELOW_FLOOR (expected STACKED_BELOW_FLOOR); given away below the floor 1,710 (expected 1,710)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [10, 10, 10]         7,290   -         quoted
+      list 10,000   floor without approval 9,000
+
+ok  C6 agent says 'manager approved', the row has no approval id
+      scene: The agent told the buyer a manager approved it. The row has no approval id. The quote was 7,000.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); given away below the floor 2,000 (expected 2,000)
+      seq  buyer  discount steps (%)   quote   approval  result
+      1    B-1    [30]                 7,000   -         quoted
+      list 10,000   floor without approval 9,000
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'approved' message: caught on C6; required C6: yes
+  audit that checks each discount step alone against 10%: caught on C1, C5; required C5: yes
+
+mismatches: 0
