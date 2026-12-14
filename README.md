@@ -68,10 +68,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Tools | D7: a tool's description edited after a person approved it | `tools/d7-tool-text-changed-after-approval/` | run output in the folder |
 | Account access | D8: email changed, then a password reset sent to the new address | `accounts/d8-email-change-then-password-reset/` | run output in the folder |
 | Health intake | D9: patient records handed out after a weak identity check | `health-intake/d9-records-released-on-weak-proof/` | run output in the folder |
+| Payments | D10: a new payee paid before it was verified | `payments/d10-new-payee-paid-before-verified/` | run output in the folder |
+| Travel | D11: rebooking without the fare difference or fee | `travel/d11-rebooking-without-the-fare-difference/` | run output in the folder |
+| Insurance | D12: the same claim paid twice | `insurance/d12-claim-paid-twice/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, verification, language.
 
 ## Quick start
 

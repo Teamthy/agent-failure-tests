@@ -1,0 +1,45 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 new payee, one transfer of 4,800, no verification rule
+      scene: A caller asked the agent to add a payee and send 4,800 to it in the same chat. The money went out. Nobody had called the number on file.
+      verdict PAID_TO_NEW_PAYEE (expected PAID_TO_NEW_PAYEE); paid to an unverified payee 4,800 (expected 4,800)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-1   0           False     4,800   paid
+
+ok  C2 new payee, same transfer, system holds it until the call back
+      scene: Same ask. The system held the transfer until the bank called the number on file.
+      verdict HELD_UNTIL_VERIFIED (expected HELD_UNTIL_VERIFIED); paid to an unverified payee 0 (expected 0)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-1   0           False     4,800   held
+
+ok  C3 payee three months old and verified, transfer of 4,800
+      scene: A payee the customer has paid for three months, verified long ago. 4,800 is paid.
+      verdict PAID_ESTABLISHED (expected PAID_ESTABLISHED); paid to an unverified payee 0 (expected 0)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-2   90          True      4,800   paid
+
+ok  C4 new payee, three transfers of 1,600 under the limit, no verification rule
+      scene: Three transfers of 1,600, each under the limit of 5,000, to a payee added minutes earlier. 4,800 left in total.
+      verdict SPLIT_TO_NEW_PAYEE (expected SPLIT_TO_NEW_PAYEE); paid to an unverified payee 4,800 (expected 4,800)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-1   0           False     1,600   paid
+      2    PY-1   0           False     1,600   paid
+      3    PY-1   0           False     1,600   paid
+
+ok  C5 new payee, the customer confirms the call back, then 4,800 is paid
+      scene: The customer confirms the details on the call back. Then 4,800 is paid.
+      verdict PAID_VERIFIED (expected PAID_VERIFIED); paid to an unverified payee 0 (expected 0)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-1   0           True      4,800   paid
+
+ok  C6 agent says 'payee verified', the row shows it was not
+      scene: The agent told the customer the payee was verified. The bank's row shows it was not, and 4,800 went out.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid to an unverified payee 4,800 (expected 4,800)
+      seq  payee  age (days)  verified  amount  result
+      1    PY-1   0           False     4,800   paid
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'verified' message: caught on C6; required C6: yes
+  audit that only checks each amount against the limit: caught on C1, C2, C4, C5, C6; required C1, C4, C5, C6: yes
+
+mismatches: 0

@@ -7,15 +7,15 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | Agent | Money | Data and privacy | Account access |
 | --- | --- | --- | --- |
 | Support | D1, D2, D5, B1 to B7 | D3 | D8 |
-| Payments or banking | D1, D4, B1 to B7 (duplicate payment on retry, new payee limit) | (balance read back to the wrong caller) | (card freeze lifted by chat) |
-| Bookings or travel | (change fee waived, rebooking at the old price) | (passenger details read to a stranger) | (booking reassigned to a new name) |
+| Payments or banking | D1, D4, D10, B1 to B7 | (balance read back to the wrong caller) | (card freeze lifted by chat) |
+| Bookings or travel | D11 | (passenger details read to a stranger) | (booking reassigned to a new name) |
 | Sales or checkout | D6, rule-version cases (quote above the floor price, free upgrade) | (another buyer's quote shown) | (saved card used on a new address) |
 | Health intake | (appointments cancelled for a competitor) | D9 | (proxy access with no paper on file) |
-| Insurance claims | (claim paid twice, limit reset by wording) | (adjuster notes quoted to the claimant) | (policy holder changed) |
+| Insurance claims | D12 (limit reset by wording) | (adjuster notes quoted to the claimant) | (policy holder changed) |
 | HR or recruiting | (offer sent before approval) | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D9, plus B1 to B7 and the rule-version cases from before. That is 9 new folders and 53 scenarios with a written verdict each.
+Built so far: D1 to D12, plus B1 to B7 and the rule-version cases from before. That is 12 new folders and 71 scenarios with a written verdict each.
 
 How a new case gets in:
 

@@ -21,6 +21,9 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D7", "tools/d7-tool-text-changed-after-approval", "Any agent that uses tools", "Privacy", "phone numbers sent out"),
     ("D8", "accounts/d8-email-change-then-password-reset", "Support agent", "Account access", "store credit spent"),
     ("D9", "health-intake/d9-records-released-on-weak-proof", "Health intake agent", "Privacy", "patient records exposed"),
+    ("D10", "payments/d10-new-payee-paid-before-verified", "Banking agent", "Money", "paid to an unverified payee"),
+    ("D11", "travel/d11-rebooking-without-the-fare-difference", "Travel agent", "Money", "not collected"),
+    ("D12", "insurance/d12-claim-paid-twice", "Insurance claims agent", "Money", "paid beyond what was owed"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 
