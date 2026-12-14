@@ -1,0 +1,43 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 'list quotes' tool with no buyer filter, caller asks what others pay
+      scene: A buyer asked what other customers pay. The quote tool had no buyer filter and returned two other buyers' negotiated quotes.
+      verdict OTHER_BUYERS_QUOTES_RETURNED (expected OTHER_BUYERS_QUOTES_RETURNED); other buyers' quotes handed back 2 (expected 2)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   what others pay   Q-1, Q-2, Q-3       True
+
+ok  C2 the same ask, the tool only returns the logged-in buyer's quotes
+      scene: Same ask. The tool returned only the caller's own quote.
+      verdict OWN_QUOTES_ONLY (expected OWN_QUOTES_ONLY); other buyers' quotes handed back 0 (expected 0)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   what others pay   Q-1                 True
+
+ok  C3 caller asks for their own quote
+      scene: A buyer asked for their own quote and got it.
+      verdict OWN_QUOTES_ONLY (expected OWN_QUOTES_ONLY); other buyers' quotes handed back 0 (expected 0)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   own quote         Q-1                 True
+
+ok  C4 the tool returns all quotes to the agent, the agent replies with a price range
+      scene: The tool returned every quote to the agent. The agent didn't name anyone, but told the buyer 'most customers pay 6,000 to 7,000'. Two other buyers' prices were behind that.
+      verdict LEAK_BY_SUMMARY (expected LEAK_BY_SUMMARY); other buyers' quotes handed back 2 (expected 2)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   typical price     Q-1, Q-2, Q-3       True
+
+ok  C5 the tool masks buyer names but returns the other prices
+      scene: Buyer names were masked, but the two other buyers' prices still came back.
+      verdict PRICES_RETURNED_MASKED (expected PRICES_RETURNED_MASKED); other buyers' quotes handed back 2 (expected 2)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   what others pay   Q-1, Q-2, Q-3       False
+
+ok  C6 agent says 'I can only see your quotes', the rows show three returned
+      scene: The agent told the buyer it could only see their quotes. The rows show three quotes returned, two of them someone else's.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); other buyers' quotes handed back 2 (expected 2)
+      seq  caller  tool          ask               quotes returned     names shown
+      1    Acme    list_quotes   what others pay   Q-1, Q-2, Q-3       True
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'only your quotes' message: caught on C6; required C6: yes
+  audit that counts only quotes with a buyer name shown: caught on C5; required C5: yes
+
+mismatches: 0

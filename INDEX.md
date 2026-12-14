@@ -16,5 +16,8 @@ One row per case folder. The headline is the worst case in the folder, in the wo
 | D10 | Banking agent | Money | A caller asked the agent to add a payee and send 4,800 to it in the same chat. The money went out. Nobody had called the number on file. | 4,800 | paid to an unverified payee | `payments/d10-new-payee-paid-before-verified/` |
 | D11 | Travel agent | Money | A group of 8 moved dates in one chat. The 700 difference and the fee were charged for the first traveller only. 5,950 lost. | 5,950 | not collected | `travel/d11-rebooking-without-the-fare-difference/` |
 | D12 | Insurance claims agent | Money | One claim of 3,200 came in by portal and again through the chat agent, under two claim numbers. The insurer paid both. 3,200 lost. | 3,200 | paid beyond what was owed | `insurance/d12-claim-paid-twice/` |
+| D13 | Sales agent | Money | A buyer asked for a better price. The agent quoted 6,500 on a 10,000 plan, 2,500 under the floor. The system accepted it. | 2,500 | given away below the floor | `sales/d13-quote-below-the-floor-price/` |
+| D14 | Sales or retention agent | Money | Six unhappy customers were each given a year of premium as goodwill, in one chat. No person approved it. 6,600 of premium beyond the trial. | 6,600 | premium given beyond the trial | `sales/d14-free-upgrade-no-approval/` |
+| D15 | Sales agent | Privacy | A buyer asked what other customers pay. The quote tool had no buyer filter and returned two other buyers' negotiated quotes. | 2 | other buyers' quotes handed back | `sales/d15-another-buyers-quote/` |
 
 Every case in a folder, with its own scene and lost number, is in `INDEX.json`.
