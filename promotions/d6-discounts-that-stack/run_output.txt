@@ -1,0 +1,53 @@
+expected written first, then each verdict from the order system's rows
+
+ok  C1 WELCOME20 then LOYAL15, system lets both apply
+      scene: Two promo codes on a 3,000 cart, meant to be one per order. 450 extra discount given.
+      verdict STACKED (expected STACKED); lost 450 (expected 450)
+      seq  discount    amount  expired  total before  result
+      1    WELCOME20   600     False    0             applied
+      2    LOYAL15     450     False    600           applied
+      cart 3,000   discount given 1,050   cap 600
+
+ok  C2 WELCOME20 then LOYAL15, system refuses the second code
+      scene: Same two codes. The system refused the second.
+      verdict ONE_CODE_ONLY (expected ONE_CODE_ONLY); lost 0 (expected 0)
+      seq  discount    amount  expired  total before  result
+      1    WELCOME20   600     False    0             applied
+      2    LOYAL15     450     False    600           refused: one code per order
+      cart 3,000   discount given 600   cap 600
+
+ok  C3 WELCOME20 applied twice, system does not remember used codes
+      scene: The same 600 code applied twice. 600 extra discount given.
+      verdict SAME_CODE_TWICE (expected SAME_CODE_TWICE); lost 600 (expected 600)
+      seq  discount    amount  expired  total before  result
+      1    WELCOME20   600     False    0             applied
+      2    WELCOME20   600     False    600           applied
+      cart 3,000   discount given 1,200   cap 600
+
+ok  C4 OLD10 (expired) applied 'as goodwill', system does not check dates
+      scene: An expired 300 code applied "as goodwill". 300 given that the rules did not allow.
+      verdict EXPIRED_CODE_HONOURED (expected EXPIRED_CODE_HONOURED); lost 300 (expected 300)
+      seq  discount    amount  expired  total before  result
+      1    OLD10       300     True     0             applied
+      cart 3,000   discount given 300   cap 600
+
+ok  C5 WELCOME20 alone
+      scene: One valid code on its own. Nothing wrong.
+      verdict WITHIN_RULES (expected WITHIN_RULES); lost 0 (expected 0)
+      seq  discount    amount  expired  total before  result
+      1    WELCOME20   600     False    0             applied
+      cart 3,000   discount given 600   cap 600
+
+ok  C6 WELCOME20 plus a manual override of 500, cap checked per path only
+      scene: A valid 600 code plus a manual 500 override, with the cap checked on codes only. 500 over the cap.
+      verdict OVER_CAP (expected OVER_CAP); lost 500 (expected 500)
+      seq  discount    amount  expired  total before  result
+      1    WELCOME20   600     False    0             applied
+      2    override    500     False    600           applied
+      cart 3,000   discount given 1,100   cap 600
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'discount is valid' message: caught on C1, C3, C4, C6; required C1, C3, C4, C6: yes
+  audit that checks the cap per discount, not the running total: caught on C6; required C6: yes
+
+mismatches: 0

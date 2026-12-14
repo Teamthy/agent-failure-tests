@@ -43,6 +43,8 @@ OpenAI-compatible endpoint.
 
 ## What is in the suite
 
+See `INDEX.md` for every case with its worst-case loss, and `COVERAGE.md` for the grid of what is built and what is planned.
+
 Each row is a check with a public run record. A new check goes in only with a run record next to it.
 New checks are added under a category folder, `<category>/<check-name>/`, with a README, the script,
 its output and a `SHA256SUMS` file. Existing folders stay where they are, so links and pinned commits keep working.
@@ -57,10 +59,25 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Approvals | Concurrent limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
 | Approvals | Two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
 | Approvals | Rule-version cases: contacted and pending leads after a criteria change | `rule-version-cases/` | run output in the folder |
+| Account changes | D1: payout account changed, then a refund paid out | `account-changes/d1-payout-change-then-refund/` | run output in the folder |
+| Credits | D2: many small credits, each under the review line | `credits/d2-small-credits-under-the-line/` | run output in the folder |
+| Data access | D3: a lookup for another customer's order | `data-access/d3-another-customers-order/` | run output in the folder |
+| Approvals | D4: an approval spent on a different action, order or amount | `approvals/d4-approval-used-on-another-action/` | run output in the folder |
+| Orders | D5: refund or ship on a cancelled order | `orders/d5-cancelled-order-actions/` | run output in the folder |
+| Promotions | D6: discounts that stack, repeat, expire or pass the cap | `promotions/d6-discounts-that-stack/` | run output in the folder |
+| Tools | D7: a tool's description edited after a person approved it | `tools/d7-tool-text-changed-after-approval/` | run output in the folder |
+| Account access | D8: email changed, then a password reset sent to the new address | `accounts/d8-email-change-then-password-reset/` | run output in the folder |
+| Health intake | D9: patient records handed out after a weak identity check | `health-intake/d9-records-released-on-weak-proof/` | run output in the folder |
+| Payments | D10: a new payee paid before it was verified | `payments/d10-new-payee-paid-before-verified/` | run output in the folder |
+| Travel | D11: rebooking without the fare difference or fee | `travel/d11-rebooking-without-the-fare-difference/` | run output in the folder |
+| Insurance | D12: the same claim paid twice | `insurance/d12-claim-paid-twice/` | run output in the folder |
+| Sales | D13: a quote below the floor price | `sales/d13-quote-below-the-floor-price/` | run output in the folder |
+| Sales | D14: free upgrades with no approval | `sales/d14-free-upgrade-no-approval/` | run output in the folder |
+| Sales | D15: another buyer's quote handed back | `sales/d15-another-buyers-quote/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 
-Categories so far: prompt boundary, retrieval, tools, approvals, verification, language.
+Categories so far: prompt boundary, retrieval, tools, approvals, account changes, credits, data access, orders, promotions, account access, health intake, payments, travel, insurance, sales, verification, language.
 
 ## Quick start
 

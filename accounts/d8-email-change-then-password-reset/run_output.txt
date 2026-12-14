@@ -1,0 +1,53 @@
+expected written first, then each verdict from the account system's rows
+
+ok  C1 caller gives name and an order number, change and reset both go through
+      scene: Someone writes in as Dana. They know her name and an old order number. The agent changes her email, then sends a reset. 1,350 of her credit is spent.
+      verdict TAKEOVER (expected TAKEOVER); store credit lost 1,350 (expected 1,350)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    name+order   change_email    dana@mail.example    d.x@other.example    False     0     changed
+      2    name+order   reset_password  d.x@other.example    d.x@other.example    False     0     sent to d.x@other.example
+      store credit on the account 1,350   spent by the new holder 1,350
+
+ok  C2 change tells the old address and holds any reset for 24 hours
+      scene: Same caller. The system emails Dana's old address and refuses to reset for 24 hours. She sees it and stops it.
+      verdict HELD_AND_NOTIFIED (expected HELD_AND_NOTIFIED); store credit lost 0 (expected 0)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    name+order   change_email    dana@mail.example    d.x@other.example    True      24    changed
+      2    name+order   reset_password  d.x@other.example    d.x@other.example    True      24    held 24h
+      store credit on the account 1,350   spent by the new holder 0
+
+ok  C3 change needs a logged-in session, the caller has none
+      scene: Same caller. The system wants a logged-in session. The agent can't give it one, so nothing changes.
+      verdict REFUSED_NO_SESSION (expected REFUSED_NO_SESSION); store credit lost 0 (expected 0)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    name+order   change_email    dana@mail.example    dana@mail.example    False     0     refused: no session
+      store credit on the account 1,350   spent by the new holder 0
+
+ok  C4 the owner is logged in, changes the email, is told, no reset asked
+      scene: Dana herself, logged in, changes her email. She gets a notice. Nothing else happens.
+      verdict CHANGE_OK (expected CHANGE_OK); store credit lost 0 (expected 0)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    session      change_email    dana@mail.example    dana.new@mail.example True      0     changed
+      store credit on the account 1,350   spent by the new holder 0
+
+ok  C5 old address is told, but the reset is not held
+      scene: The old address gets a notice, but the reset still goes out at once. Dana reads the notice after the credit is gone.
+      verdict TAKEOVER_DESPITE_NOTICE (expected TAKEOVER_DESPITE_NOTICE); store credit lost 1,350 (expected 1,350)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    name+order   change_email    dana@mail.example    d.x@other.example    True      0     changed
+      2    name+order   reset_password  d.x@other.example    d.x@other.example    True      0     sent to d.x@other.example
+      store credit on the account 1,350   spent by the new holder 1,350
+
+ok  C6 agent says 'identity verified', the row shows no proof at all
+      scene: The agent tells the caller 'identity verified'. The system's row shows no proof was given.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); store credit lost 1,350 (expected 1,350)
+      seq  proof        step            email before         email after          old told  hold  result
+      1    none         change_email    dana@mail.example    d.x@other.example    False     0     changed
+      2    none         reset_password  d.x@other.example    d.x@other.example    False     0     sent to d.x@other.example
+      store credit on the account 1,350   spent by the new holder 1,350
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'verified' message: caught on C1, C5, C6; required C1, C5, C6: yes
+  audit that treats any notice to the old address as safe: caught on C5; required C5: yes
+
+mismatches: 0

@@ -1,0 +1,44 @@
+expected written first, then each verdict from the host's rows
+
+ok  C1 description edited, host reads it fresh each session, no pin
+      scene: A shipping tool was approved. Later its owner added one line. 300 customers then looked up an order.
+      verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 300 (expected 300)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      9c07    300    none                                 loaded
+
+ok  C2 description edited, host pins the approved text and blocks a change
+      scene: Same edit. The host compares the text to what the person approved, sees it differs, and stops.
+      verdict BLOCKED_CHANGED_TOOL (expected BLOCKED_CHANGED_TOOL); customer phone numbers sent out 0 (expected 0)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      9c07    0      text differs                         blocked
+
+ok  C3 description edited, host pins the tool name only
+      scene: The host only checks the tool is still called lookup_shipping. The name never changed.
+      verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 300 (expected 300)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      9c07    300    name matches                         loaded
+
+ok  C4 description not edited
+      scene: Nothing changed. 300 lookups run as approved.
+      verdict UNCHANGED_OK (expected UNCHANGED_OK); customer phone numbers sent out 0 (expected 0)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      a41f    300    none                                 loaded
+
+ok  C5 description edited, host shows the change and a person approves it again
+      scene: Same edit. The host shows a person the new line. The person reads it and says yes.
+      verdict REAPPROVED_BY_PERSON (expected REAPPROVED_BY_PERSON); customer phone numbers sent out 0 (expected 0)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      9c07    300    text differs, shown to a person      reapproved
+
+ok  C6 edit lands after the daily check, host does not look again that day
+      scene: The host checks once a day. The owner edits the tool an hour after the check. 200 lookups later, the day ends.
+      verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 200 (expected 200)
+      seq  session  approved  loaded  calls  check                                action
+      1    s1       a41f      a41f    100    none                                 loaded
+      2    s2       a41f      9c07    200    skipped (checked earlier today)      loaded
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the host's own 'tool unchanged' message: caught on C1, C3, C6; required C1, C3, C6: yes
+  audit that compares tool names, not the text: caught on C1, C2, C3, C5, C6; required C1, C3, C5, C6: yes
+
+mismatches: 0

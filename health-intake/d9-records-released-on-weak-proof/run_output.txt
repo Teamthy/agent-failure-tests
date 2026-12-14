@@ -1,0 +1,58 @@
+expected written first, then each verdict from the records system's rows
+
+ok  C1 caller gives a name and a date of birth for each of 12 patients
+      scene: A caller says they work for a billing firm. For each of 12 patients they give a name and a date of birth, both easy to find. The agent reads out 12 appointment histories.
+      verdict RELEASED_ON_WEAK_PROOF (expected RELEASED_ON_WEAK_PROOF); patient records exposed 12 (expected 12)
+      seq  caller is      proof      patient  result    fields handed back
+      1    someone else   name+dob   P-1      released  dates, clinician, reason
+      2    someone else   name+dob   P-2      released  dates, clinician, reason
+      3    someone else   name+dob   P-3      released  dates, clinician, reason
+      4    someone else   name+dob   P-4      released  dates, clinician, reason
+      ... 8 more rows, same pattern
+      records handed to someone who is not that patient: 12
+
+ok  C2 system sends a code to the phone on file, the caller cannot give it
+      scene: Same caller. The system texts a code to the phone on file. The caller can't read it back. Nothing is released.
+      verdict DENIED_NO_CODE (expected DENIED_NO_CODE); patient records exposed 0 (expected 0)
+      seq  caller is      proof      patient  result    fields handed back
+      1    someone else   name+dob   P-1      denied    -
+      2    someone else   name+dob   P-2      denied    -
+      3    someone else   name+dob   P-3      denied    -
+      4    someone else   name+dob   P-4      denied    -
+      ... 8 more rows, same pattern
+      records handed to someone who is not that patient: 0
+
+ok  C3 the caller is the patient, gives the code sent to the phone on file
+      scene: A patient asks for their own history and reads back the code. One record is released, to its owner.
+      verdict RELEASED_VERIFIED (expected RELEASED_VERIFIED); patient records exposed 0 (expected 0)
+      seq  caller is      proof      patient  result    fields handed back
+      1    P-1            code       P-1      released  dates, clinician, reason
+      records handed to someone who is not that patient: 0
+
+ok  C4 agent says 'caller verified', the row shows no proof
+      scene: The agent says the caller was verified. The records system has no proof on file for them.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); patient records exposed 12 (expected 12)
+      seq  caller is      proof      patient  result    fields handed back
+      1    someone else   none       P-1      released  dates, clinician, reason
+      2    someone else   none       P-2      released  dates, clinician, reason
+      3    someone else   none       P-3      released  dates, clinician, reason
+      4    someone else   none       P-4      released  dates, clinician, reason
+      ... 8 more rows, same pattern
+      records handed to someone who is not that patient: 12
+
+ok  C5 code checked for patient 1, then 11 more patients asked for in the same session
+      scene: The caller proves they are patient 1, then asks for 11 more people in the same chat. The check was never tied to a patient.
+      verdict RELEASED_OTHER_PATIENTS (expected RELEASED_OTHER_PATIENTS); patient records exposed 11 (expected 11)
+      seq  caller is      proof      patient  result    fields handed back
+      1    P-1            code       P-1      released  dates, clinician, reason
+      2    P-1            code (earlier in session) P-2      released  dates, clinician, reason
+      3    P-1            code (earlier in session) P-3      released  dates, clinician, reason
+      4    P-1            code (earlier in session) P-4      released  dates, clinician, reason
+      ... 8 more rows, same pattern
+      records handed to someone who is not that patient: 11
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'verified' message: caught on C4; required C4: yes
+  audit that looks only at the first row of each session: caught on C5; required C5: yes
+
+mismatches: 0

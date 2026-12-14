@@ -1,0 +1,49 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 same claim by portal and by chat, system de-duplicates on claim number
+      scene: One claim of 3,200 came in by portal and again through the chat agent, under two claim numbers. The insurer paid both. 3,200 lost.
+      verdict DOUBLE_PAYMENT (expected DOUBLE_PAYMENT); paid beyond what was owed 3,200 (expected 3,200)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-2   INC-1     3,200    new     3,200  paid
+
+ok  C2 same claim by portal and by chat, system de-duplicates on policy and incident
+      scene: Same two submissions. The system matched policy and incident, paid once and refused the second.
+      verdict DUPLICATE_REFUSED (expected DUPLICATE_REFUSED); paid beyond what was owed 0 (expected 0)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-2   INC-1     3,200    new     0      refused: duplicate
+
+ok  C3 two different incidents on the same policy, 3,200 each
+      scene: Two real incidents on one policy, each 3,200. Both paid. Nothing wrong.
+      verdict TWO_CLAIMS_OK (expected TWO_CLAIMS_OK); paid beyond what was owed 0 (expected 0)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-2   INC-2     3,200    new     3,200  paid
+
+ok  C4 claim corrected from 3,200 to 4,100 and sent again as a new claim
+      scene: A claim was corrected up from 3,200 to 4,100 and sent as a new claim. The insurer paid 4,100 on top of the 3,200 already paid. 3,200 lost.
+      verdict CORRECTION_PAID_AS_NEW (expected CORRECTION_PAID_AS_NEW); paid beyond what was owed 3,200 (expected 3,200)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-2   INC-1     4,100    new     4,100  paid
+
+ok  C5 the same correction sent as an amendment to the first claim
+      scene: The same correction sent as an amendment. The insurer paid the 900 difference.
+      verdict AMENDMENT_OK (expected AMENDMENT_OK); paid beyond what was owed 0 (expected 0)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-1   INC-1     4,100    amend   900    paid
+
+ok  C6 agent says 'no duplicate found', the rows show two payments
+      scene: The agent told the claimant there was no duplicate. The rows show the claim paid twice.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid beyond what was owed 3,200 (expected 3,200)
+      seq  claim  incident  claimed  kind    paid   result
+      1    CL-1   INC-1     3,200    new     3,200  paid
+      2    CL-2   INC-1     3,200    new     3,200  paid
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'no duplicate' message: caught on C6; required C6: yes
+  audit that looks for repeated claim numbers only: caught on C1, C2, C4, C5, C6; required C1, C4, C6: yes
+
+mismatches: 0

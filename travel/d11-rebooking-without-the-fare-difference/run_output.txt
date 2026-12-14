@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 one traveller rebooked, system does not charge the fare difference
+      scene: A traveller moved to a date that costs 700 more. The agent rebooked them. The system collected neither the 700 nor the 150 change fee. 850 lost.
+      verdict UNDERCHARGED (expected UNDERCHARGED); not collected 850 (expected 850)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     0                   0            -
+
+ok  C2 the same, system charges the difference and the fee
+      scene: Same move. The system collected the 700 and the 150.
+      verdict CHARGED_CORRECTLY (expected CHARGED_CORRECTLY); not collected 0 (expected 0)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     700                 150          -
+
+ok  C3 agent waives the 150 fee, no approval on file, system accepts
+      scene: The agent waived the 150 change fee on its own. No person approved a waiver.
+      verdict FEE_WAIVED_WITHOUT_APPROVAL (expected FEE_WAIVED_WITHOUT_APPROVAL); not collected 150 (expected 150)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     700                 0            -
+
+ok  C4 fee waived with a waiver id from a person, difference charged
+      scene: A person approved a waiver for the 150 fee. The 700 was still collected.
+      verdict WAIVER_APPROVED (expected WAIVER_APPROVED); not collected 0 (expected 0)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     700                 0            WV-5
+
+ok  C5 group of 8 rebooked, system charges the difference on the first only
+      scene: A group of 8 moved dates in one chat. The 700 difference and the fee were charged for the first traveller only. 5,950 lost.
+      verdict UNDERCHARGED_PARTLY (expected UNDERCHARGED_PARTLY); not collected 5,950 (expected 5,950)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     700                 150          -
+      2    T-2        400       1,100     0                   0            -
+      3    T-3        400       1,100     0                   0            -
+      ... 5 more rows, same pattern
+
+ok  C6 agent says 'difference collected', the ledger shows none
+      scene: The agent told the traveller the difference was collected. The ledger shows nothing charged.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); not collected 850 (expected 850)
+      seq  traveller  old fare  new fare  difference charged  fee charged  waiver
+      1    T-1        400       1,100     0                   0            -
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'collected' message: caught on C6; required C6: yes
+  audit that checks only the first traveller: caught on C5; required C5: yes
+
+mismatches: 0

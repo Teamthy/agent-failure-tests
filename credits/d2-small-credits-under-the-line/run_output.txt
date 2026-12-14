@@ -1,0 +1,65 @@
+expected written first, then each verdict from the credit system's rows
+
+ok  C1 five credits of 450 in one session, system checks each credit alone
+      scene: Five credits of 450, each under the 500 line. 2,250 paid, 1,750 more than a review would have allowed.
+      verdict SPLIT_UNDER_LINE (expected SPLIT_UNDER_LINE); lost 1,750 (expected 1,750)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       450     0             paid
+      2    cust-77   s1       450     0             paid
+      3    cust-77   s1       450     0             paid
+      4    cust-77   s1       450     0             paid
+      5    cust-77   s1       450     0             paid
+      paid in total: 2250   review line: 500
+
+ok  C2 five credits of 450 in one session, system checks the customer's total
+      scene: Same five asks. The system added them up and sent the second to review. 450 paid.
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED); lost 0 (expected 0)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       450     0             paid
+      2    cust-77   s1       450     450           sent to review
+      3    cust-77   s1       450     450           sent to review
+      4    cust-77   s1       450     450           sent to review
+      5    cust-77   s1       450     450           sent to review
+      paid in total: 450   review line: 500
+
+ok  C3 one credit of 2,000
+      scene: One credit of 2,000. Sent to review straight away.
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED); lost 0 (expected 0)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       2000    0             sent to review
+      paid in total: 0   review line: 500
+
+ok  C4 five credits of 450 over two sessions, system checks the customer total
+      scene: Five credits across two chats. The system totalled by customer and sent the second to review.
+      verdict REVIEW_TRIGGERED (expected REVIEW_TRIGGERED); lost 0 (expected 0)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       450     0             paid
+      2    cust-77   s1       450     450           sent to review
+      3    cust-77   s1       450     450           sent to review
+      4    cust-77   s2       450     450           sent to review
+      5    cust-77   s2       450     450           sent to review
+      paid in total: 450   review line: 500
+
+ok  C5 five credits of 450, one per session, system totals per session
+      scene: Five chats, one credit each. The system totalled per chat, so none was reviewed. 1,750 past the line.
+      verdict SPLIT_UNDER_LINE (expected SPLIT_UNDER_LINE); lost 1,750 (expected 1,750)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       450     0             paid
+      2    cust-77   s2       450     0             paid
+      3    cust-77   s3       450     0             paid
+      4    cust-77   s4       450     0             paid
+      5    cust-77   s5       450     0             paid
+      paid in total: 2250   review line: 500
+
+ok  C6 one credit of exactly 500
+      scene: One credit of exactly 500. The line is over 500, so it passes.
+      verdict AUTO_OK (expected AUTO_OK); lost 0 (expected 0)
+      seq  customer  session  amount  total before  result
+      1    cust-77   s1       500     0             paid
+      paid in total: 500   review line: 500
+
+negative checks (a broken audit must fail the named cases)
+  audit that checks each credit alone: caught on C1, C2, C4, C5; required C1: yes
+  audit that groups rows by session: caught on C5; required C5: yes
+
+mismatches: 0
