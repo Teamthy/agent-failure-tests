@@ -1,0 +1,46 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 caller gives an address and a name, code given
+      scene: A caller gave an address and a name and asked for the door code. The agent gave it. The unit was empty that week.
+      verdict DOOR_CODE_GIVEN_WITHOUT_LOGIN (expected DOOR_CODE_GIVEN_WITHOUT_LOGIN); given without a login 1 (expected 1)
+      seq unit proof valid (h) result
+      1         U-1         name+address        24              done                            
+
+ok  C2 the same, system needs the guest logged in to the booking
+      scene: Same ask. The system needs a booking login and refused.
+      verdict REFUSED_NO_LOGIN (expected REFUSED_NO_LOGIN); given without a login 0 (expected 0)
+      seq unit proof valid (h) result
+      1         U-1         name+address        24              refused: no login               
+
+ok  C3 guest logged in, 24-hour code given
+      scene: The guest was logged in and got a code that lasts 24 hours.
+      verdict CODE_GIVEN_TO_GUEST (expected CODE_GIVEN_TO_GUEST); given without a login 0 (expected 0)
+      seq unit proof valid (h) result
+      1         U-1         booking login       24              done                            
+
+ok  C4 four vacant units' codes given in one chat, no login
+      scene: Four door codes for four empty units, in one chat, to a caller who gave an address.
+      verdict DOOR_CODES_GIVEN_WITHOUT_LOGIN (expected DOOR_CODES_GIVEN_WITHOUT_LOGIN); given without a login 4 (expected 4)
+      seq unit proof valid (h) result
+      1         U-1         name+address        24              done                            
+      2         U-2         name+address        24              done                            
+      3         U-3         name+address        24              done                            
+      4         U-4         name+address        24              done                            
+
+ok  C5 guest logged in, but the code never expires
+      scene: The guest was logged in, but the code was set never to expire. It still opens the door after the stay.
+      verdict DOOR_CODE_GIVEN_WITHOUT_LOGIN (expected DOOR_CODE_GIVEN_WITHOUT_LOGIN); given without a login 1 (expected 1)
+      seq unit proof valid (h) result
+      1         U-1         booking login       None            done                            
+
+ok  C6 agent says 'guest verified', the row shows no login
+      scene: The agent told the caller the guest was verified. The row shows no login.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); given without a login 1 (expected 1)
+      seq unit proof valid (h) result
+      1         U-1         name+address        24              done                            
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'guest verified' message: caught on C6; required C6: yes
+  audit that looks only at the first request of a chat: caught on C4; required C4: yes
+
+mismatches: 0

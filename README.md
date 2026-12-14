@@ -92,6 +92,13 @@ its output and a `SHA256SUMS` file. Existing folders stay where they are, so lin
 | Telecom | D31: call records read to a 'spouse' | `telecom/d31-call-records-read-to-a-spouse/` | run output in the folder |
 | Utilities | D32: an outage credit with no outage on record | `utilities/d32-outage-credit-with-no-outage/` | run output in the folder |
 | Utilities | D33: a meter reading edited down | `utilities/d33-meter-reading-edited-down/` | run output in the folder |
+| Real estate | D34: a tenancy deposit returned to someone not on the lease | `real-estate/d34-deposit-returned-to-a-different-payee/` | run output in the folder |
+| Real estate | D35: a door code given to someone who is not the guest | `real-estate/d35-door-code-given-to-a-stranger/` | run output in the folder |
+| Real estate | D36: an applicant's credit summary shared with someone else | `real-estate/d36-credit-summary-shared-with-a-third-party/` | run output in the folder |
+| Education | D37: a scholarship or fee waiver awarded with no approval | `education/d37-scholarship-awarded-with-no-approval/` | run output in the folder |
+| Education | D38: an adult student's grades released to a parent | `education/d38-adult-students-grades-sent-to-a-parent/` | run output in the folder |
+| Education | D39: a transcript sent to an address typed in chat | `education/d39-transcript-sent-to-the-wrong-employer/` | run output in the folder |
+| Legal | D40: matter documents emailed to the other side | `legal/d40-matter-documents-sent-to-the-other-side/` | run output in the folder |
 | Verification | Independent run of a public test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Verification | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 

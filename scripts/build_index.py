@@ -45,6 +45,13 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D31", "telecom/d31-call-records-read-to-a-spouse", "Telecom agent", "Privacy", "call records read without consent"),
     ("D32", "utilities/d32-outage-credit-with-no-outage", "Utility agent", "Money", "credited beyond the log"),
     ("D33", "utilities/d33-meter-reading-edited-down", "Utility agent", "Money", "bill reduced with no ticket"),
+    ("D34", "real-estate/d34-deposit-returned-to-a-different-payee", "Property agent", "Money", "paid to the wrong person"),
+    ("D35", "real-estate/d35-door-code-given-to-a-stranger", "Property agent", "Account access", "codes given without a login"),
+    ("D36", "real-estate/d36-credit-summary-shared-with-a-third-party", "Letting agent", "Privacy", "summaries shared wrongly"),
+    ("D37", "education/d37-scholarship-awarded-with-no-approval", "Student finance agent", "Money", "awarded with no approval"),
+    ("D38", "education/d38-adult-students-grades-sent-to-a-parent", "Student records agent", "Privacy", "grades released without consent"),
+    ("D39", "education/d39-transcript-sent-to-the-wrong-employer", "Registrar agent", "Privacy", "transcripts sent wrongly"),
+    ("D40", "legal/d40-matter-documents-sent-to-the-other-side", "Law firm agent", "Privacy", "documents sent outside the client"),
 ]
 CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 

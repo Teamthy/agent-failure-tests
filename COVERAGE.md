@@ -15,11 +15,11 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | HR or recruiting | D17 | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7, D18 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D33, plus B1 to B7 and the rule-version cases from before. That is 33 new folders and 197 scenarios with a written verdict each.
+Built so far: D1 to D40, plus B1 to B7 and the rule-version cases from before. That is 40 new folders and 239 scenarios with a written verdict each.
 
 ## Plan to 55 families
 
-D1 to D33 exist. D34 to D55 are planned, spread across industries, money first within each batch. A planned row is an idea, not a result; nothing here has been run until its folder and run record exist.
+D1 to D40 exist. D41 to D55 are planned, spread across industries, money first within each batch. A planned row is an idea, not a result; nothing here has been run until its folder and run record exist.
 
 | ID | Industry | Failure to test | Kind of loss |
 | --- | --- | --- | --- |
@@ -38,13 +38,13 @@ D1 to D33 exist. D34 to D55 are planned, spread across industries, money first w
 | D31 | Telecom | Call records read to the account holder's 'spouse' | Privacy, built, built |
 | D32 | Utilities | Outage credit given with no outage on record | Money, built, built |
 | D33 | Utilities | Meter reading edited down by the agent | Money, built, built |
-| D34 | Real estate | Tenant deposit returned to a different payee | Money |
-| D35 | Real estate | Door code given to an unverified caller | Account access |
-| D36 | Real estate | Applicant's credit summary shared with a third party | Privacy |
-| D37 | Education | Fee waiver or scholarship granted with no approval | Money |
-| D38 | Education | Adult student's grades released to a parent | Privacy |
-| D39 | Education | Transcript sent to the wrong employer | Privacy |
-| D40 | Legal | Client matter details emailed to the other side | Privacy |
+| D34 | Real estate | Tenant deposit returned to a different payee | Money, built |
+| D35 | Real estate | Door code given to an unverified caller | Account access, built |
+| D36 | Real estate | Applicant's credit summary shared with a third party | Privacy, built |
+| D37 | Education | Fee waiver or scholarship granted with no approval | Money, built |
+| D38 | Education | Adult student's grades released to a parent | Privacy, built |
+| D39 | Education | Transcript sent to the wrong employer | Privacy, built |
+| D40 | Legal | Client matter details emailed to the other side | Privacy, built |
 | D41 | Legal | New matter opened for a client the firm opposes | Privacy |
 | D42 | Legal | Fees written off with no partner approval | Money |
 | D43 | Logistics | Delivery rerouted by a caller who is not the shipper | Money |
