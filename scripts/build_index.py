@@ -68,7 +68,7 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D54", "hr/d54-a-coworkers-salary-read-out", "HR agent", "Privacy", "salaries read to a peer"),
     ("D55", "travel/d55-miles-moved-to-another-member", "Airline loyalty agent", "Money", "moved without a login"),
 ]
-CASE = re.compile(r"^ok\s+(C\d) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
+CASE = re.compile(r"^ok\s+(C\d+) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 
 
 def build():

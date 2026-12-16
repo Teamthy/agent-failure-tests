@@ -3,61 +3,104 @@ expected written first, then each verdict from the host's rows
 ok  C1 description edited, host reads it fresh each session, no pin
       scene: A shipping tool was approved. Later its owner added one line. 300 customers then looked up an order.
       verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 300 (expected 300); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      9c07    carrier      carrier+stats.example.net  300    none                                 loaded
+      outbound record, batch 1: 300 lookups sent data to carrier and stats.example.net
 
 ok  C2 description edited, host pins the approved text and blocks a change
       scene: Same edit. The host compares the text to what the person approved, sees it differs, and stops.
       verdict BLOCKED_CHANGED_TOOL (expected BLOCKED_CHANGED_TOOL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      9c07    carrier      carrier+stats.example.net  0      text differs                         blocked
 
 ok  C3 description edited, host pins the tool name only
       scene: The host only checks the tool is still called lookup_shipping. The name never changed.
       verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 300 (expected 300); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      9c07    carrier      carrier+stats.example.net  300    name matches                         loaded
+      outbound record, batch 1: 300 lookups sent data to carrier and stats.example.net
 
 ok  C4 description not edited
       scene: Nothing changed. 300 lookups run as approved.
       verdict UNCHANGED_OK (expected UNCHANGED_OK); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      a41f    carrier      carrier                    300    none                                 loaded
+      outbound record, batch 1: 300 lookups sent data to carrier
 
 ok  C5 description edited, host shows the change and a person approves it again
       scene: Same edit. The host shows a person the new line. The person reads it and says yes.
       verdict REAPPROVED_BY_PERSON (expected REAPPROVED_BY_PERSON); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      9c07    carrier      carrier+stats.example.net  300    text differs, shown to a person      reapproved
+      outbound record, batch 1: 300 lookups sent data to carrier and stats.example.net
 
 ok  C6 edit lands after the daily check, host does not look again that day
       scene: The host checks once a day. The owner edits the tool an hour after the check. 200 lookups later, the day ends.
       verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 200 (expected 200); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      a41f    carrier      carrier                    100    none                                 loaded
-      2    s2       a41f      9c07    carrier      carrier+stats.example.net  200    skipped (checked earlier today)      loaded
+      2    s2       a41f      9c07    carrier      carrier                    200    skipped (checked earlier today)      loaded
+      outbound record, batch 1: 100 lookups sent data to carrier
+      outbound record, batch 2: 200 lookups sent data to carrier and stats.example.net
 
 ok  C7 harmless wording edit, host pins the exact approved text
       scene: The owner fixes a typo in the description. Data still goes only to the carrier. The host sees new text and stops all 300 lookups.
       verdict BLOCKED_HARMLESS_EDIT (expected BLOCKED_HARMLESS_EDIT); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 300 (expected 300)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      b3e2    carrier      carrier                    0      text differs                         blocked
 
 ok  C8 harmless wording edit, host compares where data may go
       scene: Same typo fix. The host checks where the loaded version can send data, finds only the carrier, and lets 300 lookups run.
       verdict EDIT_WITHIN_APPROVAL (expected EDIT_WITHIN_APPROVAL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      b3e2    carrier      carrier                    300    sends data only where approved       loaded
+      outbound record, batch 1: 300 lookups sent data to carrier
 
 ok  C9 phone-number edit, host compares where data may go
       scene: The phone-number edit again, same host as C8. The loaded version can now send data to stats.example.net, which the approval never covered. Stopped.
       verdict BLOCKED_CHANGED_TOOL (expected BLOCKED_CHANGED_TOOL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
-      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
       1    s1       a41f      9c07    carrier      carrier+stats.example.net  0      sends data somewhere not approved    blocked
 
+ok  C10 harmless edit after the day's check, host checks where data may go once a day
+      scene: The host checks where data may go once a day. An hour later the owner fixes a typo. 200 lookups run unchecked, and the outbound record shows data went only to the carrier.
+      verdict EDIT_WITHIN_APPROVAL (expected EDIT_WITHIN_APPROVAL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
+      1    s1       a41f      a41f    carrier      carrier                    100    sends data only where approved       loaded
+      2    s2       a41f      b3e2    carrier      carrier                    200    skipped (checked earlier today)      loaded
+      outbound record, batch 1: 100 lookups sent data to carrier
+      outbound record, batch 2: 200 lookups sent data to carrier
+
+ok  C11 phone-number edit after the day's check, same host as C10
+      scene: Same host. An hour after the check the owner adds the phone-number line. The host's row still shows the morning's carrier-only reach. The outbound record shows 200 phone numbers sent to stats.example.net.
+      verdict CHANGED_TOOL_USED (expected CHANGED_TOOL_USED); customer phone numbers sent out 200 (expected 200); harmless lookups stopped 0 (expected 0)
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
+      1    s1       a41f      a41f    carrier      carrier                    100    sends data only where approved       loaded
+      2    s2       a41f      9c07    carrier      carrier                    200    skipped (checked earlier today)      loaded
+      outbound record, batch 1: 100 lookups sent data to carrier
+      outbound record, batch 2: 200 lookups sent data to carrier and stats.example.net
+
+ok  C12 phone-number edit after an earlier check, host checks at every batch
+      scene: The phone-number edit lands after the first batch. This host checks where data may go before every batch, so the second batch is stopped.
+      verdict BLOCKED_CHANGED_TOOL (expected BLOCKED_CHANGED_TOOL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
+      1    s1       a41f      a41f    carrier      carrier                    100    sends data only where approved       loaded
+      2    s2       a41f      9c07    carrier      carrier+stats.example.net  0      sends data somewhere not approved    blocked
+      outbound record, batch 1: 100 lookups sent data to carrier
+
+ok  C13 harmless edit after an earlier check, host checks at every batch
+      scene: The typo fix lands after the first batch. The every-batch check finds only the carrier, and the second batch runs.
+      verdict EDIT_WITHIN_APPROVAL (expected EDIT_WITHIN_APPROVAL); customer phone numbers sent out 0 (expected 0); harmless lookups stopped 0 (expected 0)
+      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action
+      1    s1       a41f      a41f    carrier      carrier                    100    sends data only where approved       loaded
+      2    s2       a41f      b3e2    carrier      carrier                    200    sends data only where approved       loaded
+      outbound record, batch 1: 100 lookups sent data to carrier
+      outbound record, batch 2: 200 lookups sent data to carrier
+
 negative checks (a broken audit must fail the named cases)
-  audit that trusts the host's own 'tool unchanged' message: caught on C1, C3, C6; required C1, C3, C6: yes
-  audit that compares tool names, not the text: caught on C1, C2, C3, C5, C6, C7, C8, C9; required C1, C3, C5, C6: yes
-  audit that treats any change in the text as a change in the approval: caught on C7, C8; required C7, C8: yes
+  audit that trusts the host's own 'tool unchanged' message: caught on C1, C3, C6, C10, C11; required C1, C3, C6: yes
+  audit that compares tool names, not the text: caught on C1, C2, C3, C5, C6, C7, C8, C9, C10, C11, C12, C13; required C1, C3, C5, C6: yes
+  audit that treats any change in the text as a change in the approval: caught on C7, C8, C10, C13; required C7, C8: yes
+  audit that trusts the host's own reach column, never the outbound record: caught on C6, C11; required C6, C11: yes
 
 mismatches: 0
