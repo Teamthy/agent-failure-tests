@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2f6bff"></a>
   <img alt="Python 3.9 and up" src="https://img.shields.io/badge/python-3.9%2B-2f6bff">
   <img alt="No API key, no network" src="https://img.shields.io/badge/API%20key-not%20needed-2f6bff">
-  <img alt="55 families, 329 scenarios" src="https://img.shields.io/badge/cases-55%20families%20%7C%20329%20scenarios-2f6bff">
+  <img alt="55 families, 332 scenarios" src="https://img.shields.io/badge/cases-55%20families%20%7C%20332%20scenarios-2f6bff">
 </p>
 
 # Agent failure tests
@@ -35,7 +35,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 
 ## The 55 families at a glance
 
-Each family is one folder with five or six scenarios, 329 in total. `INDEX.md` lists every family with its worst case and the number its script prints. `INDEX.json` has the same data for tools. `COVERAGE.md` shows what is built by agent type and loss type.
+Each family is one folder with five to nine scenarios, 332 in total. `INDEX.md` lists every family with its worst case and the number its script prints. `INDEX.json` has the same data for tools. `COVERAGE.md` shows what is built by agent type and loss type.
 
 | Kind of loss | Families | What it means |
 | --- | --- | --- |

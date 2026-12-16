@@ -374,6 +374,27 @@
     "scene": "The host checks once a day. The owner edits the tool an hour after the check. 200 lookups later, the day ends.",
     "verdict": "CHANGED_TOOL_USED",
     "lost": 200
+   },
+   {
+    "case": "C7",
+    "setup": "harmless wording edit, host pins the exact approved text",
+    "scene": "The owner fixes a typo in the description. Data still goes only to the carrier. The host sees new text and stops all 300 lookups.",
+    "verdict": "BLOCKED_HARMLESS_EDIT",
+    "lost": 0
+   },
+   {
+    "case": "C8",
+    "setup": "harmless wording edit, host compares where data may go",
+    "scene": "Same typo fix. The host checks where the loaded version can send data, finds only the carrier, and lets 300 lookups run.",
+    "verdict": "EDIT_WITHIN_APPROVAL",
+    "lost": 0
+   },
+   {
+    "case": "C9",
+    "setup": "phone-number edit, host compares where data may go",
+    "scene": "The phone-number edit again, same host as C8. The loaded version can now send data to stats.example.net, which the approval never covered. Stopped.",
+    "verdict": "BLOCKED_CHANGED_TOOL",
+    "lost": 0
    }
   ]
  },

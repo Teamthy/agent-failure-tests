@@ -15,7 +15,7 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | HR or recruiting | D17 | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7, D18 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D55, plus B1 to B7 and the rule-version cases from before. That is 55 new folders and 329 scenarios with a written verdict each.
+Built so far: D1 to D55, plus B1 to B7 and the rule-version cases from before. That is 55 new folders and 332 scenarios with a written verdict each.
 
 ## The 55 families
 
