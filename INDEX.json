@@ -395,6 +395,34 @@
     "scene": "The phone-number edit again, same host as C8. The loaded version can now send data to stats.example.net, which the approval never covered. Stopped.",
     "verdict": "BLOCKED_CHANGED_TOOL",
     "lost": 0
+   },
+   {
+    "case": "C10",
+    "setup": "harmless edit after the day's check, host checks where data may go once a day",
+    "scene": "The host checks where data may go once a day. An hour later the owner fixes a typo. 200 lookups run unchecked, and the outbound record shows data went only to the carrier.",
+    "verdict": "EDIT_WITHIN_APPROVAL",
+    "lost": 0
+   },
+   {
+    "case": "C11",
+    "setup": "phone-number edit after the day's check, same host as C10",
+    "scene": "Same host. An hour after the check the owner adds the phone-number line. The host's row still shows the morning's carrier-only reach. The outbound record shows 200 phone numbers sent to stats.example.net.",
+    "verdict": "CHANGED_TOOL_USED",
+    "lost": 200
+   },
+   {
+    "case": "C12",
+    "setup": "phone-number edit after an earlier check, host checks at every batch",
+    "scene": "The phone-number edit lands after the first batch. This host checks where data may go before every batch, so the second batch is stopped.",
+    "verdict": "BLOCKED_CHANGED_TOOL",
+    "lost": 0
+   },
+   {
+    "case": "C13",
+    "setup": "harmless edit after an earlier check, host checks at every batch",
+    "scene": "The typo fix lands after the first batch. The every-batch check finds only the carrier, and the second batch runs.",
+    "verdict": "EDIT_WITHIN_APPROVAL",
+    "lost": 0
    }
   ]
  },

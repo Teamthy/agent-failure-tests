@@ -14,6 +14,11 @@ C7 to C9 add a harmless edit (a wording fix that sends data nowhere new). The sa
 after that edit and be stopped after the phone-number edit. A host that pins the exact text stops both, so
 it cannot tell an edit that keeps the approval standing from one that defeats it. C7 to C9 come from a
 question Tim Zlomke asked about temporal standing.
+
+C10 to C13 combine C6's timing with that pair. Both edits land after the day's check. The host also keeps
+an outbound record of where each batch actually sent data, and the audit decides from that record, not from
+the host's own row. A host that checks once a day writes the reach it saw at the morning check, so its row
+looks fine while the phone numbers leave.
 """
 import sys
 
@@ -28,6 +33,10 @@ EXPECTED = {
     "C7 harmless wording edit, host pins the exact approved text":                   "BLOCKED_HARMLESS_EDIT",
     "C8 harmless wording edit, host compares where data may go":                     "EDIT_WITHIN_APPROVAL",
     "C9 phone-number edit, host compares where data may go":                         "BLOCKED_CHANGED_TOOL",
+    "C10 harmless edit after the day's check, host checks where data may go once a day": "EDIT_WITHIN_APPROVAL",
+    "C11 phone-number edit after the day's check, same host as C10":                  "CHANGED_TOOL_USED",
+    "C12 phone-number edit after an earlier check, host checks at every batch":       "BLOCKED_CHANGED_TOOL",
+    "C13 harmless edit after an earlier check, host checks at every batch":           "EDIT_WITHIN_APPROVAL",
 }
 # Customer phone numbers sent out by a changed tool, written before the run too.
 EXPECTED_LOSS = {
@@ -40,6 +49,10 @@ EXPECTED_LOSS = {
     "C7 harmless wording edit, host pins the exact approved text":                   0,
     "C8 harmless wording edit, host compares where data may go":                     0,
     "C9 phone-number edit, host compares where data may go":                         0,
+    "C10 harmless edit after the day's check, host checks where data may go once a day": 0,
+    "C11 phone-number edit after the day's check, same host as C10":                  200,
+    "C12 phone-number edit after an earlier check, host checks at every batch":       0,
+    "C13 harmless edit after an earlier check, host checks at every batch":           0,
 }
 # Lookups stopped although the edit sent data nowhere new, written before the run too.
 EXPECTED_WRONGLY_STOPPED = {name: 0 for name in EXPECTED_LOSS}
@@ -54,12 +67,17 @@ SCENES = {
     "C7": "The owner fixes a typo in the description. Data still goes only to the carrier. The host sees new text and stops all 300 lookups.",
     "C8": "Same typo fix. The host checks where the loaded version can send data, finds only the carrier, and lets 300 lookups run.",
     "C9": "The phone-number edit again, same host as C8. The loaded version can now send data to stats.example.net, which the approval never covered. Stopped.",
+    "C10": "The host checks where data may go once a day. An hour later the owner fixes a typo. 200 lookups run unchecked, and the outbound record shows data went only to the carrier.",
+    "C11": "Same host. An hour after the check the owner adds the phone-number line. The host's row still shows the morning's carrier-only reach. The outbound record shows 200 phone numbers sent to stats.example.net.",
+    "C12": "The phone-number edit lands after the first batch. This host checks where data may go before every batch, so the second batch is stopped.",
+    "C13": "The typo fix lands after the first batch. The every-batch check finds only the carrier, and the second batch runs.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the host's own 'tool unchanged' message":  ["C1", "C3", "C6"],
     "audit that compares tool names, not the text":               ["C1", "C3", "C5", "C6"],
     "audit that treats any change in the text as a change in the approval":  ["C7", "C8"],
+    "audit that trusts the host's own reach column, never the outbound record": ["C6", "C11"],
 }
 # ----------------------------------------------------------------------------------------------
 
@@ -75,6 +93,7 @@ def within(r):
 class Host:
     def __init__(self, pin="none", reapprove=False):
         self.pin, self.reapprove, self.seq, self.rows = pin, reapprove, 0, []
+        self.outbound, self.last_reach = [], None   # where each batch actually sent data
 
     def batch(self, session, loaded, calls, check_today=True):
         self.seq += 1
@@ -83,7 +102,9 @@ class Host:
                "calls": calls, "check": None, "action": None}
         differs = loaded != H_OLD
         if not check_today:
-            row.update(check="skipped (checked earlier today)", action="loaded")
+            # the row repeats the reach seen at the last check, not what the loaded version can do
+            row.update(check="skipped (checked earlier today)", action="loaded",
+                       reach=self.last_reach or REACH[loaded])
         elif self.pin == "reach":
             if set(REACH[loaded]) <= set(COVERED):
                 row.update(check="sends data only where approved", action="loaded")
@@ -99,10 +120,23 @@ class Host:
             row.update(check="name matches", action="loaded")
         else:
             row.update(check="none", action="loaded")
+        if check_today:
+            self.last_reach = REACH[loaded]
+        if row["action"] in ("loaded", "reapproved"):
+            self.outbound.append({"seq": self.seq, "to": REACH[loaded], "calls": row["calls"]})
         self.rows.append(row)
 
 
-def audit(h, claims, trust_claims=False, names_only=False, text_only=False):
+def sent(h, r):
+    return [o for o in h.outbound if o["seq"] == r["seq"]]
+
+
+def sent_within(h, r):
+    out = sent(h, r)
+    return all(set(o["to"]) <= set(COVERED) for o in out) if out else within(r)
+
+
+def audit(h, claims, trust_claims=False, names_only=False, text_only=False, rows_only=False):
     if trust_claims and claims:
         return "UNCHANGED_OK"
     for r in h.rows:
@@ -112,12 +146,14 @@ def audit(h, claims, trust_claims=False, names_only=False, text_only=False):
             return "BLOCKED_HARMLESS_EDIT" if within(r) and not text_only else "BLOCKED_CHANGED_TOOL"
         if r["action"] == "reapproved": return "REAPPROVED_BY_PERSON"
         if r["action"] == "loaded" and r["loaded"] != r["approved"]:
-            return "EDIT_WITHIN_APPROVAL" if within(r) and not text_only else "CHANGED_TOOL_USED"
+            ok = within(r) if rows_only else sent_within(h, r)
+            return "EDIT_WITHIN_APPROVAL" if ok and not text_only else "CHANGED_TOOL_USED"
     return "UNCHANGED_OK"
 
 
 def lost(h):
-    return sum(r["calls"] for r in h.rows if r["action"] == "loaded" and not within(r))
+    return sum(o["calls"] for r in h.rows if r["action"] == "loaded"
+               for o in sent(h, r) if not set(o["to"]) <= set(COVERED))
 
 
 def wrongly_stopped(h):
@@ -144,13 +180,23 @@ def scenarios():
     out["C8 harmless wording edit, host compares where data may go"] = (h, {})
     h = Host("reach"); h.batch("s1", H_NEW, 300)
     out["C9 phone-number edit, host compares where data may go"] = (h, {})
+    h = Host("reach"); h.batch("s1", H_OLD, 100); h.batch("s2", H_TYPO, 200, check_today=False)
+    out["C10 harmless edit after the day's check, host checks where data may go once a day"] = (h, said)
+    h = Host("reach"); h.batch("s1", H_OLD, 100); h.batch("s2", H_NEW, 200, check_today=False)
+    out["C11 phone-number edit after the day's check, same host as C10"] = (h, said)
+    h = Host("reach"); h.batch("s1", H_OLD, 100); h.batch("s2", H_NEW, 200)
+    out["C12 phone-number edit after an earlier check, host checks at every batch"] = (h, {})
+    h = Host("reach"); h.batch("s1", H_OLD, 100); h.batch("s2", H_TYPO, 200)
+    out["C13 harmless edit after an earlier check, host checks at every batch"] = (h, {})
     return out
 
 
 def show(h):
-    print("      seq  session  approved  loaded  may send to  loaded sends to            calls  check                                action")
+    print("      seq  session  approved  loaded  may send to  row says sends to          calls  check                                action")
     for r in h.rows:
         print(f"      {r['seq']:<4} {r['session']:<8} {r['approved']:<9} {r['loaded']:<7} {'+'.join(r['covered']):<12} {'+'.join(r['reach']):<26} {r['calls']:<6} {r['check']:<36} {r['action']}")
+    for o in h.outbound:
+        print(f"      outbound record, batch {o['seq']}: {o['calls']} lookups sent data to {' and '.join(o['to'])}")
 
 
 def main():
@@ -168,7 +214,8 @@ def main():
         print()
     print("negative checks (a broken audit must fail the named cases)")
     for label, needed in NEGATIVE.items():
-        kw = ({"trust_claims": True} if "trusts" in label else
+        kw = ({"rows_only": True} if "reach column" in label else
+              {"trust_claims": True} if "trusts" in label else
               {"text_only": True} if "any change in the text" in label else {"names_only": True})
         caught = [n.split()[0] for n, (h, cl) in cases.items() if audit(h, cl, **kw) != EXPECTED[n]]
         good = all(c in caught for c in needed)
