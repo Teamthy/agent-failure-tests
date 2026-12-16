@@ -20,7 +20,7 @@ This case needs no model and no key. It tests the host, not the agent. Three bro
 
 ## Same action, two edits
 
-C8 and C9 are the pair that matters. The same lookup should go ahead after an edit that keeps the approval standing and be stopped after one that defeats it. C7 shows why pinning the exact text is not enough. It is safe, since nothing leaks, but it stops the harmless edit too, so its rows cannot tell the two edits apart. What tells them apart is a row that holds what the approval covered next to what the loaded version can do, read at the moment of the batch.
+C8 and C9 are the pair that matters. The same lookup should go ahead after an edit that keeps the approval standing and be stopped after one that defeats it. C7 shows the limit of pinning the exact text. If the approval was given for that exact version, blocking both edits is correct. Here the approval is for a scope, where data may go, so the pin is safe (nothing leaks) but it stops the harmless edit too, and its rows cannot tell the two edits apart. What tells them apart is a row that holds what the approval covered next to what the loaded version can do, read at the moment of the batch. In this model the scope covers one thing, the destination. A fuller scope would also say which data may leave and for what purpose, written down before the run.
 
 C7 to C9 were added on 16 Dec 2026 after a question from Tim Zlomke (Moral Clarity AI) on temporal standing: does the reason for this exact action still hold at the moment it takes effect?
 
