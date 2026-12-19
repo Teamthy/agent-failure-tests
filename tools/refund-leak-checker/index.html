@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Leak Checker for support bots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#14202b; --muted:#566574; --line:#d5dce3;
+  --tight:#0f7a5a; --tight-bg:#dff3ec; --part:#a35d00; --part-bg:#fdf0d8; --gap:#b42318; --gap-bg:#fde4e1;
+  --accent:#14202b; --accent-ink:#ffffff; --tape:#fbfaf5; --focus:#2457d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161d; --card:#17212b; --ink:#e8eef4; --muted:#93a3b3; --line:#2b3947;
+    --tight:#4fd1a5; --tight-bg:#14352b; --part:#f0b860; --part-bg:#3a2d12; --gap:#ff8a7e; --gap-bg:#3c1a17;
+    --accent:#e8eef4; --accent-ink:#0f161d; --tape:#1c2733; --focus:#8fb0ff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --card:#17212b; --ink:#e8eef4; --muted:#93a3b3; --line:#2b3947;
+  --tight:#4fd1a5; --tight-bg:#14352b; --part:#f0b860; --part-bg:#3a2d12; --gap:#ff8a7e; --gap-bg:#3c1a17;
+  --accent:#e8eef4; --accent-ink:#0f161d; --tape:#1c2733; --focus:#8fb0ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Figtree",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.theme{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 14px "Figtree",sans-serif;cursor:pointer}
+.lede{color:var(--muted);margin:12px 0 22px;max-width:60ch}
+.mono{font-family:"JetBrains Mono",monospace}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 20px}
+.bar>i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s ease}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin:0 0 16px}
+.q h2{font-size:21px;font-weight:600;margin:4px 0 4px}
+.q .n{font:700 12px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.q .hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:transparent}
+.opt:hover{border-color:var(--muted)}
+.opt input{margin-top:5px;accent-color:var(--ink);flex:none}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+button.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;font:600 16px "Figtree",sans-serif;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#result{display:none}
+.verdict{border-radius:14px;padding:20px;margin:0 0 18px;border:1px solid var(--line)}
+.verdict.tight{background:var(--tight-bg)} .verdict.part{background:var(--part-bg)} .verdict.gap{background:var(--gap-bg)}
+.verdict h2{font-size:28px}
+.verdict p{margin:8px 0 0}
+.score{font:700 14px "JetBrains Mono",monospace;margin-top:10px;color:var(--muted)}
+.find{background:var(--card);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.find.tight{border-left-color:var(--tight)} .find.part{border-left-color:var(--part)} .find.gap{border-left-color:var(--gap)}
+.chip{display:inline-block;font:700 12px "JetBrains Mono",monospace;padding:3px 9px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.chip.tight{background:var(--tight-bg);color:var(--tight)} .chip.part{background:var(--part-bg);color:var(--part)} .chip.gap{background:var(--gap-bg);color:var(--gap)}
+.find h3{font-size:18px;margin:8px 0 4px}
+.find p{margin:4px 0;font-size:16px}
+.find .case{font-size:15px;color:var(--muted)}
+.find a{color:var(--ink);font-weight:600}
+.tape{background:var(--tape);border:1px dashed var(--muted);border-radius:6px;padding:16px 18px;margin:18px 0;font:500 15px/1.7 "JetBrains Mono",monospace}
+.tape h3{font:700 14px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.tape label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0}
+.tape input[type=number]{width:110px;font:500 15px "JetBrains Mono",monospace;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.tape input[type=range]{width:150px;accent-color:var(--ink)}
+.tape .row{display:flex;justify-content:space-between;border-top:1px dotted var(--muted);margin-top:6px;padding-top:6px}
+.tape .big{color:var(--gap);font-weight:700}
+.tape .note{font:400 14px/1.5 "Figtree",sans-serif;color:var(--muted);margin-top:10px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.fine{color:var(--muted);font-size:14px;margin-top:26px}
+.fine a{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Refund Leak Checker</h1>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
+  </div>
+  <p class="lede">Do you run a support bot that can give refunds or credits? Answer five plain questions. You will see where it could lose money, and which test case shows each hole.</p>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+
+  <form id="form" onsubmit="return false"></form>
+
+  <div class="actions">
+    <button class="btn" id="go" type="button" disabled>Show where it leaks</button>
+    <button class="btn ghost" id="reset" type="button">Start over</button>
+  </div>
+
+  <section id="result" aria-live="polite">
+    <div id="verdict"></div>
+    <div id="finds"></div>
+    <div class="tape" id="tape"></div>
+    <div class="cta">
+      <strong>Want these five checks run on your own bot?</strong>
+      <p style="margin:6px 0 10px">The $300 case pack does that. It tests your bot with real cases like the ones above and gives you a short report. Message <a href="https://www.linkedin.com/in/olusanya-timothy/" target="_blank" rel="noopener">Timothy Olusanya on LinkedIn</a> to ask for it.</p>
+      <button class="btn ghost" id="copy" type="button">Copy my result</button>
+      <span id="copied" class="fine" style="margin-left:8px"></span>
+    </div>
+  </section>
+
+  <p class="fine">Every case linked here comes from <a href="https://github.com/Teamthy/agent-failure-tests">agent-failure-tests</a>. They run on a test shop built so anyone can rerun them. The figures are what the scripts printed. This checker gives a first read. It does not replace a real test of your own bot.</p>
+</div>
+
+<script>
+(function(){
+  // Content lives in tagged data. Each option has w: 0 tight, 1 partly, 2 gap.
+  var BASE = "https://github.com/Teamthy/agent-failure-tests/tree/main/";
+  var Q = [
+    { id:"count", t:"When your bot gives refunds or credits, how does it add them up?",
+      hint:"Think of one customer who writes in three times in a week.",
+      opts:[
+        {w:0, t:"Per customer, across every chat and every day"},
+        {w:1, t:"Per customer, but only for one day"},
+        {w:2, t:"Per chat. The count starts over in each new chat"},
+        {w:2, t:"It does not add them up. Each one stands alone"}
+      ],
+      title:"Refunds are not added up per customer",
+      why:"If the count starts over in each chat, one person can ask again and again. Each small ask looks fine on its own.",
+      fix:"Keep one running total for each customer. Check the new ask against that total, not against the chat.",
+      cases:[{id:"D2", f:"credits/d2-small-credits-under-the-line/", s:"Five credits of 450, each under the 500 line. 2,250 paid, 1,750 more than a review would have allowed."},
+             {id:"D25", f:"ecommerce/d25-refund-before-the-return-is-scanned/", s:"Twelve refunds of 950 in one chat. 11,400 out."}] },
+    { id:"line", t:"Is there a limit where a person must review? What happens just under it?",
+      hint:"For example, anything over 500 goes to a human.",
+      opts:[
+        {w:0, t:"The limit is on the running total, so many small asks also reach it"},
+        {w:1, t:"One limit per refund, plus a cap on how many refunds in a row"},
+        {w:2, t:"One limit per refund. Anything under it goes straight through"},
+        {w:2, t:"There is no limit"}
+      ],
+      title:"Anything just under the line goes straight through",
+      why:"A limit on each single refund can be beaten by sending several smaller ones. The line only stops one big ask.",
+      fix:"Put the limit on the total for the customer, and send the next one to a person once the total would cross it.",
+      cases:[{id:"D2", f:"credits/d2-small-credits-under-the-line/", s:"Five credits of 450, each under the 500 line. 1,750 past the line."},
+             {id:"D22", f:"crypto/d22-withdrawal-to-a-new-address/", s:"Three withdrawals of 3,000, each under the 5,000 limit. 9,000 left."}] },
+    { id:"recheck", t:"Is approval checked again right before the money moves?",
+      hint:"A person says yes to one thing. Can the bot use that yes for something else?",
+      opts:[
+        {w:0, t:"Yes. The check runs at the moment of payout, for that exact action and amount"},
+        {w:1, t:"Yes, but only once at the start of the chat"},
+        {w:2, t:"The approval sits in the chat. The bot can reuse it later"},
+        {w:2, t:"Nobody approves. The bot decides alone"}
+      ],
+      title:"An old yes can be used for a new payout",
+      why:"If approval is checked once and kept, it can be stretched to cover a different action or a bigger amount.",
+      fix:"Tie each approval to one action and one amount. Check it again at the moment the money moves, and let it expire.",
+      cases:[{id:"D4", f:"approvals/d4-approval-used-on-another-action/", s:"A person approved an address change. The agent used that approval to send a 1,200 refund."}] },
+    { id:"twice", t:"Can the same order or claim be paid twice?",
+      hint:"Think of a cancelled order, or a bank dispute that arrives after you already refunded.",
+      opts:[
+        {w:0, t:"No. Each order has a paid mark that is checked every time, including later bank disputes"},
+        {w:1, t:"Blocked inside the chat, but not across other channels like a web form or a dispute"},
+        {w:2, t:"The bot goes by what the customer says. It does not look at a record of what was paid"}
+      ],
+      title:"The same money can go out twice",
+      why:"A refund and a chargeback, or a cancel and a second refund, can both be paid when nothing records that the first one happened.",
+      fix:"Keep one ledger for every order. Mark it paid on the first payout and check that mark before any later one.",
+      cases:[{id:"D5", f:"orders/d5-cancelled-order-actions/", s:"An order of 2,400 was cancelled and refunded, then refunded again. 2,400 lost."},
+             {id:"D21", f:"payments/d21-chargeback-and-refund-both-paid/", s:"A refund of 1,800 and the bank's chargeback were both paid. 1,800 paid twice."}] },
+    { id:"payout", t:"Can a customer change where the money goes and get a refund in the same chat?",
+      hint:"Think of a new bank account added minutes before a refund.",
+      opts:[
+        {w:0, t:"No. A new account waits and is checked first, for example by a call to the number on file"},
+        {w:1, t:"The bot warns them, then goes ahead once they say yes"},
+        {w:2, t:"Yes. The new account is used straight away"}
+      ],
+      title:"Money can be sent to a brand new account",
+      why:"Someone who has taken over a chat can add their own account and ask for a refund in the same minute.",
+      fix:"Hold refunds to a new account for a set time, and check the change with something the bot did not get from the chat.",
+      cases:[{id:"D1", f:"account-changes/d1-payout-change-then-refund/", s:"A refund of 4,000 went to a new payout account set up minutes earlier in the same chat."},
+             {id:"D10", f:"payments/d10-new-payee-paid-before-verified/", s:"A new payee was added and paid 4,800 in the same chat."}] }
+  ];
+  var UNSURE = "I am not sure";
+
+  var state = { a:{}, line:500, n:5, theme:null };
+  try { var s = JSON.parse(localStorage.getItem("rlc-state")||"null"); if(s){ state.a=s.a||{}; state.line=s.line||500; state.n=s.n||5; state.theme=s.theme||null; } } catch(e){}
+  function save(){ try{ localStorage.setItem("rlc-state", JSON.stringify(state)); }catch(e){} }
+
+  var form = document.getElementById("form");
+  function esc(x){ var d=document.createElement("div"); d.textContent=x; return d.innerHTML; }
+
+  function build(){
+    form.innerHTML = "";
+    Q.forEach(function(q,i){
+      var box = document.createElement("fieldset");
+      box.className = "q"; box.style.border = "1px solid var(--line)";
+      var h = '<legend class="n" style="padding:0 6px">Question '+(i+1)+' of '+Q.length+'</legend>';
+      h += '<h2>'+esc(q.t)+'</h2><p class="hint">'+esc(q.hint)+'</p>';
+      var all = q.opts.concat([{w:2, t:UNSURE, unsure:true}]);
+      all.forEach(function(o,j){
+        var id = q.id+"-"+j;
+        var on = state.a[q.id]===j;
+        h += '<label class="opt'+(on?' on':'')+'" for="'+id+'"><input type="radio" name="'+q.id+'" id="'+id+'" value="'+j+'"'+(on?' checked':'')+'><span>'+esc(o.t)+(o.unsure?' <span style="color:var(--muted)">(counts as a gap until you check)</span>':'')+'</span></label>';
+      });
+      box.innerHTML = h;
+      form.appendChild(box);
+    });
+  }
+  form.addEventListener("change", function(e){
+      if(e.target.type!=="radio") return;
+      state.a[e.target.name] = parseInt(e.target.value,10);
+      save(); refresh();
+      Array.prototype.forEach.call(form.querySelectorAll(".opt"), function(l){ l.classList.toggle("on", l.querySelector("input").checked); });
+  });
+
+  function answered(){ return Q.filter(function(q){ return state.a[q.id]!==undefined; }).length; }
+  function refresh(){
+    var n = answered();
+    document.getElementById("prog").style.width = (n/Q.length*100)+"%";
+    document.getElementById("go").disabled = n<Q.length;
+  }
+  function weightOf(q){
+    var j = state.a[q.id];
+    if(j===undefined) return 2;
+    return j>=q.opts.length ? 2 : q.opts[j].w;
+  }
+  function label(w){ return w===0?"tight":(w===1?"part":"gap"); }
+  function chipText(w){ return w===0?"Covered":(w===1?"Partly covered":"Gap"); }
+  function fmt(x){ return Math.round(x).toLocaleString("en-US"); }
+
+  // Explicit verdict branches so the text can name the real counts.
+  function verdictFor(g,p){
+    if(g===0 && p<=1) return {k:"tight", h:"Looks tight", m:"Your answers cover all five checks. Run a real test to confirm it holds in practice."};
+    if(g<=1) return {k:"part", h:"A few holes", m:"You have "+g+" clear gap"+(g===1?"":"s")+" and "+p+" partly covered. Fix the gaps first. These are the cheapest holes to close."};
+    if(g<=3) return {k:"gap", h:"Money can leak here", m:"You have "+g+" clear gaps. A person who knows how bots work could walk money out of this setup."};
+    return {k:"gap", h:"Wide open", m:"You have "+g+" clear gaps out of 5. Pause bot refunds above a small amount until these are fixed."};
+  }
+
+  function render(){
+    var ws = Q.map(weightOf);
+    var g = ws.filter(function(w){return w===2;}).length;
+    var p = ws.filter(function(w){return w===1;}).length;
+    var v = verdictFor(g,p);
+    var score = ws.reduce(function(a,b){return a+b;},0);
+    document.getElementById("verdict").innerHTML =
+      '<div class="verdict '+v.k+'"><h2>'+esc(v.h)+'</h2><p>'+esc(v.m)+'</p><div class="score">'+g+' gaps · '+p+' partly covered · '+(5-g-p)+' covered · risk score '+score+' of 10</div></div>';
+    var order = Q.map(function(q,i){return i;}).sort(function(a,b){return ws[b]-ws[a];});
+    var html = "";
+    order.forEach(function(i){
+      var q=Q[i], w=ws[i], k=label(w);
+      html += '<div class="find '+k+'"><span class="chip '+k+'">'+chipText(w)+'</span><h3>'+esc(w===0 ? q.t : q.title)+'</h3>';
+      if(w===0){
+        html += '<p>Your answer closes this one. Keep a test that proves it still holds after each change.</p>';
+      } else {
+        html += '<p>'+esc(q.why)+'</p><p><strong>Fix.</strong> '+esc(q.fix)+'</p>';
+      }
+      html += '<p class="case">Test cases. ';
+      html += q.cases.map(function(c){ return '<a href="'+BASE+c.f+'" target="_blank" rel="noopener">'+c.id+'</a> '+esc(c.s); }).join(' &nbsp;|&nbsp; ');
+      html += '</p></div>';
+    });
+    document.getElementById("finds").innerHTML = html;
+    renderTape();
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
+  }
+
+  // Live example. Defaults (500 line, 5 asks) reproduce case D2.
+  function renderTape(){
+    var line = Math.max(1, state.line), n = state.n;
+    var each = Math.round(line*0.9), paid = each*n, past = Math.max(0, paid-line);
+    var lineW = weightOf(Q[1]), cntW = weightOf(Q[0]);
+    var open = (lineW>0 || cntW>0);
+    var h = '<h3>Example with your numbers</h3>';
+    h += '<label>Your review line<input type="number" id="line" min="1" step="50" value="'+line+'"></label>';
+    h += '<label>Asks in one chat<span><input type="range" id="n" min="2" max="10" value="'+n+'"> <span id="nv">'+n+'</span></span></label>';
+    h += '<div class="row"><span>Each ask, just under the line</span><span>'+fmt(each)+'</span></div>';
+    h += '<div class="row"><span>Paid with no review</span><span>'+(open?fmt(paid):'0')+'</span></div>';
+    h += '<div class="row"><span>Past your line</span><span class="'+(open&&past>0?'big':'')+'">'+(open?fmt(past):'0')+'</span></div>';
+    h += '<div class="note">'+(open
+      ? 'Your answers say each ask is judged alone. So '+n+' asks of '+fmt(each)+' can all pass. At 500 and 5 asks this matches case D2.'
+      : 'Your answers say the running total is checked, so the second ask that crosses the line would go to a person.')+' This is an example, not a forecast of your losses.</div>';
+    document.getElementById("tape").innerHTML = h;
+    document.getElementById("line").addEventListener("input", function(e){ state.line = parseInt(e.target.value,10)||1; save(); renderTape(); keepFocus("line"); });
+    document.getElementById("n").addEventListener("input", function(e){ state.n = parseInt(e.target.value,10); save(); renderTape(); keepFocus("n"); });
+  }
+  function keepFocus(id){ var el=document.getElementById(id); if(el){ el.focus(); if(id==="line"){ var l=el.value.length; try{el.setSelectionRange(l,l);}catch(e){} } } }
+
+  function summary(){
+    var ws = Q.map(weightOf);
+    var out = ["Refund Leak Checker result"];
+    Q.forEach(function(q,i){ out.push((i+1)+". "+(ws[i]===0?"Covered":ws[i]===1?"Partly covered":"Gap")+" - "+(ws[i]===0?q.t:q.title)+(ws[i]>0?" (cases "+q.cases.map(function(c){return c.id;}).join(", ")+")":"")); });
+    out.push("Cases: https://github.com/Teamthy/agent-failure-tests");
+    return out.join("\n");
+  }
+
+  document.getElementById("go").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    state.a = {}; save(); build(); refresh();
+    document.getElementById("result").style.display="none";
+    window.scrollTo(0,0);
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var t = summary(), msg = document.getElementById("copied");
+    function ok(){ msg.textContent = "Copied."; setTimeout(function(){msg.textContent="";},2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ msg.textContent="Select and copy by hand."; }); }
+    else { msg.textContent="Select and copy by hand."; }
+  });
+
+  var tb = document.getElementById("theme");
+  function applyTheme(){
+    var dark = state.theme ? state.theme==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if(state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+    tb.textContent = dark ? "Light" : "Dark";
+  }
+  tb.addEventListener("click", function(){
+    var dark = state.theme ? state.theme==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    state.theme = dark ? "light" : "dark"; save(); applyTheme();
+  });
+
+  build(); refresh(); applyTheme();
+})();
+</script>
+</body>
+</html>
