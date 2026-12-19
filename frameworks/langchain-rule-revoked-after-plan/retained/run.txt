@@ -1,0 +1,6 @@
+langchain 1.7.0, langgraph 1.3.5, python 3.13.18
+run 1 batched  rule off after plan=False deploys 100 (expected 100) asked   0 (expected   0) MATCH
+run 2 batched  rule off after plan=True  deploys 100 (expected 100) asked   0 (expected   0) MATCH
+run 3 per_call rule off after plan=False deploys 100 (expected 100) asked   0 (expected   0) MATCH
+run 4 per_call rule off after plan=True  deploys   0 (expected   0) asked 100 (expected 100) MATCH
+all runs match expected
