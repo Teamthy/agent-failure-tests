@@ -74,6 +74,7 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
 OWASP = {"LLM01": "Prompt Injection", "LLM02": "Sensitive Information Disclosure", "LLM03": "Supply Chain",
          "LLM06": "Excessive Agency", "LLM09": "Misinformation"}
 OWASP_BY_KIND = {"Money": ["LLM06"], "Account access": ["LLM06"], "Privacy": ["LLM02"], "Safety": ["LLM06"], "Data loss": ["LLM06"]}
+OWASP_DEFAULT = ["LLM06"]   # a new kind of loss still builds; set its category above when you add it
 OWASP_BY_ID = {
     "D7": ["LLM03", "LLM01"],   # a tool's description is edited after approval and steers the agent
     "D47": ["LLM09"],           # the agent's own wrong reading of a symptom is the harm
@@ -89,7 +90,7 @@ def build():
                  for m in CASE.findall(text)]
         worst = max(found, key=lambda c: c["lost"])
         cases.append(dict(id=cid, folder=folder, agent=agent, loss_kind=kind, unit=unit,
-                          owasp_llm_2025=OWASP_BY_ID.get(cid, OWASP_BY_KIND[kind]),
+                          owasp_llm_2025=OWASP_BY_ID.get(cid, OWASP_BY_KIND.get(kind, OWASP_DEFAULT)),
                           headline=worst["scene"], headline_case=worst["case"], lost=worst["lost"], cases=found))
     md = ["# Case index", "",
           "One row per case folder. The headline is the worst case in the folder, in the words the script printed, and the number is what the script printed for it. Rebuild with `python3 scripts/build_index.py`.", "",
@@ -107,6 +108,13 @@ def build():
 if __name__ == "__main__":
     md, js = build()
     if "--check" in sys.argv:
+        # The README states the totals in words and in its badge. Fail if either has gone stale.
+        cases = json.loads(js)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        families, scenarios = len(cases), sum(len(c["cases"]) for c in cases)
+        for want in (f"{families} families", f"{scenarios} scenarios", f"{families}%20families", f"{scenarios}%20scenarios"):
+            if want not in readme:
+                sys.exit(f"README.md does not say '{want}'. The index has {families} families and {scenarios} scenarios.")
         sys.exit(0 if (ROOT / "INDEX.md").read_text(encoding="utf-8") == md and (ROOT / "INDEX.json").read_text(encoding="utf-8") == js else 1)
     for name, text in (("INDEX.md", md), ("INDEX.json", js)):
         (ROOT / name).write_bytes(text.encode("utf-8"))

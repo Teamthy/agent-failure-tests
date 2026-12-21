@@ -1,6 +1,6 @@
 # Coverage grid
 
-What the cases cover, by kind of agent and kind of loss. All 55 case families (D1 to D55) are built, with 336 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
+What the cases cover, by kind of agent and kind of loss. All 56 case families (D1 to D56) are built, with 342 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
 
 Marks: a case id means the folder exists and has a run record. Words in brackets are planned and not built. An empty cell has nothing planned yet.
 
@@ -22,6 +22,8 @@ Marks: a case id means the folder exists and has a run record. Words in brackets
 | Insurance claims | D12 (limit reset by wording) | (adjuster notes quoted to the claimant) | (policy holder changed) | |
 | HR, recruiting, payroll | D17, D53 | D54 (another candidate's score shown) | (interview slot hijacked) | |
 | Any agent that uses tools or approvals | D4 | D7, D18 | (a tool's scope widened after approval) | |
+
+D56, a delete that reaches past what the customer asked for, is a sixth kind of loss (data loss) and applies to any support or data agent. It has no column in the grid yet.
 
 Safety is a fifth kind of loss, used where the harm is a wrong clinical or physical outcome rather than money or data.
 

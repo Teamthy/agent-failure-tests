@@ -12,7 +12,7 @@ A folder passes when:
   2. its script exits 0, and
   3. the script's output equals the saved run_output.txt (line endings aside).
 
-Three folders are checked differently, and the lists below say why.
+A few folders are checked differently, and the lists below say why.
 """
 import hashlib, os, subprocess, sys
 from pathlib import Path
@@ -29,8 +29,13 @@ EXTRA = [
 STABLE_LINES = {"confirm-binding-cases/b6-concurrent-limit": ("Path", "approved:", "VERDICT:")}
 # B1 to B5 have no saved output. The script exits 1 if a verdict differs, so only the exit code is checked.
 EXIT_CODE_ONLY = [("confirm-binding-cases", "cb_cases.py")]
-# 300 timed trials against a SQLite file. Only the hashes of the retained record are checked here.
-HASHES_ONLY = ["approvals/withdrawn-between-check-and-send"]
+# Timed trials against a SQLite file, or folders that need outside packages (frameworks/).
+# Only the hashes of the retained record are checked here. Each folder's README says how to rerun it.
+HASHES_ONLY = [
+    "approvals/withdrawn-between-check-and-send",
+    "frameworks/langchain-rule-revoked-after-plan",
+    "frameworks/langchain-rule-flips-while-waiting",
+]
 
 
 def folders():

@@ -20,7 +20,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 
 | Part | What runs | What it shows |
 | --- | --- | --- |
-| **Case catalog**, 55 families and 336 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
+| **Case catalog**, 56 families and 342 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
@@ -47,7 +47,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 
 ## The 56 families at a glance
 
-Each family is one folder with five to thirteen scenarios, 336 in total.
+Each family is one folder with five to thirteen scenarios, 342 in total.
 
 - [INDEX.md](INDEX.md) lists every family with its worst case, the number its script prints, and the closest OWASP category.
 - [INDEX.json](INDEX.json) has the same data for tools, with every scenario.
@@ -59,6 +59,7 @@ Each family is one folder with five to thirteen scenarios, 336 in total.
 | Privacy | 14 | Records, quotes or details handed to the wrong person |
 | Account access | 5 | An account, number or card taken over through a chat |
 | Safety | 2 | A medication or triage mistake that could hurt a patient |
+| Data loss | 1 | Records deleted beyond what the customer asked for |
 
 | Industry | Folders |
 | --- | --- |
@@ -95,6 +96,7 @@ The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13
 | B7: two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
 | Rule-version cases: leads contacted after a criteria change | `rule-version-cases/` | run output in the folder |
 | Approval withdrawn between the sender's check and the send | `approvals/withdrawn-between-check-and-send/` | 300 retained trials, expected results committed first |
+| LangChain approval step: the auto-approve rule switched off after the plan, and switched on while a rejection waits | `frameworks/langchain-rule-revoked-after-plan/` `frameworks/langchain-rule-flips-while-waiting/` | 800 retained trials on a real framework, expected results committed first |
 | Drift check for pilot criteria | `drift-check/` | demo in the folder |
 | Independent run of another team's test guide | `independent-runs/2026-11-28_commit-gate-core/` | receipt and logs in the folder |
 | Refund leak checker, five questions for a support bot team | [open the page](https://teamthy.github.io/agent-failure-tests/tools/refund-leak-checker/) | `tools/refund-leak-checker/index.html` |
