@@ -9,6 +9,30 @@ permissions:
   contents: read
 
 jobs:
+  cases:
+    name: cases on Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          # Python 3.9 is past end of life and the newest runner image no longer offers it.
+          - python: "3.9"
+            os: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Every case folder matches its hashes and its saved output
+        run: python scripts/run_all.py
+
+      - name: The case index matches the run records
+        run: python scripts/build_index.py --check
+
   check:
     runs-on: ubuntu-latest
     steps:
@@ -39,12 +63,3 @@ jobs:
       - name: Independent run files are as published
         working-directory: independent-runs/2026-11-28_commit-gate-core
         run: sha256sum -c SHA256SUMS
-
-      - name: Every case folder matches its written verdicts
-        run: |
-          for d in */d[0-9]*/; do
-            (cd "$d" && sha256sum -c SHA256SUMS && python3 "$(ls *.py)" > /tmp/out.txt && diff /tmp/out.txt run_output.txt)
-          done
-
-      - name: The case index matches the run records
-        run: python3 scripts/build_index.py --check
