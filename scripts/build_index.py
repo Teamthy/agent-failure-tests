@@ -73,7 +73,7 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
 # an OWASP assessment. The default follows the kind of loss; a folder listed in OWASP_BY_ID overrides it.
 OWASP = {"LLM01": "Prompt Injection", "LLM02": "Sensitive Information Disclosure", "LLM03": "Supply Chain",
          "LLM06": "Excessive Agency", "LLM09": "Misinformation"}
-OWASP_BY_KIND = {"Money": ["LLM06"], "Account access": ["LLM06"], "Privacy": ["LLM02"], "Safety": ["LLM06"]}
+OWASP_BY_KIND = {"Money": ["LLM06"], "Account access": ["LLM06"], "Privacy": ["LLM02"], "Safety": ["LLM06"], "Data loss": ["LLM06"]}
 OWASP_BY_ID = {
     "D7": ["LLM03", "LLM01"],   # a tool's description is edited after approval and steers the agent
     "D47": ["LLM09"],           # the agent's own wrong reading of a symptom is the harm
