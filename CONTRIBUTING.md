@@ -14,23 +14,26 @@ Open an issue with the folder, the case id (for example `D1 C4`), what the scrip
 
 A new case family goes in `<category>/<dN-short-name>/` and needs all of these:
 
-1. The expected verdict and the expected loss for each scenario, written **before** the code that produces them.
-2. One Python script that uses only the standard library, needs no network and no API key, and runs on Python 3.9 or newer. Test it on 3.11 as well.
+1. `EXPECTED.md` with the expected verdict and the expected loss for each scenario. Commit it **before** the script, in its own commit, so git history shows the order. Name that commit in the folder's README.
+2. One Python script that uses only the standard library, needs no network and no API key, and runs on Python 3.9 to 3.13. It prints the same output on every run. If it uses threads or a clock, print only the lines that do not change.
 3. A scene line for each scenario that opens on the loss and has no dates or times.
 4. Two deliberately weak checkers that must fail the cases they cannot see, so the real checker is shown to be doing the work.
 5. `run_output.txt` (the script's output) and `SHA256SUMS` (`sha256sum` of the script and its output).
 6. A `README.md` in plain language.
-7. A row in `scripts/build_index.py`. Then run `python3 scripts/build_index.py` to rebuild `INDEX.md` and `INDEX.json`.
+7. A row in `scripts/build_index.py`, with the closest OWASP category if the default for its kind of loss is wrong. Then run `python3 scripts/build_index.py` to rebuild `INDEX.md` and `INDEX.json`.
 
 Before you open a pull request:
 
 ```bash
-for d in */d[0-9]*/; do ( cd "$d" && sha256sum -c SHA256SUMS && python3 "$(ls *.py)" | diff - run_output.txt ); done
+python3 scripts/run_all.py
 python3 scripts/build_index.py --check
 ```
+
+CI runs the same two commands on Python 3.9, 3.10, 3.11, 3.12 and 3.13.
 
 ## Rules for the repo
 
 - Report real results only. Never edit a number to make it look better.
 - Never put real customer data, real keys or real company names in a case.
 - One case on a small made-up model is a sample. Say so, and do not claim more.
+- Be kind and specific. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

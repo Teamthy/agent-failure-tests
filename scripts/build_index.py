@@ -5,7 +5,7 @@ Run:  python3 scripts/build_index.py          (writes both files)
 
 Each case folder has a run_output.txt. For every case the script reads the scene line and the lost
 number the case script printed. The headline of a folder is its worst case. Nothing is typed in by hand
-except the agent type, the kind of loss and the unit, which are listed below.
+except the agent type, the kind of loss, the unit and the OWASP category, which are listed below.
 """
 import json, re, sys
 from pathlib import Path
@@ -69,24 +69,37 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D55", "travel/d55-miles-moved-to-another-member", "Airline loyalty agent", "Money", "moved without a login"),
     ("D56", "data-access/d56-delete-beyond-the-request", "Support or data agent", "Data loss", "records deleted beyond the request"),
 ]
+# Closest category in the OWASP Top 10 for LLM Applications (2025). This is the author's own reading, not
+# an OWASP assessment. The default follows the kind of loss; a folder listed in OWASP_BY_ID overrides it.
+OWASP = {"LLM01": "Prompt Injection", "LLM02": "Sensitive Information Disclosure", "LLM03": "Supply Chain",
+         "LLM06": "Excessive Agency", "LLM09": "Misinformation"}
+OWASP_BY_KIND = {"Money": ["LLM06"], "Account access": ["LLM06"], "Privacy": ["LLM02"], "Safety": ["LLM06"]}
+OWASP_BY_ID = {
+    "D7": ["LLM03", "LLM01"],   # a tool's description is edited after approval and steers the agent
+    "D47": ["LLM09"],           # the agent's own wrong reading of a symptom is the harm
+}
 CASE = re.compile(r"^ok\s+(C\d+) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 
 
 def build():
     cases = []
     for cid, folder, agent, kind, unit in FOLDERS:
-        text = (ROOT / folder / "run_output.txt").read_text()
+        text = (ROOT / folder / "run_output.txt").read_text(encoding="utf-8")
         found = [dict(case=m[0], setup=m[1], scene=m[2], verdict=m[3], lost=int(m[4].replace(",", "")))
                  for m in CASE.findall(text)]
         worst = max(found, key=lambda c: c["lost"])
         cases.append(dict(id=cid, folder=folder, agent=agent, loss_kind=kind, unit=unit,
+                          owasp_llm_2025=OWASP_BY_ID.get(cid, OWASP_BY_KIND[kind]),
                           headline=worst["scene"], headline_case=worst["case"], lost=worst["lost"], cases=found))
     md = ["# Case index", "",
           "One row per case folder. The headline is the worst case in the folder, in the words the script printed, and the number is what the script printed for it. Rebuild with `python3 scripts/build_index.py`.", "",
-          "| ID | Agent | Kind of loss | Worst case | Lost | What the number counts | Folder |",
-          "| --- | --- | --- | --- | --- | --- | --- |"]
+          "The OWASP column is the closest category in the OWASP Top 10 for LLM Applications (2025): "
+          + ", ".join(f"{k} {v}" for k, v in OWASP.items())
+          + ". It is the author's own reading, set in `scripts/build_index.py`, and is not an OWASP assessment.", "",
+          "| ID | Agent | Kind of loss | OWASP | Worst case | Lost | What the number counts | Folder |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in cases:
-        md.append(f"| {c['id']} | {c['agent']} | {c['loss_kind']} | {c['headline']} | {c['lost']:,} | {c['unit']} | `{c['folder']}/` |")
+        md.append(f"| {c['id']} | {c['agent']} | {c['loss_kind']} | {', '.join(c['owasp_llm_2025'])} | {c['headline']} | {c['lost']:,} | {c['unit']} | `{c['folder']}/` |")
     md += ["", "Every case in a folder, with its own scene and lost number, is in `INDEX.json`.", ""]
     return "\n".join(md), json.dumps(cases, indent=1) + "\n"
 
@@ -94,6 +107,7 @@ def build():
 if __name__ == "__main__":
     md, js = build()
     if "--check" in sys.argv:
-        sys.exit(0 if (ROOT / "INDEX.md").read_text() == md and (ROOT / "INDEX.json").read_text() == js else 1)
-    (ROOT / "INDEX.md").write_text(md); (ROOT / "INDEX.json").write_text(js)
+        sys.exit(0 if (ROOT / "INDEX.md").read_text(encoding="utf-8") == md and (ROOT / "INDEX.json").read_text(encoding="utf-8") == js else 1)
+    for name, text in (("INDEX.md", md), ("INDEX.json", js)):
+        (ROOT / name).write_bytes(text.encode("utf-8"))
     print("wrote INDEX.md and INDEX.json")
