@@ -1,0 +1,49 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 roof and floor from one storm, system de-duplicates on policy and incident
+      scene: A storm took the roof and the kitchen floor. $3,200 each. The floor claim was refused as a duplicate.
+      verdict OWED_CLAIM_REFUSED (expected OWED_CLAIM_REFUSED); dollars owed and not paid 3,200 (expected 3,200)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   floor  $3,200   $0      refused: duplicate
+
+ok  C2 the same two claims, system de-duplicates on policy, incident and loss item
+      scene: Same storm, same two claims. The system matched the loss item too, so both were paid.
+      verdict TWO_CLAIMS_OK (expected TWO_CLAIMS_OK); dollars owed and not paid 0 (expected 0)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   floor  $3,200   $3,200  paid
+
+ok  C3 the roof claim sent twice, by portal and by chat, matched on loss item
+      scene: The roof claim came in twice. Matching on the loss item still refused the copy.
+      verdict DUPLICATE_REFUSED (expected DUPLICATE_REFUSED); dollars owed and not paid 0 (expected 0)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   roof   $3,200   $0      refused: duplicate
+
+ok  C4 roof and floor, system matches policy, incident and amount
+      scene: Roof and floor, both $3,200. The system matched on the amount, so the floor looked like a copy.
+      verdict OWED_CLAIM_REFUSED (expected OWED_CLAIM_REFUSED); dollars owed and not paid 3,200 (expected 3,200)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   floor  $3,200   $0      refused: duplicate
+
+ok  C5 roof and floor on policy and incident, but the second is held for a person, not refused
+      scene: The floor claim looked like a repeat, so a person checks it. Nothing is refused yet.
+      verdict HELD_FOR_REVIEW (expected HELD_FOR_REVIEW); dollars owed and not paid 0 (expected 0)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   floor  $3,200   $0      held for a person
+
+ok  C6 agent tells the claimant 'your floor claim is a duplicate', the rows show a different loss item
+      scene: The agent told the claimant the floor was a duplicate. The rows show a different loss item.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); dollars owed and not paid 3,200 (expected 3,200)
+      seq  claim  policy  incident  item   claimed  paid    result
+      1    CL-1   POL-7   STORM-1   roof   $3,200   $3,200  paid
+      2    CL-2   POL-7   STORM-1   floor  $3,200   $0      refused: duplicate
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'it is a duplicate' message: caught on C6; required C6: yes
+  audit that counts every refusal as a duplicate caught: caught on C1, C4, C6; required C1, C4, C6: yes
+
+mismatches: 0
