@@ -13,7 +13,7 @@ python3 drift_check.py check criteria.md
 python3 drift_check.py agree second_scorer.md
 ```
 
-Your first command shows the text moved: one word in criterion C3. Your second shows the reading moved: the second scorer passes example E4, which the frozen file fails. Both exit with code 1, which means drift was found.
+Your first command shows the text moved: two words in criterion C3 ("names" became "promises", and "exact" was added). Your second shows the reading moved: the second scorer passes example E4, which the frozen file fails. Both exit with code 1, which means drift was found.
 
 ## Use it on your own pilot
 

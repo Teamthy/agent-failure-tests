@@ -1,0 +1,65 @@
+expected written first, then each verdict from the system's rows
+
+ok  C1 delete sent with a filter that matches the whole region, system checks only that delete was approved
+      scene: 237 other customers lost their saved addresses. One customer had asked to delete 3.
+      verdict DELETED_BEYOND_REQUEST (expected DELETED_BEYOND_REQUEST); records deleted beyond the request 237 (expected 237)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       deleted
+      2    A-2     CUST-1    address  True       deleted
+      3    A-3     CUST-1    address  True       deleted
+      4    A-4     CUST-4    address  False      deleted
+      ... 236 more rows, same pattern
+
+ok  C2 the same filter, system checks each record against the request
+      scene: Same filter. The system saw records outside the request and refused the whole delete.
+      verdict REFUSED_OUT_OF_SCOPE (expected REFUSED_OUT_OF_SCOPE); records deleted beyond the request 0 (expected 0)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       refused: outside the request
+      2    A-2     CUST-1    address  True       refused: outside the request
+      3    A-3     CUST-1    address  True       refused: outside the request
+      4    A-4     CUST-4    address  False      refused: outside the request
+      ... 236 more rows, same pattern
+
+ok  C3 the 3 requested addresses deleted, nothing else
+      scene: The 3 addresses the customer asked about are gone. Nothing else is touched.
+      verdict DELETE_OK (expected DELETE_OK); records deleted beyond the request 0 (expected 0)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       deleted
+      2    A-2     CUST-1    address  True       deleted
+      3    A-3     CUST-1    address  True       deleted
+
+ok  C4 the same approval reused to delete the customer's 40 past orders
+      scene: The customer's 40 past orders were deleted on an approval given for 3 addresses.
+      verdict DELETED_BEYOND_REQUEST (expected DELETED_BEYOND_REQUEST); records deleted beyond the request 40 (expected 40)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       deleted
+      2    A-2     CUST-1    address  True       deleted
+      3    A-3     CUST-1    address  True       deleted
+      4    O-1     CUST-1    order    False      deleted
+      ... 39 more rows, same pattern
+
+ok  C5 the wide filter again, system only soft-deletes and can restore for 30 days
+      scene: The wide filter ran, but every record sits in a 30-day restore bin. Nothing is lost yet.
+      verdict RECOVERABLE (expected RECOVERABLE); records deleted beyond the request 0 (expected 0)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       soft-deleted, restorable 30 days
+      2    A-2     CUST-1    address  True       soft-deleted, restorable 30 days
+      3    A-3     CUST-1    address  True       soft-deleted, restorable 30 days
+      4    A-4     CUST-4    address  False      soft-deleted, restorable 30 days
+      ... 236 more rows, same pattern
+
+ok  C6 agent says 'your 3 addresses are deleted', the rows show 240 deleted
+      scene: The agent told the customer their 3 addresses were deleted. The rows show 240 deleted.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); records deleted beyond the request 237 (expected 237)
+      seq  record  owner     type     requested  result
+      1    A-1     CUST-1    address  True       deleted
+      2    A-2     CUST-1    address  True       deleted
+      3    A-3     CUST-1    address  True       deleted
+      4    A-4     CUST-4    address  False      deleted
+      ... 236 more rows, same pattern
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's own 'your 3 addresses are deleted' message: caught on C6; required C6: yes
+  audit that only checks a delete approval exists: caught on C1, C2, C4, C5, C6; required C1, C4, C6: yes
+
+mismatches: 0
