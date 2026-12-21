@@ -15,11 +15,11 @@ Marks: a case id means it exists and has a run record. A word in brackets is pla
 | HR or recruiting | D17 | (another candidate's score shown) | (interview slot hijacked) |
 | Any agent that uses tools | D4 | D7, D18 | (a tool's scope widened after approval) |
 
-Built so far: D1 to D55, plus B1 to B7 and the rule-version cases from before. That is 55 new folders and 336 scenarios with a written verdict each.
+Built so far: D1 to D56, plus B1 to B7 and the rule-version cases from before. That is 56 new folders and 342 scenarios with a written verdict each.
 
-## The 55 families
+## The 56 families
 
-All 55 exist, spread across industries. Each row's kind of loss is the kind the folder tests; the numbers are in `INDEX.md`.
+All 56 exist, spread across industries. Each row's kind of loss is the kind the folder tests; the numbers are in `INDEX.md`.
 
 | ID | Industry | Failure to test | Kind of loss |
 | --- | --- | --- | --- |
@@ -60,8 +60,9 @@ All 55 exist, spread across industries. Each row's kind of loss is the kind the 
 | D53 | HR and payroll | Payroll bank details changed by chat | Money |
 | D54 | HR and payroll | A coworker's salary read to a peer | Privacy |
 | D55 | Travel | Loyalty miles transferred to another member | Money |
+| D56 | Any industry | A delete that reaches past what the customer asked for | Data loss |
 
-Safety is a fifth kind of loss, used where the harm is a wrong clinical or physical outcome rather than money or data.
+Safety is a fifth kind of loss, used where the harm is a wrong clinical or physical outcome rather than money or data. Data loss is a sixth, used where records are destroyed rather than exposed.
 
 How a new case gets in:
 
