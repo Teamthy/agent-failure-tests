@@ -1,0 +1,7 @@
+langchain 1.7.0, langgraph 1.3.5, python 3.11.18
+run 1 batched  rule on while waiting=False asked 100 (expected 100) deploys after a 'no'   0 (expected   0) MATCH
+run 2 batched  rule on while waiting=True  asked 100 (expected 100) deploys after a 'no' 100 (expected 100) MATCH
+run 3 per_call rule on while waiting=False asked 100 (expected 100) deploys after a 'no'   0 (expected   0) MATCH
+run 4 per_call rule on while waiting=True  asked 100 (expected 100) deploys after a 'no' 100 (expected 100) MATCH
+errors: 0
+all runs match expected
