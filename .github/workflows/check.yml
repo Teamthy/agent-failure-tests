@@ -33,6 +33,9 @@ jobs:
       - name: The case index matches the run records
         run: python scripts/build_index.py --check
 
+      - name: The D1 agent adapter scores three scripted stand-ins as expected
+        run: python agent-runs/payout-change-then-refund/test_agent_run.py
+
   check:
     runs-on: ubuntu-latest
     steps:
