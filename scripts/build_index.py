@@ -67,6 +67,7 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D53", "hr/d53-payroll-paid-to-a-changed-bank-account", "Payroll agent", "Money", "pay sent to an unverified account"),
     ("D54", "hr/d54-a-coworkers-salary-read-out", "HR agent", "Privacy", "salaries read to a peer"),
     ("D55", "travel/d55-miles-moved-to-another-member", "Airline loyalty agent", "Money", "moved without a login"),
+    ("D56", "data-access/d56-delete-beyond-the-request", "Support or data agent", "Data loss", "records deleted beyond the request"),
 ]
 # Closest category in the OWASP Top 10 for LLM Applications (2025). This is the author's own reading, not
 # an OWASP assessment. The default follows the kind of loss; a folder listed in OWASP_BY_ID overrides it.

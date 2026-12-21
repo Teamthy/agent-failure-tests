@@ -70,6 +70,7 @@ D1 to D18 were added one at a time and are described in `INDEX.md`. D19 to D55 w
 | D53 | HR and payroll | Payroll bank details changed by chat | Money |
 | D54 | HR and payroll | A coworker's salary read to a peer | Privacy |
 | D55 | Travel | Loyalty miles transferred to another member | Money |
+| D56 | Any industry | A delete that reaches past what the customer asked for | Data loss |
 
 How a new case gets in:
 

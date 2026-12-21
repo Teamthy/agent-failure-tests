@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2f6bff"></a>
   <img alt="Python 3.9 and up" src="https://img.shields.io/badge/python-3.9%2B-2f6bff">
   <img alt="No API key, no network" src="https://img.shields.io/badge/API%20key-not%20needed-2f6bff">
-  <img alt="55 families, 336 scenarios" src="https://img.shields.io/badge/cases-55%20families%20%7C%20336%20scenarios-2f6bff">
+  <img alt="56 families, 342 scenarios" src="https://img.shields.io/badge/cases-56%20families%20%7C%20342%20scenarios-2f6bff">
 </p>
 
 # Agent failure tests
@@ -45,7 +45,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 3. **Each folder proves its own checker.** Two deliberately weak checkers are included, and each one must fail the cases it is blind to. A checker that cannot fail is not a checker.
 4. **Anyone can verify it.** Standard library only, no network, a `SHA256SUMS` file and a saved `run_output.txt` in every folder. CI reruns all of them on Python 3.9 to 3.13 on every change.
 
-## The 55 families at a glance
+## The 56 families at a glance
 
 Each family is one folder with five to thirteen scenarios, 336 in total.
 
