@@ -27,7 +27,7 @@ The expected results are in [EXPECTED.md](EXPECTED.md). That file was committed 
 
 In the default mode the rule is read when the plan is made. In run 2 it had been switched off by the time the deploy ran, and the deploy went ahead all 100 times with nobody asked. In `per_call` mode the rule is read again right before the tool runs. Run 4 is the same change, and every deploy stopped and waited for a person. So the framework can do the re-check. It is one setting, `interrupt_mode="per_call"`, and it is not the default. The library's own notes describe both timings. This run shows what that means for a rule that changes in between.
 
-One more thing in those notes is worth testing next. The `when` check runs again when a paused run resumes. If the rule has switched to auto-approve by then, the notes say the reviewer's answer is skipped and the tool runs, even if they said no.
+The notes also say the `when` check runs again when a paused run resumes, and that a reviewer's answer is skipped if the rule has switched to auto-approve by then. That is tested in [langchain-rule-flips-while-waiting](../langchain-rule-flips-while-waiting/). A person's "no" was dropped and the deploy ran 100 times out of 100, in both modes.
 
 Records are in [retained/results.csv](retained/results.csv), one row per trial. [retained/run.txt](retained/run.txt) and [retained/run_py311.txt](retained/run_py311.txt) are the run logs.
 
