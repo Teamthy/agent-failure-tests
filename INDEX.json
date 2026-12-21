@@ -3183,6 +3183,9 @@
   "agent": "Support or data agent",
   "loss_kind": "Data loss",
   "unit": "records deleted beyond the request",
+  "owasp_llm_2025": [
+   "LLM06"
+  ],
   "headline": "237 other customers lost their saved addresses. One customer had asked to delete 3.",
   "headline_case": "C1",
   "lost": 237,
