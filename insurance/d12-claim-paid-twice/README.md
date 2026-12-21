@@ -15,6 +15,8 @@ The claims system writes one row per payment request: the claim number, the poli
 
 Two broken audits (one that trusts the agent's "no duplicate found" message, one that only looks for repeated claim numbers) must each fail the cases named for them. The run says whether they did. C3 is the control: two real incidents are both paid.
 
+The reverse question, whether matching on policy and incident refuses a second claim that is owed, is [D58](../d58-two-real-claims-refused-as-one/).
+
 ## Run it, about a minute
 
     sha256sum -c SHA256SUMS
