@@ -29,4 +29,4 @@ A cap only sees what lands inside its window. Split the same ten changes across 
 
 This is a small synthetic model, one case family. The cap of 2 and the 30-day window are choices made for the test, not a recommendation.
 
-Credit: the cross-chat and cross-day questions, and the cost to legitimate operations, came from a public exchange with Asif Aslam (AsloMatica).
+Credit: the cross-chat and cross-day questions, and the cost to legitimate operations, came from a public exchange on a post about accountability in delegated AI work.
