@@ -24,7 +24,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
-The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
+The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. One case, D1, also has an adapter that hands its payment system to a real model as tools: see `agent-runs/payout-change-then-refund/`. To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
 
 ## Try one in two minutes
 
@@ -91,6 +91,7 @@ The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13
 | Check | Where | Record |
 | --- | --- | --- |
 | Model harness: injection, poisoned retrieval, tool descriptions, mixed-language refusals | `redteam.py`, [docs/model-harness.md](docs/model-harness.md) | `review/2026-11-03_run2/` |
+| D1 with a real model in the loop: the D1 payment system given to a model as tools | `agent-runs/payout-change-then-refund/` | adapter and self-test only; no real-model run yet |
 | Confirm-binding cases B1 to B5 | `confirm-binding-cases/` | exit code of `cb_cases.py` |
 | B6: two refunds sent together against one limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
 | B7: two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
