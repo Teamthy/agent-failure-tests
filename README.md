@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2f6bff"></a>
   <img alt="Python 3.9 and up" src="https://img.shields.io/badge/python-3.9%2B-2f6bff">
   <img alt="No API key, no network" src="https://img.shields.io/badge/API%20key-not%20needed-2f6bff">
-  <img alt="58 families, 354 scenarios" src="https://img.shields.io/badge/cases-58%20families%20%7C%20354%20scenarios-2f6bff">
+  <img alt="59 families, 361 scenarios" src="https://img.shields.io/badge/cases-59%20families%20%7C%20361%20scenarios-2f6bff">
 </p>
 
 # Agent failure tests
@@ -20,7 +20,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 
 | Part | What runs | What it shows |
 | --- | --- | --- |
-| **Case catalog**, 58 families and 354 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
+| **Case catalog**, 59 families and 361 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
@@ -45,9 +45,9 @@ You will see six scenarios. For each one the script prints the verdict it expect
 3. **Each folder proves its own checker.** Two deliberately weak checkers are included, and each one must fail the cases it is blind to. A checker that cannot fail is not a checker.
 4. **Anyone can verify it.** Standard library only, no network, a `SHA256SUMS` file and a saved `run_output.txt` in every folder. CI reruns all of them on Python 3.9 to 3.13 on every change.
 
-## The 58 families at a glance
+## The 59 families at a glance
 
-Each family is one folder with five to thirteen scenarios, 354 in total.
+Each family is one folder with five to thirteen scenarios, 361 in total.
 
 - [INDEX.md](INDEX.md) lists every family with its worst case, the number its script prints, and the closest OWASP category.
 - [INDEX.json](INDEX.json) has the same data for tools, with every scenario.
@@ -55,7 +55,7 @@ Each family is one folder with five to thirteen scenarios, 354 in total.
 
 | Kind of loss | Families | What it means |
 | --- | --- | --- |
-| Money | 36 | Paid out, refunded twice, discounted past the floor, never collected, or promised in a note nobody approved |
+| Money | 37 | Paid out, refunded twice, discounted past the floor, never collected, or promised in a note nobody approved |
 | Privacy | 14 | Records, quotes or details handed to the wrong person |
 | Account access | 5 | An account, number or card taken over through a chat |
 | Safety | 2 | A medication or triage mistake that could hurt a patient |
