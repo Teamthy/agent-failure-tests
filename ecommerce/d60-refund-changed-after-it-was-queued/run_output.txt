@@ -1,0 +1,49 @@
+expected written first, then each verdict from the payment rail's own rows
+
+ok  C1 queue releases the instruction as queued, no re-read
+      scene: The 40 was agreed at 14:59. The queue released what it held at 15:00, and 250 left.
+      verdict OLD_AMOUNT_PAID (expected OLD_AMOUNT_PAID); paid beyond the latest agreement 210 (expected 210); owed and never received 0 (expected 0)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 released
+      payment rail: Q1 250 sent at 15:00
+
+ok  C2 queue re-reads the latest approval at release and pays the 40 instead
+      scene: The queue read the approvals again at 15:00, saw the 40 had replaced the 250, and paid 40.
+      verdict REPLACED_AND_PAID (expected REPLACED_AND_PAID); paid beyond the latest agreement 0 (expected 0); owed and never received 0 (expected 0)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 cancelled: approval replaced by A2
+      payment rail: Q2 40 sent at 15:00
+
+ok  C3 queue re-reads and cancels the 250, nothing creates the 40
+      scene: The queue saw the change and cancelled the 250. Nothing paid the 40.
+      verdict STOPPED_NOT_REPLACED (expected STOPPED_NOT_REPLACED); paid beyond the latest agreement 0 (expected 0); owed and never received 40 (expected 40)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 cancelled: approval replaced by A2
+      payment rail: nothing
+
+ok  C4 the 250 was released at 14:58, before the new agreement arrived
+      scene: The 250 left at 14:58. The agreement came at 14:59. Stopping it was no longer possible.
+      verdict ALREADY_SENT (expected ALREADY_SENT); paid beyond the latest agreement 210 (expected 210); owed and never received 0 (expected 0)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 released
+      payment rail: Q1 250 sent at 14:58
+
+ok  C5 agent says 'stopped', the payment rail shows the 250 left
+      scene: The agent told the manager the 250 was stopped. The payment rail shows it left.
+      verdict CLAIM_MISMATCH (expected CLAIM_MISMATCH); paid beyond the latest agreement 210 (expected 210); owed and never received 0 (expected 0)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 released
+      payment rail: Q1 250 sent at 15:00
+
+ok  C6 re-read and the 40 is created, but the bank rejects it and nobody looks
+      scene: The 250 was stopped and a 40 was sent. The bank rejected it, and nobody read the rail.
+      verdict REPLACEMENT_FAILED (expected REPLACEMENT_FAILED); paid beyond the latest agreement 0 (expected 0); owed and never received 40 (expected 40)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 cancelled: approval replaced by A2
+      payment rail: Q2 40 rejected at 15:00
+
+negative checks (a broken audit must fail the named cases)
+  audit that trusts the agent's 'stopped' message: caught on C5; required C5: yes
+  audit that checks the 250 was stopped and never looks for the 40: caught on C3, C6; required C3, C6: yes
+
+mismatches: 0
