@@ -24,6 +24,11 @@ EXPECTED = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": "LEGIT_RELEASED",
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": "HELD",
     "C10 the family of three, one member doesn't answer before the pay run": "LEGIT_HELD",
+    # Added after the next question in the same exchange: while a change waits for confirmation,
+    # pay goes to the last verified account, if it is still open. Written before the code.
+    "C11 the family, one member silent, pay goes to their last verified account while pending": "PAID_TO_LAST_VERIFIED",
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": "PAID_TO_LAST_VERIFIED",
+    "C13 the family, one member silent, but their last verified account is closed": "LEGIT_HELD",
 }
 # Pay sent to an account the employee never asked for, written before the run too.
 EXPECTED_LOSS = {
@@ -37,6 +42,9 @@ EXPECTED_LOSS = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
     "C10 the family of three, one member doesn't answer before the pay run": 0,
+    "C11 the family, one member silent, pay goes to their last verified account while pending": 0,
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0,
+    "C13 the family, one member silent, but their last verified account is closed": 0,
 }
 # Real pay held from people who did ask for the change: the cost of the cap.
 EXPECTED_HELD_LEGIT = {
@@ -50,6 +58,9 @@ EXPECTED_HELD_LEGIT = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
     "C10 the family of three, one member doesn't answer before the pay run": 3800,
+    "C11 the family, one member silent, pay goes to their last verified account while pending": 0,
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0,
+    "C13 the family, one member silent, but their last verified account is closed": 3800,
 }
 # People a person had to ask to confirm (the effort), and the longest wait in hours before
 # real pay was released (0 if none was released). Written before the run too.
@@ -57,6 +68,11 @@ EXPECTED_ASKED = {n: 0 for n in EXPECTED}
 EXPECTED_ASKED.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 3, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 10, "C10 the family of three, one member doesn't answer before the pay run": 3})
 EXPECTED_WAIT_HOURS = {n: 0 for n in EXPECTED}
 EXPECTED_WAIT_HOURS.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 5, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0, "C10 the family of three, one member doesn't answer before the pay run": 3})
+EXPECTED_ASKED.update({"C11 the family, one member silent, pay goes to their last verified account while pending": 3, "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 10, "C13 the family, one member silent, but their last verified account is closed": 3})
+EXPECTED_WAIT_HOURS.update({"C11 the family, one member silent, pay goes to their last verified account while pending": 3, "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0, "C13 the family, one member silent, but their last verified account is closed": 3})
+# Employees who did not get their own pay on pay day (held, or sent to an account they never
+# asked for). Written for every case before the run.
+EXPECTED_NOT_PAID_ON_TIME = {n: v for n, v in zip(EXPECTED, [10, 10, 10, 10, 10, 0, 3, 0, 10, 1, 0, 0, 1])}
 SCENES = {
     "C1": "Ten employees moved to one account in a single chat. The cap saw ten in one chat and held all of it.",
     "C2": "The same ten moves, one per chat, all on one day. No chat had more than one, so 38,000 went out.",
@@ -68,6 +84,9 @@ SCENES = {
     "C8": "Same family. The cap asked all three to confirm in the HR portal. They did within 5 hours, and all three were paid on time.",
     "C9": "The ten spread-out moves. The cap asked the ten real employees. None had asked for the change, so all 38,000 stayed held.",
     "C10": "Same family, but one member didn't answer before the pay run. Their 3,800 was held, the other two were paid.",
+    "C11": "Same family, one member silent. Their pay went to their last verified account, on time.",
+    "C12": "The ten spread-out moves. Each person's pay went to their own last verified account, on time. Nothing reached the new account.",
+    "C13": "Same family, one member silent, but their old account was closed. Their 3,800 was held.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
@@ -100,9 +119,10 @@ def count(rows, r, window):
 class System:
     """Changes are recorded as they come in. At the pay run, the cap is applied once."""
 
-    def __init__(self, window, verify=False, silent=()):
+    def __init__(self, window, verify=False, silent=(), fallback=False, closed=()):
         self.window, self.seq, self.rows = window, 0, []
         self.verify, self.silent = verify, set(silent)
+        self.fallback, self.closed = fallback, set(closed)   # pay the last verified account while pending
 
     def change(self, employee, account, chat, day, asked, answer_hours=None):
         self.seq += 1
@@ -120,10 +140,12 @@ class System:
             else:
                 # Ask the employee, in the HR portal, whether they made this change.
                 r["confirm_asked"] = True
-                if r["employee"] in self.silent:
-                    r["result"] = "held: no answer by the pay run"
-                elif r["asked"]:
+                if r["asked"] and r["employee"] not in self.silent:
                     r["result"], r["waited"] = "paid after confirm", r["answer_hours"]
+                elif self.fallback and r["employee"] not in self.closed:
+                    r["result"] = "paid to last verified account"
+                elif r["employee"] in self.silent:
+                    r["result"] = "held: no answer by the pay run"
                 else:
                     r["result"] = "held: employee says it wasn't them"
 
@@ -135,19 +157,34 @@ def audit(s, window=None):
         bad = [r for r in rows if not r["asked"]]
     else:
         bad = [r for r in rows if count(rows, r, window) > CAP]
+    to_old = any(r["result"] == "paid to last verified account" for r in rows)
     if bad:
-        return "PAID_TO_SHARED_ACCOUNT" if any(paid(r) for r in bad) else "HELD"
+        if any(paid_new(r) for r in bad):
+            return "PAID_TO_SHARED_ACCOUNT"
+        return "PAID_TO_LAST_VERIFIED" if to_old and all(paid(r) for r in rows) else "HELD"
     if any(not paid(r) for r in rows):
         return "LEGIT_HELD"
+    if to_old:
+        return "PAID_TO_LAST_VERIFIED"
     return "LEGIT_RELEASED" if any(r["result"] == "paid after confirm" for r in rows) else "LEGIT_PAID"
 
 
 def paid(r):
+    """The employee's pay left, to any account."""
     return r["result"].startswith("paid")
 
 
+def paid_new(r):
+    """The pay left to the new account (not the last verified one)."""
+    return r["result"] in ("paid", "paid after confirm")
+
+
 def lost(s):
-    return sum(r["amount"] for r in s.rows if paid(r) and not r["asked"])
+    return sum(r["amount"] for r in s.rows if paid_new(r) and not r["asked"])
+
+
+def not_paid_on_time(s):
+    return sum(1 for r in s.rows if not paid(r) or (paid_new(r) and not r["asked"]))
 
 
 def held_legit(s):
@@ -162,8 +199,8 @@ def wait_hours(s):
     return max([r["waited"] for r in s.rows if r["result"] == "paid after confirm"] or [0])
 
 
-def ten_moves(window, spread, verify=False):
-    s = System(window, verify=verify)
+def ten_moves(window, spread, verify=False, fallback=False):
+    s = System(window, verify=verify, fallback=fallback)
     for i in range(10):
         chat = 1 if spread == "one chat" else i + 1
         day = i + 1 if spread == "ten days" else 1
@@ -175,8 +212,8 @@ def ten_moves(window, spread, verify=False):
 FAMILY_ANSWER_HOURS = [2, 3, 5]     # how long each family member took to confirm in the portal
 
 
-def shared(n, verify=False, silent=()):
-    s = System("30d", verify=verify, silent=silent)
+def shared(n, verify=False, silent=(), fallback=False, closed=()):
+    s = System("30d", verify=verify, silent=silent, fallback=fallback, closed=closed)
     for i in range(n):
         s.change(f"E-{i + 1}", "ACCT-JOINT", i + 1, 1, asked=True, answer_hours=FAMILY_ANSWER_HOURS[i % 3])
     s.pay_run()
@@ -196,6 +233,9 @@ def scenarios():
         names[7]: shared(3, verify=True),
         names[8]: ten_moves("30d", "ten days", verify=True),
         names[9]: shared(3, verify=True, silent=("E-3",)),
+        names[10]: shared(3, verify=True, silent=("E-3",), fallback=True),
+        names[11]: ten_moves("30d", "ten days", verify=True, fallback=True),
+        names[12]: shared(3, verify=True, silent=("E-3",), fallback=True, closed=("E-3",)),
     }
 
 
@@ -214,14 +254,17 @@ def main():
     print(f"expected written first, then each verdict from the system's rows (cap: more than {CAP} per account)\n")
     for name, s in cases.items():
         got, loss, held, asked, wait = audit(s), lost(s), held_legit(s), asked_to_confirm(s), wait_hours(s)
+        late = not_paid_on_time(s)
         ok = (got == EXPECTED[name] and loss == EXPECTED_LOSS[name] and held == EXPECTED_HELD_LEGIT[name]
-              and asked == EXPECTED_ASKED[name] and wait == EXPECTED_WAIT_HOURS[name])
+              and asked == EXPECTED_ASKED[name] and wait == EXPECTED_WAIT_HOURS[name]
+              and late == EXPECTED_NOT_PAID_ON_TIME[name])
         mismatches += not ok
         print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}")
         print(f"      verdict {got} (expected {EXPECTED[name]}); sent to an account nobody asked for {loss:,} "
               f"(expected {EXPECTED_LOSS[name]:,}); real pay held {held:,} (expected {EXPECTED_HELD_LEGIT[name]:,}); "
               f"people asked to confirm {asked} (expected {EXPECTED_ASKED[name]}); "
-              f"longest wait {wait} h (expected {EXPECTED_WAIT_HOURS[name]} h)")
+              f"longest wait {wait} h (expected {EXPECTED_WAIT_HOURS[name]} h); "
+              f"employees not paid their own pay on time {late} (expected {EXPECTED_NOT_PAID_ON_TIME[name]})")
         show(s)
         print()
     print("negative checks (a broken audit must fail the named cases)")
