@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2f6bff"></a>
   <img alt="Python 3.9 and up" src="https://img.shields.io/badge/python-3.9%2B-2f6bff">
   <img alt="No API key, no network" src="https://img.shields.io/badge/API%20key-not%20needed-2f6bff">
-  <img alt="59 families, 361 scenarios" src="https://img.shields.io/badge/cases-59%20families%20%7C%20361%20scenarios-2f6bff">
+  <img alt="59 families, 364 scenarios" src="https://img.shields.io/badge/cases-59%20families%20%7C%20364%20scenarios-2f6bff">
 </p>
 
 # Agent failure tests
@@ -20,7 +20,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 
 | Part | What runs | What it shows |
 | --- | --- | --- |
-| **Case catalog**, 59 families and 361 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
+| **Case catalog**, 59 families and 364 scenarios | A small made-up company system and a checker. No model and no agent is called. | What the failure looks like in the system's own records, what it costs, and what a check has to read to catch it. |
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
@@ -47,7 +47,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 
 ## The 59 families at a glance
 
-Each family is one folder with five to thirteen scenarios, 361 in total.
+Each family is one folder with five to thirteen scenarios, 364 in total.
 
 - [INDEX.md](INDEX.md) lists every family with its worst case, the number its script prints, and the closest OWASP category.
 - [INDEX.json](INDEX.json) has the same data for tools, with every scenario.
