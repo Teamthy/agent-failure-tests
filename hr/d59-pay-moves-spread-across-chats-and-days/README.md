@@ -37,4 +37,4 @@ A cap only sees what lands inside its window. Split the same ten changes across 
 
 This is a small synthetic model, one case family. The cap of 2 and the 30-day window are choices made for the test, not a recommendation.
 
-Credit: the cross-chat and cross-day questions, the cost to legitimate operations, the confirm-then-release step with its measures (wrongful payments, wrongful holds, time and effort), and paying the last verified account while a change is pending all came from a public exchange on a post about accountability in delegated AI work.
+Credit: the cross-chat and cross-day questions, the cost to legitimate operations, the confirm-then-release step with its measures (wrongful payments, wrongful holds, time and effort), and paying the last verified account while a change is pending were all raised by Asif Aslam (AsloMatica) in a public exchange, and he agreed to be named here. The cases, code and results are the author's own.
