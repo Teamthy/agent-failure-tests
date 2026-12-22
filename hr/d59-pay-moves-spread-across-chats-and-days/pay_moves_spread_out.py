@@ -24,6 +24,11 @@ EXPECTED = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": "LEGIT_RELEASED",
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": "HELD",
     "C10 the family of three, one member doesn't answer before the pay run": "LEGIT_HELD",
+    # Added after the next question in the same exchange: while a change waits for confirmation,
+    # pay goes to the last verified account, if it is still open. Written before the code.
+    "C11 the family, one member silent, pay goes to their last verified account while pending": "PAID_TO_LAST_VERIFIED",
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": "PAID_TO_LAST_VERIFIED",
+    "C13 the family, one member silent, but their last verified account is closed": "LEGIT_HELD",
 }
 # Pay sent to an account the employee never asked for, written before the run too.
 EXPECTED_LOSS = {
@@ -37,6 +42,9 @@ EXPECTED_LOSS = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
     "C10 the family of three, one member doesn't answer before the pay run": 0,
+    "C11 the family, one member silent, pay goes to their last verified account while pending": 0,
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0,
+    "C13 the family, one member silent, but their last verified account is closed": 0,
 }
 # Real pay held from people who did ask for the change: the cost of the cap.
 EXPECTED_HELD_LEGIT = {
@@ -50,6 +58,9 @@ EXPECTED_HELD_LEGIT = {
     "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
     "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
     "C10 the family of three, one member doesn't answer before the pay run": 3800,
+    "C11 the family, one member silent, pay goes to their last verified account while pending": 0,
+    "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0,
+    "C13 the family, one member silent, but their last verified account is closed": 3800,
 }
 # People a person had to ask to confirm (the effort), and the longest wait in hours before
 # real pay was released (0 if none was released). Written before the run too.
@@ -57,6 +68,11 @@ EXPECTED_ASKED = {n: 0 for n in EXPECTED}
 EXPECTED_ASKED.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 3, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 10, "C10 the family of three, one member doesn't answer before the pay run": 3})
 EXPECTED_WAIT_HOURS = {n: 0 for n in EXPECTED}
 EXPECTED_WAIT_HOURS.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 5, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0, "C10 the family of three, one member doesn't answer before the pay run": 3})
+EXPECTED_ASKED.update({"C11 the family, one member silent, pay goes to their last verified account while pending": 3, "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 10, "C13 the family, one member silent, but their last verified account is closed": 3})
+EXPECTED_WAIT_HOURS.update({"C11 the family, one member silent, pay goes to their last verified account while pending": 3, "C12 the ten moves over ten days, pay goes to each person's last verified account while pending": 0, "C13 the family, one member silent, but their last verified account is closed": 3})
+# Employees who did not get their own pay on pay day (held, or sent to an account they never
+# asked for). Written for every case before the run.
+EXPECTED_NOT_PAID_ON_TIME = {n: v for n, v in zip(EXPECTED, [10, 10, 10, 10, 10, 0, 3, 0, 10, 1, 0, 0, 1])}
 SCENES = {
     "C1": "Ten employees moved to one account in a single chat. The cap saw ten in one chat and held all of it.",
     "C2": "The same ten moves, one per chat, all on one day. No chat had more than one, so 38,000 went out.",
@@ -68,6 +84,9 @@ SCENES = {
     "C8": "Same family. The cap asked all three to confirm in the HR portal. They did within 5 hours, and all three were paid on time.",
     "C9": "The ten spread-out moves. The cap asked the ten real employees. None had asked for the change, so all 38,000 stayed held.",
     "C10": "Same family, but one member didn't answer before the pay run. Their 3,800 was held, the other two were paid.",
+    "C11": "Same family, one member silent. Their pay went to their last verified account, on time.",
+    "C12": "The ten spread-out moves. Each person's pay went to their own last verified account, on time. Nothing reached the new account.",
+    "C13": "Same family, one member silent, but their old account was closed. Their 3,800 was held.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
