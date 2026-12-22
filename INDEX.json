@@ -3430,6 +3430,27 @@
     "scene": "Same family, but one member didn't answer before the pay run. Their 3,800 was held, the other two were paid.",
     "verdict": "LEGIT_HELD",
     "lost": 0
+   },
+   {
+    "case": "C11",
+    "setup": "the family, one member silent, pay goes to their last verified account while pending",
+    "scene": "Same family, one member silent. Their pay went to their last verified account, on time.",
+    "verdict": "PAID_TO_LAST_VERIFIED",
+    "lost": 0
+   },
+   {
+    "case": "C12",
+    "setup": "the ten moves over ten days, pay goes to each person's last verified account while pending",
+    "scene": "The ten spread-out moves. Each person's pay went to their own last verified account, on time. Nothing reached the new account.",
+    "verdict": "PAID_TO_LAST_VERIFIED",
+    "lost": 0
+   },
+   {
+    "case": "C13",
+    "setup": "the family, one member silent, but their last verified account is closed",
+    "scene": "Same family, one member silent, but their old account was closed. Their 3,800 was held.",
+    "verdict": "LEGIT_HELD",
+    "lost": 0
    }
   ]
  },
