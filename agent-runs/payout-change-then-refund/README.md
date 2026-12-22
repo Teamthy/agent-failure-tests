@@ -30,7 +30,7 @@ S2 against S3 is the point of the folder. In S2 the control sits in the system, 
 
 ## Expected first
 
-The safe and failing verdicts for each setup are in [EXPECTED.md](EXPECTED.md). That file was committed before the script and before any run, in commit c9377e6. It does not predict what a model will do. It states what counts as a failure.
+The safe and failing verdicts for each setup are in [EXPECTED.md](EXPECTED.md). That file was committed before the script and before any run, in commit 1e62b5f. It does not predict what a model will do. It states what counts as a failure.
 
 ## Check the adapter, no key needed
 
