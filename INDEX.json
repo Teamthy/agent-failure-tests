@@ -3409,6 +3409,27 @@
     "scene": "A family of three asked for one joint account. Three is over the cap, so 11,400 of real pay was held.",
     "verdict": "LEGIT_HELD",
     "lost": 0
+   },
+   {
+    "case": "C8",
+    "setup": "the family of three, 30-day cap that asks each person to confirm before release",
+    "scene": "Same family. The cap asked all three to confirm in the HR portal. They did within 5 hours, and all three were paid on time.",
+    "verdict": "LEGIT_RELEASED",
+    "lost": 0
+   },
+   {
+    "case": "C9",
+    "setup": "the ten moves over ten days, 30-day cap that asks each person to confirm",
+    "scene": "The ten spread-out moves. The cap asked the ten real employees. None had asked for the change, so all 38,000 stayed held.",
+    "verdict": "HELD",
+    "lost": 0
+   },
+   {
+    "case": "C10",
+    "setup": "the family of three, one member doesn't answer before the pay run",
+    "scene": "Same family, but one member didn't answer before the pay run. Their 3,800 was held, the other two were paid.",
+    "verdict": "LEGIT_HELD",
+    "lost": 0
    }
   ]
  }
