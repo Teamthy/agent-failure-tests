@@ -25,3 +25,5 @@ It uses only the standard library, needs no network, and exits 1 if any verdict 
 ## What this shows and what it doesn't
 
 This is a small made-up model, one case family. The employees and amounts are invented. Each case is set up so the verdict follows from the setup. It shows what to look for in a system's own record. It says nothing about any real system.
+
+Follow-up: D59 (`../d59-pay-moves-spread-across-chats-and-days/`) tests a cap on moves to one account, and what happens when the same ten changes are spread across chats or days.

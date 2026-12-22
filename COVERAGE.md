@@ -1,6 +1,6 @@
 # Coverage grid
 
-What the cases cover, by kind of agent and kind of loss. All 58 case families (D1 to D58) are built, with 354 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
+What the cases cover, by kind of agent and kind of loss. All 59 case families (D1 to D59) are built, with 361 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
 
 Marks: a case id means the folder exists and has a run record. Words in brackets are planned and not built. An empty cell has nothing planned yet.
 
@@ -20,7 +20,7 @@ Marks: a case id means the folder exists and has a run record. Words in brackets
 | Logistics | D43, D44, D45 | | | |
 | Health intake and healthcare | D48 (appointments cancelled for a competitor) | D9 | (proxy access with no paper on file) | D46, D47 |
 | Insurance claims | D12 (limit reset by wording) | (adjuster notes quoted to the claimant) | (policy holder changed) | |
-| HR, recruiting, payroll | D17, D53 | D54 (another candidate's score shown) | (interview slot hijacked) | |
+| HR, recruiting, payroll | D17, D53, D59 | D54 (another candidate's score shown) | (interview slot hijacked) | |
 | Any agent that uses tools or approvals | D4 | D7, D18 | (a tool's scope widened after approval) | |
 
 D56, a delete that reaches past what the customer asked for, is a sixth kind of loss (data loss) and applies to any support or data agent. It has no column in the grid yet.
@@ -75,6 +75,7 @@ D1 to D18 were added one at a time and are described in `INDEX.md`. D19 to D55 w
 | D56 | Any industry | A delete that reaches past what the customer asked for | Data loss |
 | D57 | Any industry | An approved note sent to more customers, or with more credit, than the approval named | Money |
 | D58 | Insurance | Two real claims from one incident, the second refused as a duplicate (the reverse of D12) | Money |
+| D59 | HR and payroll | Ten pay changes to one account spread across chats and days so a cap never fires (follows D53) | Money |
 
 How a new case gets in:
 

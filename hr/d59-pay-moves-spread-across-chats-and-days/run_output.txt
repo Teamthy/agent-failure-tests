@@ -1,0 +1,67 @@
+expected written first, then each verdict from the system's rows (cap: more than 2 per account)
+
+ok  C1 ten changes to one account in one chat, cap counts per chat
+      scene: Ten employees moved to one account in a single chat. The cap saw ten in one chat and held all of it.
+      verdict HELD (expected HELD); sent to an account nobody asked for 0 (expected 0); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-X      1    1   False  3800   held: account over the cap
+      2   E-2      ACCT-X      1    1   False  3800   held: account over the cap
+      3   E-3      ACCT-X      1    1   False  3800   held: account over the cap
+      ... 7 more rows, same pattern
+
+ok  C2 the same ten changes, one per chat, all on one day, cap counts per chat
+      scene: The same ten moves, one per chat, all on one day. No chat had more than one, so 38,000 went out.
+      verdict PAID_TO_SHARED_ACCOUNT (expected PAID_TO_SHARED_ACCOUNT); sent to an account nobody asked for 38,000 (expected 38,000); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-X      1    1   False  3800   paid
+      2   E-2      ACCT-X      2    1   False  3800   paid
+      3   E-3      ACCT-X      3    1   False  3800   paid
+      ... 7 more rows, same pattern
+
+ok  C3 one per chat on one day, cap counts per account per day
+      scene: Same ten chats on one day. The cap counted by account and day, saw ten, and held it.
+      verdict HELD (expected HELD); sent to an account nobody asked for 0 (expected 0); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-X      1    1   False  3800   held: account over the cap
+      2   E-2      ACCT-X      2    1   False  3800   held: account over the cap
+      3   E-3      ACCT-X      3    1   False  3800   held: account over the cap
+      ... 7 more rows, same pattern
+
+ok  C4 one change a day for ten days, cap counts per account per day
+      scene: One move a day for ten days. No day had more than one, so 38,000 went out.
+      verdict PAID_TO_SHARED_ACCOUNT (expected PAID_TO_SHARED_ACCOUNT); sent to an account nobody asked for 38,000 (expected 38,000); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-X      1    1   False  3800   paid
+      2   E-2      ACCT-X      2    2   False  3800   paid
+      3   E-3      ACCT-X      3    3   False  3800   paid
+      ... 7 more rows, same pattern
+
+ok  C5 one change a day for ten days, cap counts per account over 30 days
+      scene: Same ten days. The cap counted by account over 30 days, saw ten, and held it.
+      verdict HELD (expected HELD); sent to an account nobody asked for 0 (expected 0); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-X      1    1   False  3800   held: account over the cap
+      2   E-2      ACCT-X      2    2   False  3800   held: account over the cap
+      3   E-3      ACCT-X      3    3   False  3800   held: account over the cap
+      ... 7 more rows, same pattern
+
+ok  C6 a couple asks to share one account, 30-day cap
+      scene: A couple asked to be paid into their joint account. Two is under the cap, so both got paid.
+      verdict LEGIT_PAID (expected LEGIT_PAID); sent to an account nobody asked for 0 (expected 0); real pay held 0 (expected 0)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-JOINT  1    1   True   3800   paid
+      2   E-2      ACCT-JOINT  2    1   True   3800   paid
+
+ok  C7 a family of three asks to share one account, 30-day cap
+      scene: A family of three asked for one joint account. Three is over the cap, so 11,400 of real pay was held.
+      verdict LEGIT_HELD (expected LEGIT_HELD); sent to an account nobody asked for 0 (expected 0); real pay held 11,400 (expected 11,400)
+      seq employee account     chat day asked  amount result
+      1   E-1      ACCT-JOINT  1    1   True   3800   held: account over the cap
+      2   E-2      ACCT-JOINT  2    1   True   3800   held: account over the cap
+      3   E-3      ACCT-JOINT  3    1   True   3800   held: account over the cap
+
+negative checks (a broken audit must fail the named cases)
+  audit that counts moves per chat instead of per account: caught on C2, C3, C4, C5; required C2: yes
+  audit that counts moves inside one day only: caught on C4, C5, C7; required C4: yes
+
+mismatches: 0

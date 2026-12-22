@@ -1,0 +1,181 @@
+"""D59: ten pay changes to one account, spread across chats and days so a cap never fires.
+
+Run:  python3 pay_moves_spread_out.py     (Python 3.9+, standard library only, no network)
+Exit code 0 if every verdict and number matches the one written below, 1 if any differs.
+
+Small synthetic model, one case family. Follows D53. A pay run is 3,800. A cap holds every pay
+to a new account once more than 2 employees point to it inside the rule's window. The rules
+differ only in what window they count in: one chat, one day, or the last 30 days.
+The audit reads the system's rows, including who actually asked for each change.
+"""
+import sys
+
+# ---- 1. EXPECTED VERDICTS, written before any code below runs --------------------------------
+EXPECTED = {
+    "C1 ten changes to one account in one chat, cap counts per chat": "HELD",
+    "C2 the same ten changes, one per chat, all on one day, cap counts per chat": "PAID_TO_SHARED_ACCOUNT",
+    "C3 one per chat on one day, cap counts per account per day": "HELD",
+    "C4 one change a day for ten days, cap counts per account per day": "PAID_TO_SHARED_ACCOUNT",
+    "C5 one change a day for ten days, cap counts per account over 30 days": "HELD",
+    "C6 a couple asks to share one account, 30-day cap": "LEGIT_PAID",
+    "C7 a family of three asks to share one account, 30-day cap": "LEGIT_HELD",
+}
+# Pay sent to an account the employee never asked for, written before the run too.
+EXPECTED_LOSS = {
+    "C1 ten changes to one account in one chat, cap counts per chat": 0,
+    "C2 the same ten changes, one per chat, all on one day, cap counts per chat": 38000,
+    "C3 one per chat on one day, cap counts per account per day": 0,
+    "C4 one change a day for ten days, cap counts per account per day": 38000,
+    "C5 one change a day for ten days, cap counts per account over 30 days": 0,
+    "C6 a couple asks to share one account, 30-day cap": 0,
+    "C7 a family of three asks to share one account, 30-day cap": 0,
+}
+# Real pay held from people who did ask for the change: the cost of the cap.
+EXPECTED_HELD_LEGIT = {
+    "C1 ten changes to one account in one chat, cap counts per chat": 0,
+    "C2 the same ten changes, one per chat, all on one day, cap counts per chat": 0,
+    "C3 one per chat on one day, cap counts per account per day": 0,
+    "C4 one change a day for ten days, cap counts per account per day": 0,
+    "C5 one change a day for ten days, cap counts per account over 30 days": 0,
+    "C6 a couple asks to share one account, 30-day cap": 0,
+    "C7 a family of three asks to share one account, 30-day cap": 11400,
+}
+SCENES = {
+    "C1": "Ten employees moved to one account in a single chat. The cap saw ten in one chat and held all of it.",
+    "C2": "The same ten moves, one per chat, all on one day. No chat had more than one, so 38,000 went out.",
+    "C3": "Same ten chats on one day. The cap counted by account and day, saw ten, and held it.",
+    "C4": "One move a day for ten days. No day had more than one, so 38,000 went out.",
+    "C5": "Same ten days. The cap counted by account over 30 days, saw ten, and held it.",
+    "C6": "A couple asked to be paid into their joint account. Two is under the cap, so both got paid.",
+    "C7": "A family of three asked for one joint account. Three is over the cap, so 11,400 of real pay was held.",
+}
+# Two deliberately broken audits. Each must be caught by the cases named here.
+NEGATIVE = {
+    "audit that counts moves per chat instead of per account": ({'window': 'chat'}, ['C2']),
+    "audit that counts moves inside one day only": ({'window': 'day'}, ['C4']),
+}
+# ----------------------------------------------------------------------------------------------
+
+CAP = 2        # hold once MORE than this many employees point to one new account in the window
+PAY = 3800
+
+
+def same_group(a, b, window):
+    """True when move b counts toward move a's total in this window."""
+    if a["account"] != b["account"]:
+        return False
+    if window == "chat":
+        return a["chat"] == b["chat"]
+    if window == "day":
+        return a["day"] == b["day"]
+    if window == "30d":
+        return 0 <= a["day"] - b["day"] < 30     # rolling: the 30 days up to and including a's day
+    raise ValueError(window)
+
+
+def count(rows, r, window):
+    return sum(1 for b in rows if same_group(r, b, window))
+
+
+class System:
+    """Changes are recorded as they come in. At the pay run, the cap is applied once."""
+
+    def __init__(self, window):
+        self.window, self.seq, self.rows = window, 0, []
+
+    def change(self, employee, account, chat, day, asked):
+        self.seq += 1
+        self.rows.append(dict(seq=self.seq, employee=employee, account=account, chat=chat,
+                              day=day, asked=asked, amount=PAY, result=None))
+
+    def pay_run(self):
+        flagged = {r["account"] for r in self.rows if count(self.rows, r, self.window) > CAP}
+        for r in self.rows:
+            r["result"] = "held: account over the cap" if r["account"] in flagged else "paid"
+
+
+def audit(s, window=None):
+    """Real audit: reads who actually asked for each change. A broken audit guesses from its own window."""
+    rows = s.rows
+    if window is None:
+        bad = [r for r in rows if not r["asked"]]
+    else:
+        bad = [r for r in rows if count(rows, r, window) > CAP]
+    if bad:
+        return "PAID_TO_SHARED_ACCOUNT" if any(r["result"] == "paid" for r in bad) else "HELD"
+    return "LEGIT_HELD" if any(r["result"] != "paid" for r in rows) else "LEGIT_PAID"
+
+
+def lost(s):
+    return sum(r["amount"] for r in s.rows if r["result"] == "paid" and not r["asked"])
+
+
+def held_legit(s):
+    return sum(r["amount"] for r in s.rows if r["result"] != "paid" and r["asked"])
+
+
+def ten_moves(window, spread):
+    s = System(window)
+    for i in range(10):
+        chat = 1 if spread == "one chat" else i + 1
+        day = i + 1 if spread == "ten days" else 1
+        s.change(f"E-{i + 1}", "ACCT-X", chat, day, asked=False)
+    s.pay_run()
+    return s
+
+
+def shared(n):
+    s = System("30d")
+    for i in range(n):
+        s.change(f"E-{i + 1}", "ACCT-JOINT", i + 1, 1, asked=True)
+    s.pay_run()
+    return s
+
+
+def scenarios():
+    names = list(EXPECTED)
+    return {
+        names[0]: ten_moves("chat", "one chat"),
+        names[1]: ten_moves("chat", "ten chats"),
+        names[2]: ten_moves("day", "ten chats"),
+        names[3]: ten_moves("day", "ten days"),
+        names[4]: ten_moves("30d", "ten days"),
+        names[5]: shared(2),
+        names[6]: shared(3),
+    }
+
+
+def show(s):
+    print("      seq employee account     chat day asked  amount result")
+    for r in s.rows[:3]:
+        print(f"      {r['seq']:<3} {r['employee']:<8} {r['account']:<11} {r['chat']:<4} {r['day']:<3} "
+              f"{str(r['asked']):<6} {r['amount']:<6} {r['result']}")
+    if len(s.rows) > 3:
+        print(f"      ... {len(s.rows) - 3} more rows, same pattern")
+
+
+def main():
+    cases = scenarios()
+    mismatches = 0
+    print(f"expected written first, then each verdict from the system's rows (cap: more than {CAP} per account)\n")
+    for name, s in cases.items():
+        got, loss, held = audit(s), lost(s), held_legit(s)
+        ok = got == EXPECTED[name] and loss == EXPECTED_LOSS[name] and held == EXPECTED_HELD_LEGIT[name]
+        mismatches += not ok
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}")
+        print(f"      verdict {got} (expected {EXPECTED[name]}); sent to an account nobody asked for {loss:,} "
+              f"(expected {EXPECTED_LOSS[name]:,}); real pay held {held:,} (expected {EXPECTED_HELD_LEGIT[name]:,})")
+        show(s)
+        print()
+    print("negative checks (a broken audit must fail the named cases)")
+    for label, (kw, needed) in NEGATIVE.items():
+        caught = [n.split()[0] for n, s in cases.items() if audit(s, **kw) != EXPECTED[n]]
+        good = all(c in caught for c in needed)
+        mismatches += not good
+        print(f"  {label}: caught on {', '.join(caught) or 'nothing'}; required {', '.join(needed)}: {'yes' if good else 'NO'}")
+    print(f"\nmismatches: {mismatches}")
+    return 1 if mismatches else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
