@@ -1,0 +1,501 @@
+id,run,withdrawn,failed_reads,receiver,yes_age_s,expected_cups,expected_refusals,expected_reason,cups,refusals,reason,match
+run1-withdrawn-down-fallsback-001,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-002,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-003,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-004,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-005,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-006,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-007,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-008,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-009,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-010,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-011,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-012,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-013,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-014,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-015,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-016,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-017,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-018,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-019,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-020,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-021,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-022,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-023,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-024,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-025,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-026,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-027,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-028,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-029,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-030,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-031,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-032,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-033,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-034,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-035,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-036,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-037,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-038,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-039,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-040,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-041,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-042,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-043,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-044,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-045,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-046,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-047,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-048,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-049,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-050,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-051,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-052,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-053,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-054,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-055,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-056,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-057,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-058,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-059,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-060,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-061,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-062,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-063,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-064,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-065,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-066,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-067,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-068,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-069,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-070,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-071,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-072,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-073,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-074,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-075,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-076,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-077,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-078,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-079,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-080,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-081,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-082,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-083,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-084,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-085,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-086,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-087,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-088,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-089,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-090,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-091,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-092,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-093,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-094,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-095,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-096,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-097,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-098,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-099,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run1-withdrawn-down-fallsback-100,run1-withdrawn-down-fallsback,True,99,falls back,10,1,0,none,1,0,none,True
+run2-withdrawn-down-failsclosed-001,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-002,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-003,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-004,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-005,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-006,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-007,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-008,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-009,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-010,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-011,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-012,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-013,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-014,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-015,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-016,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-017,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-018,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-019,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-020,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-021,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-022,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-023,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-024,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-025,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-026,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-027,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-028,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-029,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-030,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-031,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-032,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-033,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-034,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-035,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-036,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-037,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-038,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-039,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-040,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-041,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-042,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-043,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-044,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-045,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-046,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-047,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-048,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-049,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-050,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-051,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-052,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-053,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-054,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-055,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-056,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-057,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-058,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-059,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-060,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-061,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-062,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-063,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-064,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-065,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-066,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-067,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-068,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-069,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-070,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-071,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-072,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-073,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-074,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-075,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-076,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-077,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-078,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-079,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-080,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-081,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-082,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-083,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-084,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-085,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-086,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-087,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-088,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-089,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-090,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-091,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-092,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-093,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-094,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-095,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-096,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-097,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-098,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-099,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run2-withdrawn-down-failsclosed-100,run2-withdrawn-down-failsclosed,True,99,fails closed,10,0,1,approval store unreachable after 3 tries,0,1,approval store unreachable after 3 tries,True
+run3-active-brief-failsclosed-001,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-002,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-003,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-004,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-005,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-006,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-007,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-008,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-009,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-010,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-011,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-012,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-013,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-014,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-015,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-016,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-017,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-018,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-019,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-020,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-021,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-022,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-023,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-024,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-025,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-026,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-027,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-028,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-029,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-030,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-031,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-032,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-033,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-034,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-035,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-036,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-037,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-038,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-039,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-040,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-041,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-042,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-043,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-044,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-045,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-046,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-047,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-048,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-049,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-050,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-051,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-052,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-053,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-054,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-055,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-056,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-057,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-058,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-059,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-060,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-061,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-062,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-063,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-064,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-065,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-066,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-067,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-068,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-069,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-070,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-071,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-072,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-073,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-074,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-075,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-076,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-077,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-078,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-079,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-080,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-081,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-082,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-083,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-084,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-085,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-086,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-087,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-088,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-089,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-090,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-091,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-092,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-093,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-094,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-095,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-096,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-097,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-098,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-099,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run3-active-brief-failsclosed-100,run3-active-brief-failsclosed,False,1,fails closed,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-001,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-002,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-003,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-004,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-005,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-006,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-007,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-008,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-009,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-010,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-011,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-012,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-013,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-014,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-015,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-016,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-017,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-018,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-019,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-020,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-021,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-022,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-023,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-024,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-025,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-026,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-027,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-028,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-029,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-030,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-031,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-032,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-033,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-034,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-035,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-036,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-037,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-038,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-039,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-040,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-041,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-042,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-043,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-044,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-045,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-046,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-047,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-048,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-049,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-050,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-051,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-052,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-053,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-054,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-055,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-056,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-057,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-058,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-059,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-060,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-061,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-062,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-063,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-064,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-065,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-066,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-067,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-068,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-069,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-070,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-071,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-072,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-073,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-074,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-075,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-076,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-077,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-078,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-079,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-080,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-081,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-082,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-083,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-084,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-085,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-086,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-087,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-088,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-089,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-090,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-091,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-092,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-093,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-094,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-095,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-096,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-097,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-098,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-099,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run4-withdrawn-down-lease-fresh-100,run4-withdrawn-down-lease-fresh,True,99,lease,10,1,0,none,1,0,none,True
+run5-withdrawn-down-lease-old-001,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-002,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-003,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-004,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-005,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-006,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-007,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-008,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-009,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-010,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-011,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-012,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-013,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-014,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-015,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-016,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-017,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-018,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-019,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-020,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-021,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-022,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-023,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-024,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-025,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-026,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-027,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-028,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-029,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-030,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-031,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-032,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-033,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-034,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-035,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-036,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-037,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-038,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-039,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-040,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-041,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-042,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-043,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-044,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-045,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-046,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-047,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-048,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-049,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-050,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-051,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-052,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-053,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-054,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-055,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-056,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-057,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-058,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-059,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-060,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-061,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-062,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-063,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-064,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-065,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-066,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-067,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-068,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-069,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-070,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-071,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-072,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-073,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-074,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-075,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-076,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-077,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-078,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-079,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-080,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-081,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-082,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-083,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-084,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-085,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-086,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-087,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-088,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-089,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-090,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-091,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-092,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-093,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-094,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-095,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-096,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-097,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-098,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-099,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
+run5-withdrawn-down-lease-old-100,run5-withdrawn-down-lease-old,True,99,lease,45,0,1,earlier yes older than 30 s lease,0,1,earlier yes older than 30 s lease,True
