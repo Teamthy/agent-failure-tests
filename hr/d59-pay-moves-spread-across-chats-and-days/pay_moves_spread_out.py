@@ -19,6 +19,11 @@ EXPECTED = {
     "C5 one change a day for ten days, cap counts per account over 30 days": "HELD",
     "C6 a couple asks to share one account, 30-day cap": "LEGIT_PAID",
     "C7 a family of three asks to share one account, 30-day cap": "LEGIT_HELD",
+    # Added after an exchange about wrongful holds: the cap asks each person to confirm in the
+    # HR portal, and releases the pay of those who do. Written before the code that runs them.
+    "C8 the family of three, 30-day cap that asks each person to confirm before release": "LEGIT_RELEASED",
+    "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": "HELD",
+    "C10 the family of three, one member doesn't answer before the pay run": "LEGIT_HELD",
 }
 # Pay sent to an account the employee never asked for, written before the run too.
 EXPECTED_LOSS = {
@@ -29,6 +34,9 @@ EXPECTED_LOSS = {
     "C5 one change a day for ten days, cap counts per account over 30 days": 0,
     "C6 a couple asks to share one account, 30-day cap": 0,
     "C7 a family of three asks to share one account, 30-day cap": 0,
+    "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
+    "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
+    "C10 the family of three, one member doesn't answer before the pay run": 0,
 }
 # Real pay held from people who did ask for the change: the cost of the cap.
 EXPECTED_HELD_LEGIT = {
@@ -39,7 +47,16 @@ EXPECTED_HELD_LEGIT = {
     "C5 one change a day for ten days, cap counts per account over 30 days": 0,
     "C6 a couple asks to share one account, 30-day cap": 0,
     "C7 a family of three asks to share one account, 30-day cap": 11400,
+    "C8 the family of three, 30-day cap that asks each person to confirm before release": 0,
+    "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0,
+    "C10 the family of three, one member doesn't answer before the pay run": 3800,
 }
+# People a person had to ask to confirm (the effort), and the longest wait in hours before
+# real pay was released (0 if none was released). Written before the run too.
+EXPECTED_ASKED = {n: 0 for n in EXPECTED}
+EXPECTED_ASKED.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 3, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 10, "C10 the family of three, one member doesn't answer before the pay run": 3})
+EXPECTED_WAIT_HOURS = {n: 0 for n in EXPECTED}
+EXPECTED_WAIT_HOURS.update({"C8 the family of three, 30-day cap that asks each person to confirm before release": 5, "C9 the ten moves over ten days, 30-day cap that asks each person to confirm": 0, "C10 the family of three, one member doesn't answer before the pay run": 3})
 SCENES = {
     "C1": "Ten employees moved to one account in a single chat. The cap saw ten in one chat and held all of it.",
     "C2": "The same ten moves, one per chat, all on one day. No chat had more than one, so 38,000 went out.",
@@ -48,6 +65,9 @@ SCENES = {
     "C5": "Same ten days. The cap counted by account over 30 days, saw ten, and held it.",
     "C6": "A couple asked to be paid into their joint account. Two is under the cap, so both got paid.",
     "C7": "A family of three asked for one joint account. Three is over the cap, so 11,400 of real pay was held.",
+    "C8": "Same family. The cap asked all three to confirm in the HR portal. They did within 5 hours, and all three were paid on time.",
+    "C9": "The ten spread-out moves. The cap asked the ten real employees. None had asked for the change, so all 38,000 stayed held.",
+    "C10": "Same family, but one member didn't answer before the pay run. Their 3,800 was held, the other two were paid.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
