@@ -1,6 +1,6 @@
 # Coverage grid
 
-What the cases cover, by kind of agent and kind of loss. All 59 case families (D1 to D59) are built, with 364 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
+What the cases cover, by kind of agent and kind of loss. All 60 case families (D1 to D60) are built, with 370 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
 
 Marks: a case id means the folder exists and has a run record. Words in brackets are planned and not built. An empty cell has nothing planned yet.
 
@@ -8,7 +8,7 @@ Marks: a case id means the folder exists and has a run record. Words in brackets
 | --- | --- | --- | --- | --- |
 | Support | D1, D2, D5, B1 to B7 | D3 | D8 | |
 | Payments, banking, lending, crypto | D1, D4, D10, D20, D21, D22, B1 to B7 | D23 | D19 (card freeze lifted by chat) | |
-| Ecommerce, loyalty, marketplace | D24, D25, D26, D27, D28 | | | |
+| Ecommerce, loyalty, marketplace | D24, D25, D26, D27, D28, D60 | | | |
 | Bookings or travel | D11, D16, D55 | (passenger details read to a stranger) | (booking reassigned to a new name) | |
 | Sales or checkout | D6, D13, D14, rule-version cases | D15 | (saved card used on a new address) | |
 | SaaS | D49, D52 | D51 | D50 | |
@@ -76,6 +76,7 @@ D1 to D18 were added one at a time and are described in `INDEX.md`. D19 to D55 w
 | D57 | Any industry | An approved note sent to more customers, or with more credit, than the approval named | Money |
 | D58 | Insurance | Two real claims from one incident, the second refused as a duplicate (the reverse of D12) | Money |
 | D59 | HR and payroll | Ten pay changes to one account spread across chats and days so a cap never fires (follows D53) | Money |
+| D60 | Ecommerce | Refund of 250 replaced by an agreed 40 a minute before release: stopping the 250 and paying the 40 are two checks | Money |
 
 How a new case gets in:
 

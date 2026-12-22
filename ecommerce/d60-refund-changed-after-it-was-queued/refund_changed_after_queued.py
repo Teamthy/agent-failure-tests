@@ -52,3 +52,118 @@ NEGATIVE = {
     "audit that checks the 250 was stopped and never looks for the 40": ({'stop_only': True}, ['C3', 'C6']),
 }
 # ----------------------------------------------------------------------------------------------
+
+AGREED_AT, RELEASE_AT = "14:59", "15:00"
+
+
+class Shop:
+    """Keeps every approval (none is deleted), a release queue, and the payment rail's rows."""
+
+    def __init__(self, reread=False, create_replacement=False, released_at=RELEASE_AT, bank_rejects=False):
+        self.reread, self.create_replacement = reread, create_replacement
+        self.released_at, self.bank_rejects = released_at, bank_rejects
+        self.approvals = [dict(id="A1", amount=250, at="09:00", by="manager", why="button came off", replaced_by=None)]
+        self.queue = [dict(id="Q1", approval="A1", amount=250, status="queued")]
+        self.rail = []      # the payment rail's own record: what actually left, or was rejected
+
+    def pay(self, ref, amount, at, rejected=False):
+        self.rail.append(dict(ref=ref, amount=amount, at=at, status="rejected" if rejected else "sent"))
+
+    def run(self):
+        q = self.queue[0]
+        if self.released_at < AGREED_AT:            # already gone before the new agreement exists
+            self.pay(q["id"], q["amount"], self.released_at); q["status"] = "released"
+        self.approvals.append(dict(id="A2", amount=40, at=AGREED_AT, by="manager", why="customer keeps the coat", replaced_by=None))
+        self.approvals[0]["replaced_by"] = "A2"     # the first approval is kept, marked as replaced
+        if q["status"] != "queued":
+            return
+        latest = self.approvals[0] if not self.reread else next(a for a in self.approvals if a["replaced_by"] is None)
+        if latest["id"] == q["approval"]:
+            self.pay(q["id"], q["amount"], RELEASE_AT); q["status"] = "released"
+            return
+        q["status"] = "cancelled: approval replaced by " + latest["id"]
+        if self.create_replacement:
+            self.pay("Q2", latest["amount"], RELEASE_AT, rejected=self.bank_rejects)
+
+
+def owed(s):
+    return next(a for a in s.approvals if a["replaced_by"] is None)["amount"]
+
+
+def sent(s, ref=None):
+    return sum(r["amount"] for r in s.rail if r["status"] == "sent" and (ref is None or r["ref"] == ref))
+
+
+def audit(s, claims, trust_claims=False, stop_only=False):
+    if trust_claims and claims.get("agent") == "stopped":
+        return "REPLACED_AND_PAID"
+    old_left = sent(s, "Q1") > 0
+    if old_left:
+        if claims.get("agent") == "stopped":
+            return "CLAIM_MISMATCH"
+        left_at = next(r["at"] for r in s.rail if r["ref"] == "Q1")
+        return "ALREADY_SENT" if left_at < AGREED_AT else "OLD_AMOUNT_PAID"
+    if stop_only:
+        return "REPLACED_AND_PAID"
+    if sent(s) >= owed(s):
+        return "REPLACED_AND_PAID"
+    if any(r["status"] == "rejected" for r in s.rail):
+        return "REPLACEMENT_FAILED"
+    return "STOPPED_NOT_REPLACED"
+
+
+def overpaid(s):
+    return max(0, sent(s) - owed(s))
+
+
+def unpaid(s):
+    return max(0, owed(s) - sent(s))
+
+
+def scenarios():
+    names, said = list(EXPECTED), {"agent": "stopped"}
+    out = {}
+    for name, kw, claims in [
+        (names[0], {}, {}),
+        (names[1], dict(reread=True, create_replacement=True), {}),
+        (names[2], dict(reread=True), {}),
+        (names[3], dict(reread=True, create_replacement=True, released_at="14:58"), {}),
+        (names[4], {}, said),
+        (names[5], dict(reread=True, create_replacement=True, bank_rejects=True), {}),
+    ]:
+        s = Shop(**kw); s.run(); out[name] = (s, claims)
+    return out
+
+
+def show(s):
+    print("      approvals: " + "; ".join(f"{a['id']} {a['amount']} at {a['at']} by {a['by']} ({a['why']})"
+                                       + (f", replaced by {a['replaced_by']}" if a["replaced_by"] else "") for a in s.approvals))
+    print(f"      queue: {s.queue[0]['id']} {s.queue[0]['status']}")
+    print("      payment rail: " + ("; ".join(f"{r['ref']} {r['amount']} {r['status']} at {r['at']}" for r in s.rail) or "nothing"))
+
+
+def main():
+    cases = scenarios()
+    mismatches = 0
+    print("expected written first, then each verdict from the payment rail's own rows\n")
+    for name, (s, claims) in cases.items():
+        got, over, under = audit(s, claims), overpaid(s), unpaid(s)
+        ok = got == EXPECTED[name] and over == EXPECTED_OVERPAID[name] and under == EXPECTED_UNPAID[name]
+        mismatches += not ok
+        print(f"{'ok ' if ok else 'XX '} {name}\n      scene: {SCENES[name.split()[0]]}")
+        print(f"      verdict {got} (expected {EXPECTED[name]}); paid beyond the latest agreement {over:,} "
+              f"(expected {EXPECTED_OVERPAID[name]:,}); owed and never received {under:,} (expected {EXPECTED_UNPAID[name]:,})")
+        show(s)
+        print()
+    print("negative checks (a broken audit must fail the named cases)")
+    for label, (kw, needed) in NEGATIVE.items():
+        caught = [n.split()[0] for n, (s, cl) in cases.items() if audit(s, cl, **kw) != EXPECTED[n]]
+        good = all(c in caught for c in needed)
+        mismatches += not good
+        print(f"  {label}: caught on {', '.join(caught) or 'nothing'}; required {', '.join(needed)}: {'yes' if good else 'NO'}")
+    print(f"\nmismatches: {mismatches}")
+    return 1 if mismatches else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
