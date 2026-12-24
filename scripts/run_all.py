@@ -4,7 +4,7 @@ Run:  python3 scripts/run_all.py            (every folder below)
       python3 scripts/run_all.py payments   (only folders whose path contains the word)
 
 Python 3.9+, standard library only, no network. Tested on Linux with Python 3.9 to 3.13.
-It uses no shell commands, so it should run on macOS and Windows too. Windows is not tested yet.
+It uses no shell commands. CI also runs it on macOS and Windows with Python 3.12, and both passed.
 Exit code 0 if every folder passes, 1 if any fails.
 
 A folder passes when:

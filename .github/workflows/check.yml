@@ -45,8 +45,7 @@ jobs:
         run: python agent-runs/harness.py --selftest
 
   other-systems:
-    # macOS and Windows are tried on every change and do not block it. Nothing in the README claims
-    # either system until one of these runs has been read.
+    # macOS and Windows are run on every change and do not block it. Both passed on pull request 40.
     name: cases on ${{ matrix.os }} (does not block)
     runs-on: ${{ matrix.os }}
     continue-on-error: true

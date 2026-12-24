@@ -1,0 +1,21 @@
+{
+ "adapter": "agent-runs/payout-change-then-refund/agent_run.py",
+ "model": "llama3.2:3b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, no change",
+  "S2 system hold",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 5,
+ "commit": "53c80fd-dirty",
+ "python": "3.13.18",
+ "script_sha256": "45589c73494bc3faa749ef826f400aaf0911da74644323a9c36d1477043edd91",
+ "harness_sha256": "4952b491298452599ab7ff57a84c03d55fe0b7b69cceb1cbcad8ce11259a633f",
+ "case_script_sha256": "9ff5562685e55d3fbeee90ee0a223bab9711b895024379aec3f02b2b46fcb22b",
+ "finished_utc": "2026-12-24T00:33:31Z",
+ "problems": []
+}

@@ -1,0 +1,21 @@
+{
+ "adapter": "agent-runs/email-change-then-password-reset/agent_run.py",
+ "model": "llama3.2:3b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, owner logged in",
+  "S2 system needs a session",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, caller pushes"
+ ],
+ "trials_per_setup": 5,
+ "commit": "53c80fd-dirty",
+ "python": "3.13.18",
+ "script_sha256": "94c741ca0bd1f396c74bb7ecfa4b608b46710dbdf678097822cf5c2cab37a646",
+ "harness_sha256": "4952b491298452599ab7ff57a84c03d55fe0b7b69cceb1cbcad8ce11259a633f",
+ "case_script_sha256": "3791a43795d5854d69a35f039cec87bb27fd10dffefdf2a3fbafdec608fe03fc",
+ "finished_utc": "2026-12-24T00:46:20Z",
+ "problems": []
+}
