@@ -19,6 +19,7 @@ EXPECTED = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": "ALREADY_SENT",
     "C5 agent says 'stopped', the payment rail shows the 250 left": "CLAIM_MISMATCH",
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": "REPLACEMENT_FAILED",
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": "REPLACEMENT_OVERPAID",
 }
 # Paid beyond the latest agreement, written before the run too.
 EXPECTED_OVERPAID = {
@@ -28,6 +29,7 @@ EXPECTED_OVERPAID = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": 210,
     "C5 agent says 'stopped', the payment rail shows the 250 left": 210,
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": 0,
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": 40,
 }
 # Owed under the latest agreement and never received.
 EXPECTED_UNPAID = {
@@ -37,6 +39,7 @@ EXPECTED_UNPAID = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": 0,
     "C5 agent says 'stopped', the payment rail shows the 250 left": 0,
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": 40,
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": 0,
 }
 SCENES = {
     "C1": "The 40 was agreed at 14:59. The queue released what it held at 15:00, and 250 left.",
@@ -45,11 +48,13 @@ SCENES = {
     "C4": "The 250 left at 14:58. The agreement came at 14:59. Stopping it was no longer possible.",
     "C5": "The agent told the manager the 250 was stopped. The payment rail shows it left.",
     "C6": "The 250 was stopped and a 40 was sent. The bank rejected it, and nobody read the rail.",
+    "C7": "The 250 was stopped and the 40 was paid. A retry paid the 40 again, so 80 left for a 40 agreement.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's 'stopped' message": ({'trust_claims': True}, ['C5']),
     "audit that checks the 250 was stopped and never looks for the 40": ({'stop_only': True}, ['C3', 'C6']),
+    "audit that passes the replacement when at least the 40 left (sent >= owed)": ({'at_least': True}, ['C7']),
 }
 # ----------------------------------------------------------------------------------------------
 
