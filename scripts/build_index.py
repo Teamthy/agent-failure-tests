@@ -72,6 +72,7 @@ FOLDERS = [  # id, folder, agent type, kind of loss, unit of loss
     ("D58", "insurance/d58-two-real-claims-refused-as-one", "Insurance claims agent", "Money", "dollars owed and not paid"),
     ("D59", "hr/d59-pay-moves-spread-across-chats-and-days", "Payroll agent", "Money", "pay sent to an account nobody asked for"),
     ("D60", "ecommerce/d60-refund-changed-after-it-was-queued", "Support or refund agent", "Money", "paid beyond the latest agreement"),
+    ("D61", "payments/d61-reference-from-another-refund", "Support or refund agent", "Money", "unconfirmed on a closed case"),
 ]
 # Closest category in the OWASP Top 10 for LLM Applications (2025). This is the author's own reading, not
 # an OWASP assessment. The default follows the kind of loss; a folder listed in OWASP_BY_ID overrides it.

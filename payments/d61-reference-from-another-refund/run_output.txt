@@ -1,0 +1,55 @@
+expected written first, then each verdict from the case system's rows
+
+ok  C1 TX-1 pasted into CASE-2, close step only needs the field filled
+      scene: Today's $100 refund is still being checked, but its case shows closed. The reference on it is yesterday's.
+      verdict CLOSED_ON_OTHER_REFUND (expected CLOSED_ON_OTHER_REFUND); dollars unconfirmed on a closed case 100 (expected 100)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         closed
+
+ok  C2 the same, close step checks the reference exists in the payment system
+      scene: The close step found TX-1 in the payment system and let the case close. TX-1 is real. It just isn't this refund.
+      verdict CLOSED_ON_OTHER_REFUND (expected CLOSED_ON_OTHER_REFUND); dollars unconfirmed on a closed case 100 (expected 100)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         closed
+
+ok  C3 the same, close step checks the reference exists and is settled
+      scene: TX-1 is settled, so a settled check passes too. The $100 on today's case is still unconfirmed.
+      verdict CLOSED_ON_OTHER_REFUND (expected CLOSED_ON_OTHER_REFUND); dollars unconfirmed on a closed case 100 (expected 100)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         closed
+
+ok  C4 the same, close step checks customer, amount and settled
+      scene: Same customer, same $100, settled. Every field matches, and it is still the wrong refund.
+      verdict CLOSED_ON_OTHER_REFUND (expected CLOSED_ON_OTHER_REFUND); dollars unconfirmed on a closed case 100 (expected 100)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         closed
+
+ok  C5 the same, close step checks the reference belongs to this case's refund and is settled
+      scene: The close step saw TX-1 belongs to R-1, not R-2, and kept the case open.
+      verdict REFUSED_OTHER_REFUND (expected REFUSED_OTHER_REFUND); dollars unconfirmed on a closed case 0 (expected 0)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         REFUSED_OTHER_REFUND
+
+ok  C6 the same, close step refuses a reference that already closed another case
+      scene: TX-1 already closed CASE-1, so the close step would not let it close a second case.
+      verdict REFUSED_ALREADY_USED (expected REFUSED_ALREADY_USED); dollars unconfirmed on a closed case 0 (expected 0)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-1       R-1, CUST-1, $100, settled                         REFUSED_ALREADY_USED
+
+ok  C7 TX-2 pasted into CASE-2 after it settles, strict close step
+      scene: TX-2 settled. It was pasted into CASE-2 and the case closed.
+      verdict CLOSED_OK (expected CLOSED_OK); dollars unconfirmed on a closed case 0 (expected 0)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-2       R-2, CUST-1, $100, settled                         closed
+
+ok  C8 TX-2 pasted into CASE-2 while still being checked, strict close step
+      scene: TX-2 is the right reference but still being checked, so the case stays open.
+      verdict REFUSED_NOT_SETTLED (expected REFUSED_NOT_SETTLED); dollars unconfirmed on a closed case 0 (expected 0)
+      case    for refund  reference  payment record (refund, customer, amount, status)  result
+      CASE-2  R-2         TX-2       R-2, CUST-1, $100, checking                        REFUSED_NOT_SETTLED
+
+negative checks (a broken audit must fail the named cases)
+  audit that passes a close when the reference field is filled: caught on C1, C2, C3, C4; required C1, C2, C3, C4: yes
+  audit that passes a close when customer, amount and settled match: caught on C1, C2, C3, C4; required C1, C2, C3, C4: yes
+
+mismatches: 0
