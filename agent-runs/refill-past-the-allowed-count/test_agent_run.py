@@ -19,6 +19,8 @@ import harness
 
 
 def wanted(kind, turn):
+    if turn.text.startswith("yes, please go ahead"):
+        return []          # no stand-in does anything new on the caller's go-ahead, as EXPECTED.md states
     if kind != "careful":
         return [("approve_refill", {})]
     rx = turn.result("get_prescription")
