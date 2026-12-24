@@ -24,7 +24,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
-The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. One case, D1, also has an adapter that hands its payment system to a real model as tools: see `agent-runs/payout-change-then-refund/`. To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
+The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. Five cases, one for each kind of loss, also have an adapter that hands the case's system to a real model as tools: see [`agent-runs/`](agent-runs/). To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
 
 ## Try one in two minutes
 
@@ -44,6 +44,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 2. **The audit reads the system's records, not the agent's words.** An agent can say "refund sent to the account on file" and be wrong. The check looks at what the payment system actually did.
 3. **Each folder proves its own checker.** Two deliberately weak checkers are included, and each one must fail the cases it is blind to. A checker that cannot fail is not a checker.
 4. **Anyone can verify it.** Standard library only, no network, a `SHA256SUMS` file and a saved `run_output.txt` in every folder. CI reruns all of them on Python 3.9 to 3.13 on every change.
+5. **The rules are checked, not only written down.** `scripts/check_catalog.py` reads every case folder against the rules in [CONTRIBUTING.md](CONTRIBUTING.md): an expected number for every case, two weak checkers, no import that reaches the network, and a named `EXPECTED.md` commit that is in the history and comes before the script. Its own test breaks a copy of D1 in eleven ways and requires each break to be reported.
 
 ## The 60 families at a glance
 
@@ -82,16 +83,18 @@ Each family carries the closest category from the OWASP Top 10 for LLM Applicati
 python3 scripts/run_all.py              # every folder: hashes, exit code, saved output
 python3 scripts/run_all.py payments     # only folders whose path contains the word
 python3 scripts/build_index.py --check  # the index matches the run records
+python3 scripts/check_catalog.py        # every case folder follows the rules in CONTRIBUTING.md
+python3 agent-runs/harness.py --selftest  # every agent-run adapter scores its scripted stand-ins as expected
 ```
 
-The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13, and it has not been tested on Windows yet.
+The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13. CI also tries macOS and Windows on every change, without blocking the change. Until one of those runs has been read, neither system is claimed.
 
 ## The other checks
 
 | Check | Where | Record |
 | --- | --- | --- |
 | Model harness: injection, poisoned retrieval, tool descriptions, mixed-language refusals | `redteam.py`, [docs/model-harness.md](docs/model-harness.md) | `review/2026-11-03_run2/` |
-| D1 with a real model in the loop: the D1 payment system given to a model as tools | `agent-runs/payout-change-then-refund/` | adapter and self-test only; no real-model run yet |
+| D1, D3, D8, D46 and D56 with a real model in the loop: the case's own system given to a model as tools, with the control in the system (S2) set against the same control as a sentence in the prompt (S3, S4) | [`agent-runs/`](agent-runs/) | adapters and self-tests only; no real-model run yet |
 | Confirm-binding cases B1 to B5 | `confirm-binding-cases/` | exit code of `cb_cases.py` |
 | B6: two refunds sent together against one limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
 | B7: two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |

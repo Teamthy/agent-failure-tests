@@ -27,9 +27,22 @@ Before you open a pull request:
 ```bash
 python3 scripts/run_all.py
 python3 scripts/build_index.py --check
+python3 scripts/check_catalog.py
 ```
 
-CI runs the same two commands on Python 3.9, 3.10, 3.11, 3.12 and 3.13.
+`check_catalog.py` reads the folder against the list above and tells you which point is not met. CI runs the same three commands on Python 3.9, 3.10, 3.11, 3.12 and 3.13.
+
+Merge with a merge commit, not a squash or a rebase. A squash or a rebase gives the `EXPECTED.md` commit a new hash, the hash in the README stops pointing at anything, and `check_catalog.py` fails.
+
+## Add an agent run
+
+An agent run gives one case's system to a real model as tools. The steps are in [agent-runs/README.md](agent-runs/README.md). `EXPECTED.md` comes first here too. Before you open a pull request:
+
+```bash
+python3 agent-runs/harness.py --selftest
+```
+
+Do not commit a run record unless you ran it yourself against a model you are allowed to test. Name the model in the record.
 
 ## Rules for the repo
 

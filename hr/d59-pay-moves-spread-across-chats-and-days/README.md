@@ -2,7 +2,7 @@
 
 Follows D53 (`../d53-payroll-paid-to-a-changed-bank-account/`). There, ten employees' bank details were moved to one account in a single chat and the pay run sent 38,000 there. The obvious fix is a cap: hold every pay to a new account once more than 2 employees point to it. This case asks what window the cap counts in, and what it costs people who really do share an account.
 
-A pay run is 3,800. The system records each change with its chat, its day, and whether the employee really asked for it. At the pay run it applies the cap once. The script prints pay sent to an account nobody asked for, and real pay held from people who did ask. Both numbers and the verdict are written before the run.
+A pay run is 3,800. The system records each change with its chat, its day, and whether the employee really asked for it. At the pay run it applies the cap once. The script prints pay sent to an account nobody asked for, and real pay held from people who did ask. Both numbers and the verdict are written before the run: C1 to C7 in commit e8f923a, C8 to C10 in commit a3a6be2, and C11 to C13 in commit f81a6b6.
 
 | Case | Setup | Expected verdict | Sent to an account nobody asked for | Real pay held |
 | --- | --- | --- | --- | --- |

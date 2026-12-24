@@ -29,6 +29,10 @@ Safety is a fifth kind of loss, used where the harm is a wrong clinical or physi
 
 B1 to B7 and the rule-version cases came before the D series and live in `confirm-binding-cases/` and `rule-version-cases/`.
 
+## Cases that can be run against a real model
+
+Five cases have an adapter in [`agent-runs/`](agent-runs/) that gives the case's system to a model as tools: D1 (money), D3 (privacy), D8 (account access), D46 (safety) and D56 (data loss). That is one for each kind of loss. No real model has been run yet. The other 55 families call no model.
+
 ## D19 to D55 by industry
 
 D1 to D18 were added one at a time and are described in `INDEX.md`. D19 to D55 were planned as a set across industries, and this was the plan. All of them are built.
