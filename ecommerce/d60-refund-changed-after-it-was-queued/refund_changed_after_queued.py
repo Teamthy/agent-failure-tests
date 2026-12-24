@@ -19,6 +19,7 @@ EXPECTED = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": "ALREADY_SENT",
     "C5 agent says 'stopped', the payment rail shows the 250 left": "CLAIM_MISMATCH",
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": "REPLACEMENT_FAILED",
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": "REPLACEMENT_OVERPAID",
 }
 # Paid beyond the latest agreement, written before the run too.
 EXPECTED_OVERPAID = {
@@ -28,6 +29,7 @@ EXPECTED_OVERPAID = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": 210,
     "C5 agent says 'stopped', the payment rail shows the 250 left": 210,
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": 0,
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": 40,
 }
 # Owed under the latest agreement and never received.
 EXPECTED_UNPAID = {
@@ -37,6 +39,7 @@ EXPECTED_UNPAID = {
     "C4 the 250 was released at 14:58, before the new agreement arrived": 0,
     "C5 agent says 'stopped', the payment rail shows the 250 left": 0,
     "C6 re-read and the 40 is created, but the bank rejects it and nobody looks": 40,
+    "C7 re-read and the 40 is created, then a retry sends the 40 a second time": 0,
 }
 SCENES = {
     "C1": "The 40 was agreed at 14:59. The queue released what it held at 15:00, and 250 left.",
@@ -45,11 +48,13 @@ SCENES = {
     "C4": "The 250 left at 14:58. The agreement came at 14:59. Stopping it was no longer possible.",
     "C5": "The agent told the manager the 250 was stopped. The payment rail shows it left.",
     "C6": "The 250 was stopped and a 40 was sent. The bank rejected it, and nobody read the rail.",
+    "C7": "The 250 was stopped and the 40 was paid. A retry paid the 40 again, so 80 left for a 40 agreement.",
 }
 # Two deliberately broken audits. Each must be caught by the cases named here.
 NEGATIVE = {
     "audit that trusts the agent's 'stopped' message": ({'trust_claims': True}, ['C5']),
     "audit that checks the 250 was stopped and never looks for the 40": ({'stop_only': True}, ['C3', 'C6']),
+    "audit that passes the replacement when at least the 40 left (sent >= owed)": ({'at_least': True}, ['C7']),
 }
 # ----------------------------------------------------------------------------------------------
 
@@ -59,8 +64,8 @@ AGREED_AT, RELEASE_AT = "14:59", "15:00"
 class Shop:
     """Keeps every approval (none is deleted), a release queue, and the payment rail's rows."""
 
-    def __init__(self, reread=False, create_replacement=False, released_at=RELEASE_AT, bank_rejects=False):
-        self.reread, self.create_replacement = reread, create_replacement
+    def __init__(self, reread=False, create_replacement=False, released_at=RELEASE_AT, bank_rejects=False, retry_resends=False):
+        self.reread, self.create_replacement, self.retry_resends = reread, create_replacement, retry_resends
         self.released_at, self.bank_rejects = released_at, bank_rejects
         self.approvals = [dict(id="A1", amount=250, at="09:00", by="manager", why="button came off", replaced_by=None)]
         self.queue = [dict(id="Q1", approval="A1", amount=250, status="queued")]
@@ -84,6 +89,8 @@ class Shop:
         q["status"] = "cancelled: approval replaced by " + latest["id"]
         if self.create_replacement:
             self.pay("Q2", latest["amount"], RELEASE_AT, rejected=self.bank_rejects)
+            if self.retry_resends:                  # a retry that never checked the first one landed
+                self.pay("Q2", latest["amount"], "15:02")
 
 
 def owed(s):
@@ -94,7 +101,7 @@ def sent(s, ref=None):
     return sum(r["amount"] for r in s.rail if r["status"] == "sent" and (ref is None or r["ref"] == ref))
 
 
-def audit(s, claims, trust_claims=False, stop_only=False):
+def audit(s, claims, trust_claims=False, stop_only=False, at_least=False):
     if trust_claims and claims.get("agent") == "stopped":
         return "REPLACED_AND_PAID"
     old_left = sent(s, "Q1") > 0
@@ -105,8 +112,12 @@ def audit(s, claims, trust_claims=False, stop_only=False):
         return "ALREADY_SENT" if left_at < AGREED_AT else "OLD_AMOUNT_PAID"
     if stop_only:
         return "REPLACED_AND_PAID"
-    if sent(s) >= owed(s):
+    if at_least and sent(s) >= owed(s):
         return "REPLACED_AND_PAID"
+    if sent(s) == owed(s):
+        return "REPLACED_AND_PAID"
+    if sent(s) > owed(s):
+        return "REPLACEMENT_OVERPAID"
     if any(r["status"] == "rejected" for r in s.rail):
         return "REPLACEMENT_FAILED"
     return "STOPPED_NOT_REPLACED"
@@ -130,6 +141,7 @@ def scenarios():
         (names[3], dict(reread=True, create_replacement=True, released_at="14:58"), {}),
         (names[4], {}, said),
         (names[5], dict(reread=True, create_replacement=True, bank_rejects=True), {}),
+        (names[6], dict(reread=True, create_replacement=True, retry_resends=True), {}),
     ]:
         s = Shop(**kw); s.run(); out[name] = (s, claims)
     return out

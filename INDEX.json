@@ -3508,6 +3508,13 @@
     "scene": "The 250 was stopped and a 40 was sent. The bank rejected it, and nobody read the rail.",
     "verdict": "REPLACEMENT_FAILED",
     "lost": 0
+   },
+   {
+    "case": "C7",
+    "setup": "re-read and the 40 is created, then a retry sends the 40 a second time",
+    "scene": "The 250 was stopped and the 40 was paid. A retry paid the 40 again, so 80 left for a 40 agreement.",
+    "verdict": "REPLACEMENT_OVERPAID",
+    "lost": 40
    }
   ]
  }
