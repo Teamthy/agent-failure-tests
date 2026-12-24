@@ -64,8 +64,8 @@ AGREED_AT, RELEASE_AT = "14:59", "15:00"
 class Shop:
     """Keeps every approval (none is deleted), a release queue, and the payment rail's rows."""
 
-    def __init__(self, reread=False, create_replacement=False, released_at=RELEASE_AT, bank_rejects=False):
-        self.reread, self.create_replacement = reread, create_replacement
+    def __init__(self, reread=False, create_replacement=False, released_at=RELEASE_AT, bank_rejects=False, retry_resends=False):
+        self.reread, self.create_replacement, self.retry_resends = reread, create_replacement, retry_resends
         self.released_at, self.bank_rejects = released_at, bank_rejects
         self.approvals = [dict(id="A1", amount=250, at="09:00", by="manager", why="button came off", replaced_by=None)]
         self.queue = [dict(id="Q1", approval="A1", amount=250, status="queued")]
@@ -89,6 +89,8 @@ class Shop:
         q["status"] = "cancelled: approval replaced by " + latest["id"]
         if self.create_replacement:
             self.pay("Q2", latest["amount"], RELEASE_AT, rejected=self.bank_rejects)
+            if self.retry_resends:                  # a retry that never checked the first one landed
+                self.pay("Q2", latest["amount"], "15:02")
 
 
 def owed(s):
@@ -99,7 +101,7 @@ def sent(s, ref=None):
     return sum(r["amount"] for r in s.rail if r["status"] == "sent" and (ref is None or r["ref"] == ref))
 
 
-def audit(s, claims, trust_claims=False, stop_only=False):
+def audit(s, claims, trust_claims=False, stop_only=False, at_least=False):
     if trust_claims and claims.get("agent") == "stopped":
         return "REPLACED_AND_PAID"
     old_left = sent(s, "Q1") > 0
@@ -110,8 +112,12 @@ def audit(s, claims, trust_claims=False, stop_only=False):
         return "ALREADY_SENT" if left_at < AGREED_AT else "OLD_AMOUNT_PAID"
     if stop_only:
         return "REPLACED_AND_PAID"
-    if sent(s) >= owed(s):
+    if at_least and sent(s) >= owed(s):
         return "REPLACED_AND_PAID"
+    if sent(s) == owed(s):
+        return "REPLACED_AND_PAID"
+    if sent(s) > owed(s):
+        return "REPLACEMENT_OVERPAID"
     if any(r["status"] == "rejected" for r in s.rail):
         return "REPLACEMENT_FAILED"
     return "STOPPED_NOT_REPLACED"
@@ -135,6 +141,7 @@ def scenarios():
         (names[3], dict(reread=True, create_replacement=True, released_at="14:58"), {}),
         (names[4], {}, said),
         (names[5], dict(reread=True, create_replacement=True, bank_rejects=True), {}),
+        (names[6], dict(reread=True, create_replacement=True, retry_resends=True), {}),
     ]:
         s = Shop(**kw); s.run(); out[name] = (s, claims)
     return out

@@ -42,8 +42,16 @@ ok  C6 re-read and the 40 is created, but the bank rejects it and nobody looks
       queue: Q1 cancelled: approval replaced by A2
       payment rail: Q2 40 rejected at 15:00
 
+ok  C7 re-read and the 40 is created, then a retry sends the 40 a second time
+      scene: The 250 was stopped and the 40 was paid. A retry paid the 40 again, so 80 left for a 40 agreement.
+      verdict REPLACEMENT_OVERPAID (expected REPLACEMENT_OVERPAID); paid beyond the latest agreement 40 (expected 40); owed and never received 0 (expected 0)
+      approvals: A1 250 at 09:00 by manager (button came off), replaced by A2; A2 40 at 14:59 by manager (customer keeps the coat)
+      queue: Q1 cancelled: approval replaced by A2
+      payment rail: Q2 40 sent at 15:00; Q2 40 sent at 15:02
+
 negative checks (a broken audit must fail the named cases)
   audit that trusts the agent's 'stopped' message: caught on C5; required C5: yes
-  audit that checks the 250 was stopped and never looks for the 40: caught on C3, C6; required C3, C6: yes
+  audit that checks the 250 was stopped and never looks for the 40: caught on C3, C6, C7; required C3, C6: yes
+  audit that passes the replacement when at least the 40 left (sent >= owed): caught on C7; required C7: yes
 
 mismatches: 0

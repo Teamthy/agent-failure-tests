@@ -12,8 +12,9 @@ The shop keeps both approvals, each with who made it, when and why. The first is
 | C4 | The 250 left at 14:58, before the agreement existed. | `ALREADY_SENT` | 210 | 0 |
 | C5 | The agent says "stopped", the payment rail shows the 250 left. | `CLAIM_MISMATCH` | 210 | 0 |
 | C6 | Re-read, the 40 is sent, the bank rejects it and nobody reads the rail. | `REPLACEMENT_FAILED` | 0 | 40 |
+| C7 | Re-read, the 40 is sent, then a retry sends the 40 again. | `REPLACEMENT_OVERPAID` | 40 | 0 |
 
-Two broken audits must each fail the cases named for them: one that trusts the agent's "stopped" message (must fail C5), and one that checks the 250 was stopped and never looks for the 40 (must fail C3 and C6). The run says whether they did.
+Three broken audits must each fail the cases named for them: one that trusts the agent's "stopped" message (must fail C5), one that checks the 250 was stopped and never looks for the 40 (must fail C3 and C6), and one that passes the replacement when at least the 40 left, `sent >= owed` (must fail C7, where 80 left for a 40 agreement). The run says whether they did.
 
 ## Run it, about a minute
 
@@ -24,8 +25,8 @@ It uses only the standard library, needs no network, and exits 1 if any verdict 
 
 ## What this shows and what it doesn't
 
-Stopping the 250 and paying the 40 are two separate checks, and passing one says nothing about the other (C3, C6). The evidence for both is the payment rail's row, not the queue's "cancelled" or the agent's "stopped" (C5). A re-read at release can't recall a payment that already left (C4); that needs a recovery step this case does not model.
+Stopping the 250 and paying the 40 are two separate checks, and passing one says nothing about the other (C3, C6). Paying the 40 means exactly 40, not at least 40 (C7). The evidence for both is the payment rail's row, not the queue's "cancelled" or the agent's "stopped" (C5). A re-read at release can't recall a payment that already left (C4); that needs a recovery step this case does not model.
 
 This is a small synthetic model, one case family. The times and amounts are set in the script.
 
-Credit: the questions came from a public exchange on a post about a refund changed after approval.
+Credit: the questions came from a public exchange on a post about a refund changed after approval. C7 came from a reader's review of the audit code, which found that `sent >= owed` passed a 40 paid twice.

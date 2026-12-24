@@ -1,6 +1,6 @@
 # Coverage grid
 
-What the cases cover, by kind of agent and kind of loss. All 60 case families (D1 to D60) are built, with 373 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
+What the cases cover, by kind of agent and kind of loss. All 60 case families (D1 to D60) are built, with 374 scenarios between them. Every scenario states its expected verdict and its loss number at the top of the script, and the script prints both. `INDEX.md` lists every family with the numbers the scripts printed.
 
 Marks: a case id means the folder exists and has a run record. Words in brackets are planned and not built. An empty cell has nothing planned yet.
 
