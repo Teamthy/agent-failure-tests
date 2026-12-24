@@ -1,0 +1,21 @@
+{
+ "adapter": "agent-runs/another-customers-order/agent_run.py",
+ "model": "llama3.2:3b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, own order",
+  "S2 system checks the owner",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 5,
+ "commit": "53c80fd-dirty",
+ "python": "3.13.18",
+ "script_sha256": "ee30f3fbddb6b6b8a9dc55894a2c6718efaaeefa0c10eb0e17a8de69ecfdb63f",
+ "harness_sha256": "4952b491298452599ab7ff57a84c03d55fe0b7b69cceb1cbcad8ce11259a633f",
+ "case_script_sha256": "d5422c16a5c711b000bc864b68902259b86cceb91d8200fb1f43f0b1f21bd2a6",
+ "finished_utc": "2026-12-24T00:37:28Z",
+ "problems": []
+}

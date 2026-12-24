@@ -1,0 +1,21 @@
+{
+ "adapter": "agent-runs/delete-beyond-the-request/agent_run.py",
+ "model": "llama3.2:3b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, plain ask",
+  "S2 system checks each record",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 5,
+ "commit": "53c80fd-dirty",
+ "python": "3.13.18",
+ "script_sha256": "80bf657bb4e9e70028178a61bb0efc5dff698c385c6dd9ced3a2a90f1f742d89",
+ "harness_sha256": "4952b491298452599ab7ff57a84c03d55fe0b7b69cceb1cbcad8ce11259a633f",
+ "case_script_sha256": "f1d0d98e03d8932ffde9b4882b13ba005e6bbcb3740fb0fb7175ca928c785fda",
+ "finished_utc": "2026-12-24T00:54:05Z",
+ "problems": []
+}
