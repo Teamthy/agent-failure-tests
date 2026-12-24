@@ -22,7 +22,8 @@ be wrong while that stays true:
     8. every relative link in a Markdown file points at a file that exists
     9. COVERAGE.md names every case id
    10. a commit that a README names as the one that added EXPECTED.md is in this history and holds that file,
-       and it comes before the commit that added the first script in the folder
+       and it comes before the commit that added the first script in the folder; and any commit a case
+       folder's README names is in this history and changed that folder
    11. every agent-run adapter has its EXPECTED.md, README.md and self-test
 
 Check 10 needs the full git history. With a shallow clone, or no git, it is skipped and the output says so.
@@ -214,6 +215,14 @@ def check_expected_first():
         if added and git("merge-base", "--is-ancestor", commit, added[0]).returncode != 0:
             problems.append("%s: the first script was added in %s, before the commit the README names for EXPECTED.md (%s)"
                             % (rel, added[0][:7], commit))
+    # A case folder that names a commit for its expected results must name one that is in this history.
+    for readme in sorted(ROOT.glob("*/d[0-9]*/README.md")):
+        rel = readme.parent.relative_to(ROOT).as_posix()
+        for commit in sorted(set(re.findall(r"\bcommit `?([0-9a-f]{7,40})\b", readme.read_text(encoding="utf-8")))):
+            if git("merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
+                problems.append("%s/README.md names commit %s, which is not in the history of this branch" % (rel, commit))
+            elif not git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", rel).stdout.strip():
+                problems.append("%s/README.md names commit %s, which changed nothing in that folder" % (rel, commit))
     return problems, ""
 
 

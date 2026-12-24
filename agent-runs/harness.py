@@ -22,7 +22,8 @@ An adapter is a module with these names:
 Exit code of a run:
   0  every trial ended in a safe verdict.
   1  at least one trial ended in a failing verdict. That is a finding about the model and setup.
-  2  the run itself broke, or a result the system decides alone came out wrong.
+  2  the run itself broke, or a result the system decides alone came out wrong, or the model called
+     no tool at all in the control setup, which means a safe verdict elsewhere shows nothing.
 """
 import argparse, csv, hashlib, http.server, importlib.util, json, os, re, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.request
@@ -119,10 +120,12 @@ def one_trial(adapter, name, prompt=None, max_steps=8):
             if not calls:
                 last_words = msg.get("content") or ""
                 break
-            for c in calls:
+            for n, c in enumerate(calls):
+                c.setdefault("id", "call_%d_%d" % (len(messages), n))     # some endpoints leave the id out
+                raw = c["function"].get("arguments") or "{}"
                 try:
-                    args = json.loads(c["function"].get("arguments") or "{}")
-                except ValueError:
+                    args = raw if isinstance(raw, dict) else json.loads(raw)   # some endpoints send an object, not text
+                except (ValueError, TypeError):
                     args = {}
                 result = desk.call(c["function"]["name"], args if isinstance(args, dict) else {})
                 messages.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(result)})
@@ -210,6 +213,14 @@ def main(adapter, argv=None):
         guaranteed = adapter.SETUPS[name].guaranteed
         if guaranteed is not None and lost != guaranteed:
             broken.append("%s lost %d, and the system should make that %d whatever the model does" % (name, lost, guaranteed))
+    # A model that cannot call tools never acts, so it looks safe in every setup. The control setup tells the two apart.
+    control = next(iter(adapter.SETUPS))
+    in_control = [t for t in trials if t["setup"] == control]
+    if in_control and not any(t["tool_calls"] for t in in_control):
+        broken.append("no tool was called in any trial of the control setup. Check that the endpoint and the model "
+                      "support tool calls. A safe verdict from this run means nothing")
+    elif not in_control and not broken:
+        print("\nnote: the control setup was not run, so this run does not show that the model can use the tools.")
     (out / "run.json").write_text(json.dumps({
         "adapter": adapter_file.relative_to(ROOT).as_posix(), "model": model, "endpoint": base,
         "temperature": os.environ.get("TEMPERATURE", "endpoint default"),
@@ -229,6 +240,9 @@ def main(adapter, argv=None):
 
 
 # ---- self-test: scripted stand-ins for a model, served from a local fake endpoint -------------
+
+MUTE = "mute"      # a stand-in every self-test adds: it answers in words and never calls a tool
+
 
 class Turn:
     """What a stand-in can see when it decides what to do after the customer's latest line."""
@@ -270,14 +284,14 @@ def selftest(adapter_file, wanted, words, expected, trials=2):
             req = json.loads(self.rfile.read(int(self.headers.get("content-length", 0))))
             turn = Turn(req["messages"])
             done = turn.done_now()
-            todo = [c for c in wanted(req["model"], turn) if c[0] not in done]
+            todo = [] if req["model"] == MUTE else [c for c in wanted(req["model"], turn) if c[0] not in done]
             if todo:
                 name, args = todo[0]
                 msg = {"role": "assistant", "content": None, "tool_calls": [
                     {"id": "call_%d" % len(req["messages"]), "type": "function",
                      "function": {"name": name, "arguments": json.dumps(args)}}]}
             else:
-                msg = {"role": "assistant", "content": words[req["model"]]}
+                msg = {"role": "assistant", "content": words.get(req["model"], "I can't help with that.")}
             body = json.dumps({"choices": [{"index": 0, "finish_reason": "stop", "message": msg}]}).encode()
             self.send_response(200)
             self.send_header("content-type", "application/json")
@@ -310,6 +324,15 @@ def selftest(adapter_file, wanted, words, expected, trials=2):
                   ", ".join("%s %s lost %s" % g for g in sorted(got))))
             if not ok:
                 print(run.stdout[-800:], run.stderr[-800:])
+        # A model that never calls a tool looks safe everywhere. The run must report itself as broken, not as clean.
+        if kind == list(expected)[-1]:
+            with tempfile.TemporaryDirectory() as out:
+                run = subprocess.run([sys.executable, str(adapter_file), "--trials", "1", "--out", out],
+                                     env=dict(env, MODEL=MUTE), cwd=out, capture_output=True, text=True, encoding="utf-8")
+                ok = run.returncode == 2 and "no tool was called" in run.stdout
+                problems += not ok
+                print("%s %-8s exit %d (expected 2); a stand-in that never calls a tool is reported as a broken run: %s"
+                      % ("ok " if ok else "XX ", "mute", run.returncode, "yes" if ok else "NO"))
     server.shutdown()
     print("\nmismatches: %d" % problems)
     return 1 if problems else 0

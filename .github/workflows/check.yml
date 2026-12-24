@@ -22,6 +22,8 @@ jobs:
             os: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # check_catalog.py reads the history to see that EXPECTED.md came before the script
 
       - uses: actions/setup-python@v5
         with:
@@ -33,8 +35,45 @@ jobs:
       - name: The case index matches the run records
         run: python scripts/build_index.py --check
 
-      - name: The D1 agent adapter scores three scripted stand-ins as expected
-        run: python agent-runs/payout-change-then-refund/test_agent_run.py
+      - name: Every case folder follows the rules in CONTRIBUTING.md
+        run: python scripts/check_catalog.py
+
+      - name: The catalog checker reports each of eleven deliberate breaks
+        run: python tests/test_check_catalog.py
+
+      - name: Every agent-run adapter scores its scripted stand-ins as expected
+        run: python agent-runs/harness.py --selftest
+
+  other-systems:
+    # macOS and Windows are tried on every change and do not block it. Nothing in the README claims
+    # either system until one of these runs has been read.
+    name: cases on ${{ matrix.os }} (does not block)
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Every case folder matches its hashes and its saved output
+        run: python scripts/run_all.py
+
+      - name: The case index matches the run records
+        run: python scripts/build_index.py --check
+
+      - name: Every case folder follows the rules in CONTRIBUTING.md
+        run: python scripts/check_catalog.py
+
+      - name: Every agent-run adapter scores its scripted stand-ins as expected
+        run: python agent-runs/harness.py --selftest
 
   check:
     runs-on: ubuntu-latest

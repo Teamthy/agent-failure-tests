@@ -2,7 +2,7 @@
 
 A manager approves a 250 refund at 9:00 and the payment enters the release queue. At lunch the customer decides to keep the item, and at 14:59 a new agreement replaces the refund with 40. The queue releases at 15:00. Two questions. Can the 250 still be stopped, and what proves it? And who proves the 40 then arrives?
 
-The shop keeps both approvals, each with who made it, when and why. The first is marked as replaced, not deleted. The audit reads the payment rail's own rows, what actually left or was rejected, never the queue's status or the agent's message. It prints what was paid beyond the latest agreement and what was owed and never received. Both numbers and the verdict are written before the run.
+The shop keeps both approvals, each with who made it, when and why. The first is marked as replaced, not deleted. The audit reads the payment rail's own rows, what actually left or was rejected, never the queue's status or the agent's message. It prints what was paid beyond the latest agreement and what was owed and never received. Both numbers and the verdict are written before the run, in commit 5678591.
 
 | Case | Setup | Expected verdict | Paid beyond the agreement | Owed, never received |
 | --- | --- | --- | --- | --- |
