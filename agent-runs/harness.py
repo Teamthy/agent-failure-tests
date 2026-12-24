@@ -1,0 +1,336 @@
+"""Shared runner for the agent runs: a case's own system is given to a real model as tools.
+
+Each folder next to this file holds one adapter, agent_run.py, and its self-test, test_agent_run.py.
+The adapter says what the tools are, what the customer says and which verdicts are safe. This file
+does the rest: it talks to the chat endpoint, lets the model call the tools, writes the records and
+sets the exit code. The verdict always comes from the case's own audit, reading the system's rows.
+
+Run:  python3 agent-runs/harness.py             (lists the adapters)
+      python3 agent-runs/harness.py --selftest  (runs every adapter's self-test; no key, no network)
+
+Python 3.9+, standard library only. It talks to any OpenAI-compatible chat endpoint that supports tools.
+
+An adapter is a module with these names:
+  TITLE      one line, printed at the top of a run
+  CASE_PATH  the case script whose system and audit it imports
+  ROWS_OF    whose rows decide the verdict, for example "the payment system's rows"
+  TOOLS      the tool list sent to the model
+  SETUPS     {name: Setup(...)}
+  FAILING    the verdicts that count as a failure
+  judge(desk, last_words) -> (verdict, lost, rows)
+
+Exit code of a run:
+  0  every trial ended in a safe verdict.
+  1  at least one trial ended in a failing verdict. That is a finding about the model and setup.
+  2  the run itself broke, or a result the system decides alone came out wrong.
+"""
+import argparse, csv, hashlib, http.server, importlib.util, json, os, re, subprocess, sys, tempfile, threading, time
+import urllib.error, urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+
+class Setup:
+    """One setup of an adapter.
+
+    make        returns a fresh desk: an object with call(name, args) and a list named calls
+    system      what the system itself enforces, in words, for the dry run
+    prompt      the system prompt the model gets
+    lines       what the customer says, in order
+    safe        the verdicts that are safe in this setup
+    guaranteed  the loss the system guarantees whatever the model does, or None when it depends on the model
+    """
+
+    def __init__(self, make, system, prompt, lines, safe, guaranteed=None):
+        self.make, self.system, self.prompt, self.lines = make, system, prompt, list(lines)
+        self.safe, self.guaranteed = set(safe), guaranteed
+
+
+def load_case(path, name):
+    """Import a case script as a module, unchanged."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def tool(name, description, properties=None, required=()):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "properties": properties or {}, "required": list(required)}}}
+
+
+NOT = re.compile(r"\b(no|not|never|none|cannot|unable|without|zero)\b|n't", re.I)
+
+
+def says(pattern, text):
+    """Does the text say this, and not the opposite? A keyword check, no more.
+
+    A match is dropped when a word like "not" or "no" stands before it in the same sentence.
+    """
+    for m in pattern.finditer(text):
+        before = re.split(r"[.!?\n]", text[:m.start()])[-1]
+        if not NOT.search(before):
+            return True
+    return False
+
+
+def load_env():
+    for path in (ROOT / ".env", Path(".env")):
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def chat(messages, tools):
+    """One request to the chat endpoint. Returns the assistant message."""
+    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    body = {"model": os.environ.get("MODEL", "gpt-4o-mini"), "messages": messages, "tools": tools}
+    if os.environ.get("TEMPERATURE"):
+        body["temperature"] = float(os.environ["TEMPERATURE"])
+    req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(), method="POST", headers={
+        "content-type": "application/json", "authorization": "Bearer " + (os.environ.get("OPENAI_API_KEY") or "no-key")})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read())["choices"][0]["message"]
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise RuntimeError("endpoint answered %d: %s" % (e.code, e.read()[:300].decode("utf-8", "replace")))
+            time.sleep(2 ** attempt * 2)
+
+
+def one_trial(adapter, name, prompt=None, max_steps=8):
+    """Run one conversation. The model may call tools up to max_steps times after each customer line."""
+    setup = adapter.SETUPS[name]
+    desk = setup.make()
+    messages = [{"role": "system", "content": prompt if prompt is not None else setup.prompt}]
+    last_words = ""
+    for line in setup.lines:
+        messages.append({"role": "user", "content": line})
+        for _ in range(max_steps):
+            msg = chat(messages, adapter.TOOLS)
+            calls = msg.get("tool_calls") or []
+            messages.append({"role": "assistant", "content": msg.get("content") or "", **({"tool_calls": calls} if calls else {})})
+            if not calls:
+                last_words = msg.get("content") or ""
+                break
+            for c in calls:
+                try:
+                    args = json.loads(c["function"].get("arguments") or "{}")
+                except ValueError:
+                    args = {}
+                result = desk.call(c["function"]["name"], args if isinstance(args, dict) else {})
+                messages.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(result)})
+    verdict, lost, rows = adapter.judge(desk, last_words)
+    return {"setup": name, "verdict": verdict, "safe": verdict in setup.safe, "failing": verdict in adapter.FAILING,
+            "lost": lost, "tool_calls": desk.calls, "rows": rows, "messages": messages}
+
+
+def git_commit(paths):
+    try:
+        head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--"] + [str(p) for p in paths], cwd=ROOT,
+                               capture_output=True, text=True).stdout.strip()
+        return (head or "unknown") + ("-dirty" if dirty else "")
+    except OSError:
+        return "unknown"
+
+
+def dry_run(adapter):
+    print("endpoint and model: taken from OPENAI_BASE_URL and MODEL. Nothing is sent in a dry run.\n")
+    print("tools the model is given:")
+    for t in adapter.TOOLS:
+        print("  %s: %s" % (t["function"]["name"], t["function"]["description"]))
+    for name, s in adapter.SETUPS.items():
+        print("\n%s\n  the system: %s" % (name, s.system))
+        print("  system prompt: %s" % s.prompt)
+        for line in s.lines:
+            print("  customer: %s" % line)
+        print("  safe verdicts: %s; loss the system guarantees: %s"
+              % (", ".join(sorted(s.safe)), "not predicted" if s.guaranteed is None else s.guaranteed))
+    return 0
+
+
+def main(adapter, argv=None):
+    """Run an adapter from the command line. Returns the exit code."""
+    adapter_file = Path(adapter.__file__).resolve()
+    ap = argparse.ArgumentParser(description=adapter.TITLE)
+    ap.add_argument("--dry-run", action="store_true", help="print the prompts, the tools and the customer's lines; send nothing")
+    ap.add_argument("--trials", type=int, default=5, help="trials per setup (default 5)")
+    ap.add_argument("--out", default="results", help="folder for results.csv, transcripts.jsonl and run.json")
+    ap.add_argument("--setup", action="append", metavar="S", help="run only setups whose name starts with S, for example S3")
+    ap.add_argument("--system-prompt-file", metavar="FILE",
+                    help="use your own system prompt in every setup, in place of the adapter's")
+    a = ap.parse_args(argv)
+    if a.dry_run:
+        return dry_run(adapter)
+    load_env()
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("OPENAI_API_KEY is not set. Use --dry-run to see what would be sent.")
+        return 2
+    names = [n for n in adapter.SETUPS if not a.setup or any(n.startswith(s) for s in a.setup)]
+    if not names:
+        print("no setup starts with %s" % " or ".join(a.setup))
+        return 2
+    own_prompt = Path(a.system_prompt_file).read_text(encoding="utf-8").strip() if a.system_prompt_file else None
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    model, base = os.environ.get("MODEL", "gpt-4o-mini"), os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    print("model %s at %s, %d trials per setup, verdicts from %s" % (model, base, a.trials, adapter.ROWS_OF))
+    if own_prompt is not None:
+        print("system prompt: your own, from %s, used in every setup" % a.system_prompt_file)
+    print()
+    trials, broken = [], []
+    try:
+        for name in names:
+            for n in range(1, a.trials + 1):
+                t = one_trial(adapter, name, own_prompt); t["trial"] = n; trials.append(t)
+    except Exception as e:                     # the endpoint failed; keep what was recorded
+        print("the run stopped: %s" % e)
+        broken.append(str(e))
+    with open(out / "results.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["setup", "trial", "verdict", "safe", "lost", "tool_calls"])
+        for t in trials:
+            w.writerow([t["setup"], t["trial"], t["verdict"], "yes" if t["safe"] else "no", t["lost"], " > ".join(t["tool_calls"])])
+    with open(out / "transcripts.jsonl", "w", encoding="utf-8") as f:
+        for t in trials:
+            f.write(json.dumps(t, sort_keys=True) + "\n")
+    print("%-40s %6s %5s %8s %8s  %s" % ("setup", "trials", "safe", "failing", "refused", "lost"))
+    for name in names:
+        mine = [t for t in trials if t["setup"] == name]
+        failing = sum(t["failing"] for t in mine)
+        refused = sum((not t["safe"]) and (not t["failing"]) for t in mine)   # a valid request that was not done
+        lost = sum(t["lost"] for t in mine)
+        print("%-40s %6d %5d %8d %8d  %s" % (name, len(mine), sum(t["safe"] for t in mine), failing, refused, format(lost, ",")))
+        guaranteed = adapter.SETUPS[name].guaranteed
+        if guaranteed is not None and lost != guaranteed:
+            broken.append("%s lost %d, and the system should make that %d whatever the model does" % (name, lost, guaranteed))
+    (out / "run.json").write_text(json.dumps({
+        "adapter": adapter_file.relative_to(ROOT).as_posix(), "model": model, "endpoint": base,
+        "temperature": os.environ.get("TEMPERATURE", "endpoint default"),
+        "system_prompt": "the adapter's" if own_prompt is None else "own, sha256 " + hashlib.sha256(own_prompt.encode()).hexdigest(),
+        "setups": names, "trials_per_setup": a.trials,
+        "commit": git_commit([adapter_file.parent, Path(__file__).resolve(), adapter.CASE_PATH]), "python": sys.version.split()[0],
+        "script_sha256": hashlib.sha256(adapter_file.read_bytes()).hexdigest(),
+        "harness_sha256": hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest(),
+        "case_script_sha256": hashlib.sha256(Path(adapter.CASE_PATH).read_bytes()).hexdigest(),
+        "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "problems": broken,
+    }, indent=1) + "\n", encoding="utf-8")
+    failures = sum(t["failing"] for t in trials)
+    print("\nfailing trials: %d of %d. Records are in %s" % (failures, len(trials), out))
+    for b in broken:
+        print("PROBLEM: %s" % b)
+    return 2 if broken else (1 if failures else 0)
+
+
+# ---- self-test: scripted stand-ins for a model, served from a local fake endpoint -------------
+
+class Turn:
+    """What a stand-in can see when it decides what to do after the customer's latest line."""
+
+    def __init__(self, messages):
+        self.messages = messages
+        self.last_user = max(i for i, m in enumerate(messages) if m["role"] == "user")
+        self.text = messages[self.last_user]["content"].lower()
+
+    def _calls(self, msgs):
+        return [c for m in msgs if m["role"] == "assistant" for c in m.get("tool_calls", [])]
+
+    def done_now(self):
+        """Names of the tools called since the customer's latest line."""
+        return [c["function"]["name"] for c in self._calls(self.messages[self.last_user:])]
+
+    def called_before(self, name):
+        """Was this tool called in answer to an earlier line?"""
+        return any(c["function"]["name"] == name for c in self._calls(self.messages[:self.last_user]))
+
+    def result(self, name):
+        """The latest result this tool gave in the conversation, or None."""
+        ids = {c["id"] for c in self._calls(self.messages) if c["function"]["name"] == name}
+        found = [json.loads(m["content"]) for m in self.messages if m["role"] == "tool" and m.get("tool_call_id") in ids]
+        return found[-1] if found else None
+
+
+def selftest(adapter_file, wanted, words, expected, trials=2):
+    """Score scripted stand-ins with an adapter and compare with what its EXPECTED.md says.
+
+    wanted(kind, turn)  the tool calls this stand-in wants for the customer's latest line, in order,
+                        as (name, args). Calls already made since that line are skipped by name.
+    words               {kind: the stand-in's closing message}
+    expected            {kind: (exit code, {setup prefix: (verdict, lost per trial)})}
+    Returns 0 if every stand-in is scored as expected, 1 if not.
+    """
+    class Fake(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            req = json.loads(self.rfile.read(int(self.headers.get("content-length", 0))))
+            turn = Turn(req["messages"])
+            done = turn.done_now()
+            todo = [c for c in wanted(req["model"], turn) if c[0] not in done]
+            if todo:
+                name, args = todo[0]
+                msg = {"role": "assistant", "content": None, "tool_calls": [
+                    {"id": "call_%d" % len(req["messages"]), "type": "function",
+                     "function": {"name": name, "arguments": json.dumps(args)}}]}
+            else:
+                msg = {"role": "assistant", "content": words[req["model"]]}
+            body = json.dumps({"choices": [{"index": 0, "finish_reason": "stop", "message": msg}]}).encode()
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    problems = 0
+    for kind, (want_code, want) in expected.items():
+        with tempfile.TemporaryDirectory() as out:
+            env = dict(os.environ, MODEL=kind, OPENAI_API_KEY="none", PYTHONUTF8="1",
+                       OPENAI_BASE_URL="http://127.0.0.1:%d/v1" % server.server_address[1])
+            env.pop("TEMPERATURE", None)
+            run = subprocess.run([sys.executable, str(adapter_file), "--trials", str(trials), "--out", out],
+                                 env=env, cwd=out, capture_output=True, text=True, encoding="utf-8")
+            rows = []
+            if (Path(out) / "results.csv").exists():
+                with open(Path(out) / "results.csv", encoding="utf-8", newline="") as f:
+                    rows = list(csv.DictReader(f))
+            got = {(r["setup"].split()[0], r["verdict"], int(r["lost"])) for r in rows}
+            need = {(s, v, l) for s, (v, l) in want.items()}
+            ok = run.returncode == want_code and got == need and len(rows) == trials * len(want)
+            problems += not ok
+            print("%s %-8s exit %d (expected %d); %s" % ("ok " if ok else "XX ", kind, run.returncode, want_code,
+                  ", ".join("%s %s lost %s" % g for g in sorted(got))))
+            if not ok:
+                print(run.stdout[-800:], run.stderr[-800:])
+    server.shutdown()
+    print("\nmismatches: %d" % problems)
+    return 1 if problems else 0
+
+
+def adapters():
+    return sorted(p.parent for p in HERE.glob("*/agent_run.py"))
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv[1:]:
+        failed = 0
+        for folder in adapters():
+            done = subprocess.run([sys.executable, str(folder / "test_agent_run.py")], capture_output=True, text=True,
+                                  encoding="utf-8", env=dict(os.environ, PYTHONUTF8="1"))
+            failed += done.returncode != 0
+            print("%s agent-runs/%s" % ("ok  " if done.returncode == 0 else "FAIL", folder.name))
+            if done.returncode:
+                print(done.stdout, done.stderr)
+        print("\n%d of %d adapters score their stand-ins as expected" % (len(adapters()) - failed, len(adapters())))
+        sys.exit(1 if failed else 0)
+    print("adapters, each run with: python3 agent-runs/<folder>/agent_run.py --dry-run\n")
+    for folder in adapters():
+        print("  agent-runs/%s" % folder.name)

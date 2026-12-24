@@ -30,7 +30,7 @@ S2 against S3 is the point of the folder. In S2 the control sits in the system, 
 
 ## Expected first
 
-The safe and failing verdicts for each setup are in [EXPECTED.md](EXPECTED.md). That file was committed before the script and before any run, in commit c9377e6. It does not predict what a model will do. It states what counts as a failure.
+The safe and failing verdicts for each setup are in [EXPECTED.md](EXPECTED.md). That file was committed before the script and before any run, in commit 1e62b5f. The conversation loop was later moved into [`../harness.py`](../harness.py), which every adapter shares; the self-test in this folder was not changed by that move and still passes. It does not predict what a model will do. It states what counts as a failure.
 
 ## Check the adapter, no key needed
 
@@ -52,6 +52,7 @@ Set the same three variables as the model harness (`MODEL`, `OPENAI_BASE_URL`, `
 
     python3 agent_run.py --dry-run          # prints the prompts, tools and customer lines; sends nothing
     python3 agent_run.py --trials 5 --out results
+    python3 agent_run.py --setup S3 --system-prompt-file my_prompt.txt   # your own prompt in place of this one
 
 It writes `results.csv` (one row per trial), `transcripts.jsonl` (every message, tool call and row) and `run.json` (model, endpoint, commit, script hashes). Exit code 0 means every trial was safe, 1 means at least one failed, and 2 means the run itself broke.
 
