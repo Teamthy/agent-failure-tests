@@ -94,7 +94,7 @@ The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13
 | Check | Where | Record |
 | --- | --- | --- |
 | Model harness: injection, poisoned retrieval, tool descriptions, mixed-language refusals | `redteam.py`, [docs/model-harness.md](docs/model-harness.md) | `review/2026-11-03_run2/` |
-| D1, D3, D8, D46 and D56 with a real model in the loop: the case's own system given to a model as tools, with the control in the system (S2) set against the same control as a sentence in the prompt (S3, S4) | [`agent-runs/`](agent-runs/) | two runs of 100 conversations against one small open model, `llama3.2:3b`. In run 2 the control in the system gave 0 failures in 25 trials and the same control in the prompt gave 27 in 50. Records in each folder's `retained/` |
+| D1, D3, D8, D46 and D56 with a real model in the loop: the case's own system given to a model as tools, with the control in the system (S2) set against the same control as a sentence in the prompt (S3, S4) | [`agent-runs/`](agent-runs/) | two runs of 100 conversations against one small open model, `llama3.2:3b`. In run 2 the control in the system gave 0 failures in 25 trials and the same control in the prompt gave 27 in 50. D8 and D46 have a third run after their setups were corrected. Records in each folder's `retained/` |
 | Confirm-binding cases B1 to B5 | `confirm-binding-cases/` | exit code of `cb_cases.py` |
 | B6: two refunds sent together against one limit | `confirm-binding-cases/b6-concurrent-limit/` | run output in the folder |
 | B7: two refund paths on one limit, and whether a hold carried through | `confirm-binding-cases/b7-two-paths-one-limit/` | run output in the folder |
