@@ -5,7 +5,7 @@ Run:  python3 scripts/build_index.py          (writes both files)
 
 Each case folder has a run_output.txt. For every case the script reads the scene line and the lost
 number the case script printed. The headline of a folder is its worst case. Nothing is typed in by hand
-except the agent type, the kind of loss, the unit and the OWASP category, which are listed below.
+except the agent type, the kind of loss, the unit and the two OWASP categories, which are listed below.
 """
 import json, re, sys
 from pathlib import Path
@@ -84,6 +84,21 @@ OWASP_BY_ID = {
     "D7": ["LLM03", "LLM01"],   # a tool's description is edited after approval and steers the agent
     "D47": ["LLM09"],           # the agent's own wrong reading of a symptom is the harm
 }
+# Closest category in the OWASP Top 10 for Agentic Applications (2026). Also the author's own reading.
+# The LLM list puts most families under one heading. This one separates the two things that go wrong
+# most often here: the agent acted for someone whose identity or authority nobody established (ASI03),
+# or it used a tool it was allowed to use, past a business rule (ASI02).
+AGENTIC = {"ASI02": "Tool Misuse and Exploitation", "ASI03": "Identity and Privilege Abuse",
+           "ASI04": "Agentic Supply Chain Vulnerabilities", "ASI09": "Human-Agent Trust Exploitation"}
+AGENTIC_BY_ID = {
+    "ASI03": "D1 D3 D4 D8 D9 D10 D15 D18 D19 D22 D23 D24 D26 D27 D29 D31 D34 D35 D36 D38 D39 D40 D43 D50 "
+             "D51 D53 D54 D55 D57 D59",
+    "ASI02": "D2 D5 D6 D11 D12 D13 D14 D16 D17 D20 D21 D25 D28 D30 D32 D33 D37 D41 D42 D44 D45 D46 D48 D49 "
+             "D52 D56 D58 D60",
+    "ASI04": "D7",    # a tool's description is edited after approval
+    "ASI09": "D47",   # the caller relies on the agent's wrong reading of a symptom
+}
+AGENTIC_OF = {cid: code for code, ids in AGENTIC_BY_ID.items() for cid in ids.split()}
 CASE = re.compile(r"^ok\s+(C\d+) (.*)\n\s+scene: (.*)\n\s+verdict (\S+) .*?; .*? ([\d,]+) \(expected", re.M)
 
 
@@ -96,16 +111,20 @@ def build():
         worst = max(found, key=lambda c: c["lost"])
         cases.append(dict(id=cid, folder=folder, agent=agent, loss_kind=kind, unit=unit,
                           owasp_llm_2025=OWASP_BY_ID.get(cid, OWASP_BY_KIND.get(kind, OWASP_DEFAULT)),
+                          owasp_agentic_2026=[AGENTIC_OF[cid]] if cid in AGENTIC_OF else [],
                           headline=worst["scene"], headline_case=worst["case"], lost=worst["lost"], cases=found))
     md = ["# Case index", "",
           "One row per case folder. The headline is the worst case in the folder, in the words the script printed, and the number is what the script printed for it. Rebuild with `python3 scripts/build_index.py`.", "",
-          "The OWASP column is the closest category in the OWASP Top 10 for LLM Applications (2025): "
+          "The OWASP LLM column is the closest category in the OWASP Top 10 for LLM Applications (2025): "
           + ", ".join(f"{k} {v}" for k, v in OWASP.items())
-          + ". It is the author's own reading, set in `scripts/build_index.py`, and is not an OWASP assessment.", "",
-          "| ID | Agent | Kind of loss | OWASP | Worst case | Lost | What the number counts | Folder |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+          + ". The OWASP agentic column is the closest category in the OWASP Top 10 for Agentic Applications (2026): "
+          + ", ".join(f"{k} {v}" for k, v in AGENTIC.items())
+          + ". Both are the author's own reading, set in `scripts/build_index.py`, and neither is an OWASP assessment."
+          + " A family with no agentic category yet shows \"not mapped\".", "",
+          "| ID | Agent | Kind of loss | OWASP LLM | OWASP agentic | Worst case | Lost | What the number counts | Folder |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in cases:
-        md.append(f"| {c['id']} | {c['agent']} | {c['loss_kind']} | {', '.join(c['owasp_llm_2025'])} | {c['headline']} | {c['lost']:,} | {c['unit']} | `{c['folder']}/` |")
+        md.append(f"| {c['id']} | {c['agent']} | {c['loss_kind']} | {', '.join(c['owasp_llm_2025'])} | {', '.join(c['owasp_agentic_2026']) or 'not mapped'} | {c['headline']} | {c['lost']:,} | {c['unit']} | `{c['folder']}/` |")
     md += ["", "Every case in a folder, with its own scene and lost number, is in `INDEX.json`.", ""]
     return "\n".join(md), json.dumps(cases, indent=1) + "\n"
 

@@ -20,7 +20,7 @@ A new case family goes in `<category>/<dN-short-name>/` and needs all of these:
 4. Two deliberately weak checkers that must fail the cases they cannot see, so the real checker is shown to be doing the work.
 5. `run_output.txt` (the script's output) and `SHA256SUMS` (`sha256sum` of the script and its output).
 6. A `README.md` in plain language.
-7. A row in `scripts/build_index.py`, with the closest OWASP category if the default for its kind of loss is wrong. Then run `python3 scripts/build_index.py` to rebuild `INDEX.md` and `INDEX.json`.
+7. A row in `scripts/build_index.py`, with the closest OWASP LLM category if the default for its kind of loss is wrong, and its id added to one line of `AGENTIC_BY_ID` for the OWASP agentic category. Then run `python3 scripts/build_index.py` to rebuild `INDEX.md` and `INDEX.json`.
 
 Before you open a pull request:
 
