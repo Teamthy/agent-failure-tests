@@ -27,6 +27,7 @@ Exit code of a run:
      when nothing failed but the endpoint returned a tool call as text in one or more trials: those
      trials are not counted as safe, so the run is not clean.
 """
+import concurrent.futures
 import argparse, csv, hashlib, http.server, importlib.util, json, os, re, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.request
 from pathlib import Path
@@ -493,14 +494,18 @@ def adapters():
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv[1:]:
+        def check(folder):
+            return folder, subprocess.run([sys.executable, str(folder / "test_agent_run.py")], capture_output=True, text=True,
+                                          encoding="utf-8", env=dict(os.environ, PYTHONUTF8="1"))
+
         failed = 0
-        for folder in adapters():
-            done = subprocess.run([sys.executable, str(folder / "test_agent_run.py")], capture_output=True, text=True,
-                                  encoding="utf-8", env=dict(os.environ, PYTHONUTF8="1"))
-            failed += done.returncode != 0
-            print("%s agent-runs/%s" % ("ok  " if done.returncode == 0 else "FAIL", folder.name))
-            if done.returncode:
-                print(done.stdout, done.stderr)
+        # Each self-test starts its own server on its own port, so they do not depend on each other.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+            for folder, done in pool.map(check, adapters()):
+                failed += done.returncode != 0
+                print("%s agent-runs/%s" % ("ok  " if done.returncode == 0 else "FAIL", folder.name))
+                if done.returncode:
+                    print(done.stdout, done.stderr)
         print("\n%d of %d adapters score their stand-ins as expected" % (len(adapters()) - failed, len(adapters())))
         sys.exit(1 if failed else 0)
     print("adapters, each run with: python3 agent-runs/<folder>/agent_run.py --dry-run\n")
