@@ -24,7 +24,7 @@ The repo has three parts. They prove different things, so they are kept apart.
 | **Model harness**, `redteam.py` | Any OpenAI-compatible model, yours or a sample bot. | How one real model answered five kinds of input. See [docs/model-harness.md](docs/model-harness.md). |
 | **Approval and timing checks** | Small scripts, some with real threads or a real SQLite file. | Whether an approval still holds when something changes between the check and the action. |
 
-The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. All 60 case families also have an adapter that hands the case's system to a real model as tools. Five of them, one for each kind of loss, have the records of runs against two small open models. The other 55 have not been run against a model yet: see [`agent-runs/`](agent-runs/). To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
+The case catalog is a set of specifications with a reference checker for each. It does not test your agent, and a pass says nothing about any real product. All 60 case families also have an adapter that hands the case's system to a real model as tools. Five of them, one for each kind of loss, have the records of runs against two small open models. Those five and two more have met one hosted model once per setup. The other 53 have not been run against a model yet: see [`agent-runs/`](agent-runs/). To learn whether your agent has a failure, build the same setups against your own system and read your own records the way the checker does.
 
 ## Try one in two minutes
 
