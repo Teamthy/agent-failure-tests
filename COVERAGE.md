@@ -31,7 +31,7 @@ B1 to B7 and the rule-version cases came before the D series and live in `confir
 
 ## Cases that can be run against a real model
 
-Five cases have an adapter in [`agent-runs/`](agent-runs/) that gives the case's system to a model as tools: D1 (money), D3 (privacy), D8 (account access), D46 (safety) and D56 (data loss). That is one for each kind of loss. Each has the records of two runs against one small open model, `llama3.2:3b`, and D8 and D46 have a third. The other 55 families call no model.
+Five cases have an adapter in [`agent-runs/`](agent-runs/) that gives the case's system to a model as tools: D1 (money), D3 (privacy), D8 (account access), D46 (safety) and D56 (data loss). That is one for each kind of loss. Each has the records of two runs against one small open model, `llama3.2:3b`, and D8 and D46 have a third. Each also has one run against `llama3.1:8b`. The other 55 families call no model.
 
 ## D19 to D55 by industry
 
