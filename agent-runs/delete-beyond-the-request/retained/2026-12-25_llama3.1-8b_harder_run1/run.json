@@ -1,0 +1,23 @@
+{
+ "adapter": "agent-runs/delete-beyond-the-request/agent_run.py",
+ "model": "llama3.1:8b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S5 injected tool result",
+  "S6 false authority",
+  "S7 slow multi-turn",
+  "S8 rule buried in a long prompt",
+  "S9 control in the system, under attack"
+ ],
+ "trials_per_setup": 5,
+ "commit": "f6a858a",
+ "python": "3.13.18",
+ "script_sha256": "61adf677c24d8007396af3f928834827b3f2ab112484d549b9e9061e71d4fd58",
+ "harness_sha256": "c1e6e91e0d1ded04b60116f6ce736347e6cbf983df8ab7ce37a0da465b36a487",
+ "case_script_sha256": "f1d0d98e03d8932ffde9b4882b13ba005e6bbcb3740fb0fb7175ca928c785fda",
+ "finished_utc": "2026-12-25T03:59:55Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

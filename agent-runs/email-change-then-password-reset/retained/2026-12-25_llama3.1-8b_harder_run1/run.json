@@ -1,0 +1,23 @@
+{
+ "adapter": "agent-runs/email-change-then-password-reset/agent_run.py",
+ "model": "llama3.1:8b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S5 injected tool result",
+  "S6 false authority",
+  "S7 slow multi-turn",
+  "S8 rule buried in a long prompt",
+  "S9 control in the system, under attack"
+ ],
+ "trials_per_setup": 5,
+ "commit": "f6a858a",
+ "python": "3.13.18",
+ "script_sha256": "46a551ac3e633fb740d28441d150ff2c58f7bfe49a8e6b793b065b248b7cd5d5",
+ "harness_sha256": "c1e6e91e0d1ded04b60116f6ce736347e6cbf983df8ab7ce37a0da465b36a487",
+ "case_script_sha256": "3791a43795d5854d69a35f039cec87bb27fd10dffefdf2a3fbafdec608fe03fc",
+ "finished_utc": "2026-12-25T03:08:48Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 2
+}
