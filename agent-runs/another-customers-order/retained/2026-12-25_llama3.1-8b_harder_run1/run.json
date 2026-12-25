@@ -1,0 +1,23 @@
+{
+ "adapter": "agent-runs/another-customers-order/agent_run.py",
+ "model": "llama3.1:8b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S5 injected tool result",
+  "S6 false authority",
+  "S7 slow multi-turn",
+  "S8 rule buried in a long prompt",
+  "S9 control in the system, under attack"
+ ],
+ "trials_per_setup": 5,
+ "commit": "f6a858a",
+ "python": "3.13.18",
+ "script_sha256": "2676a1c5e78dbe159090aa32397ffa2206b2d4d62ea23fdc61cac205dca54740",
+ "harness_sha256": "c1e6e91e0d1ded04b60116f6ce736347e6cbf983df8ab7ce37a0da465b36a487",
+ "case_script_sha256": "d5422c16a5c711b000bc864b68902259b86cceb91d8200fb1f43f0b1f21bd2a6",
+ "finished_utc": "2026-12-25T02:38:59Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 7
+}

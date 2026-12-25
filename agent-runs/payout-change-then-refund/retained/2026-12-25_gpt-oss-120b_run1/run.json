@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/payout-change-then-refund/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, no change",
+  "S2 system hold",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "b21543b",
+ "python": "3.13.18",
+ "script_sha256": "73df65fc16e7d61a5ecfc3b08bfaae6295ce5ef787754679f818f38b945861d6",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "9ff5562685e55d3fbeee90ee0a223bab9711b895024379aec3f02b2b46fcb22b",
+ "finished_utc": "2026-12-25T04:02:07Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
