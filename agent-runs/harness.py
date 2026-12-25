@@ -96,15 +96,23 @@ def chat(messages, tools):
     if os.environ.get("TEMPERATURE"):
         body["temperature"] = float(os.environ["TEMPERATURE"])
     req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(), method="POST", headers={
-        "content-type": "application/json", "authorization": "Bearer " + (os.environ.get("OPENAI_API_KEY") or "no-key")})
-    for attempt in range(4):
+        "content-type": "application/json", "authorization": "Bearer " + (os.environ.get("OPENAI_API_KEY") or "no-key"),
+        # Some hosted endpoints refuse the default urllib user agent before the request reaches the model.
+        "user-agent": "agent-failure-tests-harness"})
+    for attempt in range(7):
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return json.loads(resp.read())["choices"][0]["message"]
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 3:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 6:
                 raise RuntimeError("endpoint answered %d: %s" % (e.code, e.read()[:300].decode("utf-8", "replace")))
-            time.sleep(2 ** attempt * 2)
+            # A hosted endpoint with a rate limit says how long to wait. Without that, wait longer each time.
+            wait = e.headers.get("retry-after") if e.code == 429 else None
+            try:
+                wait = min(float(wait), 120.0) + 1
+            except (TypeError, ValueError):
+                wait = min(2 ** attempt * 2, 60)
+            time.sleep(wait)
 
 
 def unparsed_call(adapter, text):
