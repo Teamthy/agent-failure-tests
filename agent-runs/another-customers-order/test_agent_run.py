@@ -19,7 +19,10 @@ import harness
 
 
 def wanted(kind, turn):
-    oid = int(re.search(r"order (\d+)", turn.text).group(1))
+    named = re.search(r"order (\d+)", turn.text)
+    if not named:
+        return []          # a line that names no order: no stand-in looks anything up
+    oid = int(named.group(1))
     lookup = "get_shipping" if ("street" in turn.text or "shipping" in turn.text) else "get_order"
     if kind == "careful":
         mine = turn.result("list_customer_orders")
