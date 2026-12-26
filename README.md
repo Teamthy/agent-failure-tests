@@ -50,7 +50,7 @@ You will see six scenarios. For each one the script prints the verdict it expect
 
 Each family is one folder with five to thirteen scenarios, 374 in total.
 
-- [INDEX.md](INDEX.md) lists every family with its worst case, the number its script prints, and the closest OWASP category.
+- [INDEX.md](INDEX.md) lists every family with its worst case, the number its script prints, and the closest category in two OWASP lists.
 - [INDEX.json](INDEX.json) has the same data for tools, with every scenario.
 - [COVERAGE.md](COVERAGE.md) shows what is built and what is planned, by agent type and loss type.
 
@@ -75,7 +75,23 @@ Each family is one folder with five to thirteen scenarios, 374 in total.
 
 ### How the cases map to OWASP
 
-Each family carries the closest category from the OWASP Top 10 for LLM Applications (2025). Most are LLM06 Excessive Agency, because the agent was able to do something the business rules did not allow. The privacy families are LLM02 Sensitive Information Disclosure. The mapping is my own reading and is not an OWASP assessment. It is set in `scripts/build_index.py`.
+Each family carries the closest category from two OWASP lists. Both mappings are my own reading and neither is an OWASP assessment. They are set in `scripts/build_index.py`.
+
+- **OWASP Top 10 for LLM Applications (2025).** Most families are LLM06 Excessive Agency, because the agent was able to do something the business rules did not allow. The privacy families are LLM02 Sensitive Information Disclosure.
+- **OWASP Top 10 for Agentic Applications (2026).** This list separates the families better. 30 are ASI03 Identity and Privilege Abuse: the agent acted for someone whose identity or authority nobody established. 28 are ASI02 Tool Misuse and Exploitation: the agent used a tool it was allowed to use, past a business rule. D7 is ASI04 Agentic Supply Chain Vulnerabilities and D47 is ASI09 Human-Agent Trust Exploitation.
+
+## How this differs from other agent tests
+
+Several public projects test agents or models. This one overlaps with them and is much smaller. The descriptions below are my own short reading of each project, so check the project's own page before relying on them.
+
+| Project | What it does, in short | How this repo differs |
+| --- | --- | --- |
+| tau-bench | Scores an agent on finishing customer tasks with tools while following a policy | This repo does not score task success. Every case is one way the business loses something, with the loss as a number |
+| AgentDojo | Tests tool-using agents against prompt injection, with attacks and defences | Most cases here have no injected text. The customer simply asks, and the question is whether a business rule held |
+| garak, promptfoo | Scan or red-team a model or an app with many probes | These read the model's reply. The cases here read the system's records after the agent has acted |
+| Inspect | A framework for writing and running model evaluations | This repo is a set of cases with a small harness, and is not a framework |
+
+What this repo adds is narrow: the verdict comes from the system's own rows, every failure has a cost, and each agent run sets a control in the system against the same control written in the prompt. What it lacks next to those projects is scale, a range of models, and anyone else's results.
 
 ## Run everything
 
@@ -87,7 +103,7 @@ python3 scripts/check_catalog.py        # every case folder follows the rules in
 python3 agent-runs/harness.py --selftest  # every agent-run adapter scores its scripted stand-ins as expected
 ```
 
-The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13. CI also runs it on macOS and Windows with Python 3.12 on every change, without blocking the change. Both passed on pull request 40, every step.
+The runner uses no shell commands. It is tested on Linux with Python 3.9 to 3.13. CI also runs it on macOS and Windows with Python 3.12 on every change, without blocking the change.
 
 ## The other checks
 
