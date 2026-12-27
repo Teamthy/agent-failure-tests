@@ -2,7 +2,7 @@
 
 This is a small kit for the piece "Freeze the criteria before the pilot starts". It needs Python 3.8 or later and nothing else, so there's nothing to install.
 
-Everything in it is illustrative. Returns assistant, orders and customers are all invented.
+A returns assistant I built so anyone can rerun the check, with its own sample orders and customers.
 
 ## Run the demo, about five minutes
 
