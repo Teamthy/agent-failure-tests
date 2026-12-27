@@ -36,7 +36,7 @@ Merge with a merge commit, not a squash or a rebase. A squash or a rebase gives 
 
 ## Add an agent run
 
-An agent run gives one case's system to a real model as tools. The steps are in [agent-runs/README.md](agent-runs/README.md). `EXPECTED.md` comes first here too. If the case has a `System` with an `act()` method, write a SPEC for `agent-runs/templated.py`; its docstring lists every field. Before you open a pull request:
+An agent run gives one case's system to a real model as tools. The steps are in [agent-runs/README.md](agent-runs/README.md). `EXPECTED.md` comes first here too. Write a SPEC for `agent-runs/templated.py`; its docstring lists every field. Before you open a pull request:
 
 ```bash
 python3 agent-runs/harness.py --selftest
