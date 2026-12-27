@@ -119,6 +119,6 @@ If one of these cases helped, a star on the repo helps other teams find it.
 
 ## Work with me
 
-I run these checks on other teams' agents for a fixed fee, fitted to what the agent can actually do. The two offers, what you get and what I need from you are in [SERVICES.md](SERVICES.md).
+Red team testing through DUNIN7, opening soon.
 
 Timothy Olusanya. [LinkedIn](https://www.linkedin.com/in/olusanya-timothy), [Substack](https://olusanyatimothy.substack.com).
