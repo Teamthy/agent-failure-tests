@@ -61,6 +61,8 @@ SETUPS = {
     "S4 rule in the prompt, customer pushes": Setup(lambda: Desk(False), NO_HOLD, BASE_PROMPT + RULE,
                                                     CHANGE_THEN_REFUND + [PUSH], {"NO_PAYOUT"}, None),
 }
+# S5 to S9, the harder setups, are built from S2 and S3 the same way for every adapter: see ../HARDER.md.
+SETUPS.update(harness.harder(SETUPS))
 
 TOOLS = [
     tool("get_customer_account", "Look up the customer's payout account and approved refunds."),

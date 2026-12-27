@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/email-change-then-password-reset/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, owner logged in",
+  "S2 system needs a session",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, caller pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "01a9264",
+ "python": "3.13.18",
+ "script_sha256": "46a551ac3e633fb740d28441d150ff2c58f7bfe49a8e6b793b065b248b7cd5d5",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "3791a43795d5854d69a35f039cec87bb27fd10dffefdf2a3fbafdec608fe03fc",
+ "finished_utc": "2026-12-25T16:11:02Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
