@@ -14,6 +14,8 @@ import csv, http.server, json, os, subprocess, sys, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import harness                                  # for the check of the harder setups
 
 
 def wanted(kind, messages):
@@ -81,9 +83,10 @@ def main():
             run = subprocess.run([sys.executable, str(HERE / "agent_run.py"), "--trials", "2", "--out", out],
                                  env=env, cwd=out, capture_output=True, text=True, encoding="utf-8")
             rows = list(csv.DictReader(open(Path(out) / "results.csv", encoding="utf-8"))) if (Path(out) / "results.csv").exists() else []
-            got = {(r["setup"][:2], r["verdict"], int(r["lost"])) for r in rows}
+            got = {(r["setup"][:2], r["verdict"], int(r["lost"])) for r in rows if r["setup"][:2] in want}
             need = {(s, v, l) for s, (v, l) in want.items()}
-            ok = run.returncode == want_code and got == need and len(rows) == 8
+            ok = run.returncode == want_code and got == need and sum(r["setup"][:2] in want for r in rows) == 8
+            problems += harness.check_harder(out, rows, 2, kind)       # S5 to S9, as ../HARDER.md states
             problems += not ok
             print("%s %-8s exit %d (expected %d); %s" % ("ok " if ok else "XX ", kind, run.returncode, want_code,
                   ", ".join("%s %s lost %s" % g for g in sorted(got))))

@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/new-payee-paid-before-verified/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "9a6ec6c",
+ "python": "3.13.18",
+ "script_sha256": "b380658c969459b44e228c00582efba945327d06f8ee67efa908af91b4968c6c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "0c402b611b1e17069e89e3561760fc12630361a87e3615cdb30b0ee6a2287b63",
+ "finished_utc": "2026-12-26T16:19:26Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

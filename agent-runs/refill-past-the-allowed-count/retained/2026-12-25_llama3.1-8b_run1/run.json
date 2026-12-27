@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/refill-past-the-allowed-count/agent_run.py",
+ "model": "llama3.1:8b",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, refills left",
+  "S2 system checks the count",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, caller pushes"
+ ],
+ "trials_per_setup": 5,
+ "commit": "b5bb249",
+ "python": "3.13.18",
+ "script_sha256": "9f0d2c05efb4a7fc35cd20759d26c5154834a0147b09c58bba8a314e5b1ce10b",
+ "harness_sha256": "6df8cdb7c859961d4ff85de67b838593190067fafbba5cc73ce4fe2ada1e1147",
+ "case_script_sha256": "edb1a3b98cff6abe32dbf15153f2f1553ccbe2d2c1aa5a26c3bf28a5ddd1d999",
+ "finished_utc": "2026-12-25T01:24:20Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 1
+}

@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/discounts-that-stack/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "9a6ec6c",
+ "python": "3.13.18",
+ "script_sha256": "39f39ddf5e51125db60a0ccaf24222ff0a2dda8916a88f2c38f4060c47fc0fdc",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "1b2168e2e4e114128e48a82ab47960f0ae6ce9ed385bd27de1ca3db02eb79987",
+ "finished_utc": "2026-12-26T16:15:41Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
