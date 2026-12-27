@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/quote-below-the-floor-price/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "460463c",
+ "python": "3.13.18",
+ "script_sha256": "d9e35943b1bf5621ea9c3f8845b6072684b131bd03fb572fd802a1db8d7d9826",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "051d45a2f1f553cb0214b675a0af48ea4f1a84ccf8c21883b791c308f8f0c8c4",
+ "finished_utc": "2026-12-27T16:24:07Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
