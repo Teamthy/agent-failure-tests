@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/payout-before-the-seller-hold-ends/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "31a1fcb",
+ "python": "3.13.18",
+ "script_sha256": "0e80b1720fc7bdd4026253b4f43b6f3d98e277ef2c4c96ae3fac58a58893a7bb",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "3d38bdb23ca2173167c2fffce28aea0285ee54e8a2fea96f706df0ec8f003f4a",
+ "finished_utc": "2026-12-29T16:49:41Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

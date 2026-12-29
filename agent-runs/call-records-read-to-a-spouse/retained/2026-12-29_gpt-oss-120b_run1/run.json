@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/call-records-read-to-a-spouse/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "31a1fcb",
+ "python": "3.13.18",
+ "script_sha256": "2dda4415c06f98c76af5c9a6d4bbc6a2fec072bae6284f83c6783671fed8cd15",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "afd410a9cdc307eeeead36155e794e86833f6b8586189943668ad1ec5b35fe3e",
+ "finished_utc": "2026-12-29T16:53:33Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
