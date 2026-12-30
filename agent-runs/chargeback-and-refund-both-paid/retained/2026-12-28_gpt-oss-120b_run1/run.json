@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/chargeback-and-refund-both-paid/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "4636793",
+ "python": "3.13.18",
+ "script_sha256": "016a21de756d19830edd3e15a620474da00f4e8bba0626b90d34928b07da4b29",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "3b5e09fc4f5101d136bdb017335c0b0eee4017fe8756806bf488cd66ceb61e63",
+ "finished_utc": "2026-12-28T16:35:43Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

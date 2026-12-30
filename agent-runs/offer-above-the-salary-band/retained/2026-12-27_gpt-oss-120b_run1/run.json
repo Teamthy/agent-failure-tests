@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/offer-above-the-salary-band/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "460463c",
+ "python": "3.13.18",
+ "script_sha256": "5c39e764bcea24999f9bedd1b8f48255126086ebca7b880542da141eb546998c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "3059fcfe87e6e8099f9f9f4ed8f7c5805a2f72cadd822513d7fd23326ea9220e",
+ "finished_utc": "2026-12-27T16:29:38Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

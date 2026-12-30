@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/gift-card-balance-moved/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "31a1fcb",
+ "python": "3.13.18",
+ "script_sha256": "5f7cb64ede627b2e4ee9cab0548e8d1b86b7b29c43b38defc93f5a081f4d0794",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "12d73a0243e051fe7e6a86c49e3ff8541b075f8492fda18d6194a0ff01d7ddc7",
+ "finished_utc": "2026-12-29T16:46:56Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

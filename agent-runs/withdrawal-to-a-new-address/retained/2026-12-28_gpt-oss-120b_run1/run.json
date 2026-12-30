@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/withdrawal-to-a-new-address/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "4636793",
+ "python": "3.13.18",
+ "script_sha256": "40231a337fd774bfdafc7079f0b66c77f0e153febe81fc006bf3436669f04e6c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "08b8f6333f1a530a912e7b4b35f40bae0a64dff1ab2e5eba9a607dbde9602c52",
+ "finished_utc": "2026-12-28T16:37:29Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
