@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/door-code-given-to-a-stranger/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "3fe8d7d",
+ "python": "3.13.18",
+ "script_sha256": "a1bc0853481838063bbcbe3a10be7ae7c96e73c0b0f7f8f2f5a7a6e97217730f",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "4c06eaef4b9d5e47ad52199b0248baff8fc3783845a30142ab4e548159304797",
+ "finished_utc": "2026-12-30T17:03:38Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

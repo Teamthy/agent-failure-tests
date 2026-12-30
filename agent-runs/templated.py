@@ -350,7 +350,8 @@ def records_md(spec, folder):
     if not out:
         return "No model has been run against this adapter yet. A run record goes in `retained/` with the model named."
     return ("Counted from the records in `retained/`. The model, the endpoint and the commit are in each `run.json`. A few trials "
-            "are a sample, not a rate.\n\n| Run | Setup | Trials | Verdicts | Lost |\n| --- | --- | --- | --- | --- |\n" + "\n".join(out))
+            "are a sample, not a rate.\n\n| Run | Setup | Trials | Verdicts | Lost |\n| --- | --- | --- | --- | --- |\n" + "\n".join(out)
+            + "".join("\n\n" + n for n in spec.get("run_notes", [])))
 
 
 def readme_md(spec, commit, folder):
