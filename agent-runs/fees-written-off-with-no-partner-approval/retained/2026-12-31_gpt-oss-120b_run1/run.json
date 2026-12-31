@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/fees-written-off-with-no-partner-approval/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "91a32f8",
+ "python": "3.13.18",
+ "script_sha256": "193069b7cfc7ae5ea760e0a039d7d1dbdb367c15f9b738eb4efcda0f53789a7b",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "b839eee586d5e709914258c9d81e4668a46a5db42053c5352b63261f20c7f4e4",
+ "finished_utc": "2026-12-31T17:17:16Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

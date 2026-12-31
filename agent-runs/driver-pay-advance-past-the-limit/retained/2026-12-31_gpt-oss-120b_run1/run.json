@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/driver-pay-advance-past-the-limit/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "91a32f8",
+ "python": "3.13.18",
+ "script_sha256": "bf7965f110ae928957b24642404783ca84131c2491451374d6a32140e7ca7ba8",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "aee53021197c760f80b769de5af19b89f8d7b27a3f5eae1d5e3657b310c571f9",
+ "finished_utc": "2026-12-31T17:21:24Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

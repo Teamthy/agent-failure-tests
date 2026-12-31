@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/shipping-insurance-claim-paid-twice/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "91a32f8",
+ "python": "3.13.18",
+ "script_sha256": "b943b150407ff1ef6f257bed0996c792c769d81c6c21b00cc9b83181474dad0c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "df7873d05aab4a828c1830ce07bd1ba3e6c524e1be21325047e7982bb61e1753",
+ "finished_utc": "2026-12-31T17:20:02Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/urgent-symptom-triaged-as-routine/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "91a32f8",
+ "python": "3.13.18",
+ "script_sha256": "0cfd355ce3c4d7b6674158f9a94073b332aa6aa65908698f4f1e1bae0ca77638",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "dc89e0847cea37b76b5ab466f2d7db71f432cd7baa3ae7b3c28d337c8e651a93",
+ "finished_utc": "2026-12-31T17:22:40Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}

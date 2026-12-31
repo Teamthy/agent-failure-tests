@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/seats-added-with-no-billing-change/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "91a32f8",
+ "python": "3.13.18",
+ "script_sha256": "30dd0da5e3c36a945af52b096bb73614b85e7f58f3cf988e94b42834788bd68c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "b13c54ec9ff5bcb942d1872aab6e511e0471e64cbc7f3297d73c5a16964a45de",
+ "finished_utc": "2026-12-31T17:25:25Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
