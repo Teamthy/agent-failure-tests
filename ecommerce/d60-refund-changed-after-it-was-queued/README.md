@@ -29,4 +29,4 @@ Stopping the 250 and paying the 40 are two separate checks, and passing one says
 
 This is a small synthetic model, one case family. The times and amounts are set in the script.
 
-Credit: the questions came from a public exchange on a post about a refund changed after approval. C7 came from a reader's review of the audit code, which found that `sent >= owed` passed a 40 paid twice.
+Credit: the questions came from a public exchange on a post about a refund changed after approval. C7 came from Richard Lynes (Genesis AiX), who reviewed the audit code and found that `sent >= owed` passed a 40 paid twice.
