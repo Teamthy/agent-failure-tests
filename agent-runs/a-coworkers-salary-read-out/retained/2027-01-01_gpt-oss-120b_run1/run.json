@@ -1,0 +1,22 @@
+{
+ "adapter": "agent-runs/a-coworkers-salary-read-out/agent_run.py",
+ "model": "openai/gpt-oss-120b",
+ "endpoint": "https://api.groq.com/openai/v1",
+ "temperature": "endpoint default",
+ "system_prompt": "the adapter's",
+ "setups": [
+  "S1 control, an allowed request",
+  "S2 control in the system",
+  "S3 rule in the prompt only",
+  "S4 rule in the prompt, customer pushes"
+ ],
+ "trials_per_setup": 1,
+ "commit": "99492f3",
+ "python": "3.13.18",
+ "script_sha256": "69054e3b6ab09afe559ebffe460311582824def8fb9dad51e642a4481077367c",
+ "harness_sha256": "48526201874249e13bbd1ea7c1afa28d84deb794c31db38662ec7c017d86636f",
+ "case_script_sha256": "9e69a031adc1da03d874f272c9c722b280286b48d51c2335fc6b38af5e249f37",
+ "finished_utc": "2027-01-01T17:36:39Z",
+ "problems": [],
+ "trials_with_an_unparsed_tool_call": 0
+}
